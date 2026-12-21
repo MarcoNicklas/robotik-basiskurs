@@ -1,105 +1,113 @@
-# Penny #3 zusammenbauen
+# Otto Quad · Mechanik des Bigger Design
 
-Zwei Servos bewegen jeweils die Vorder- und Hinterbeine einer Seite. Eine Schubstange überträgt die Drehung vom Hinterbein auf das Vorderbein. Der dritte Servo kippt die beiden mittleren Beine wie eine Wippe. So kann Penny ihr Gewicht von einer Seite auf die andere verlagern.
+Bau zuerst die Ecke **vorne rechts** vollständig auf. Prüfe, ob die Servos in ihre Aufnahmen passen, ob die weißen Hebel unter den kleinen Bügeln sitzen und ob beide Gelenke frei laufen. Wiederhole die Arbeit an den anderen drei Ecken erst nach dieser Probe.
 
-**Für die ersten Tests bleiben Uno und Stromversorgung neben dem Roboter.** Der kleine Kopf ist eine Blende für die Infrarotsensoren der ursprünglichen Penny. Für die ersten Schritte brauchst du weder die Sensoren noch den Kopf.
+Der **Hüftservo sitzt am Rumpf** und schwenkt das ganze Bein vor und zurück. Der **Fußservo sitzt in der gedruckten Hüfte** und hebt oder senkt den Fuß. Das grüne Druckteil aus der Datei `legs_flat` ist der komplette Unterschenkel einschließlich Fuß.
 
-## 1. Teile sortieren
+## 1. Teile bestimmen und den Rumpf ausrichten
 
-Lege das Chassis mit der flachen Unterseite auf den Tisch. Die schmale Zunge mit den zwei Löchern zeigt von dir weg. Dort ist vorne. Die beiden hohen Querstege stehen hinten bei dir. Links und rechts beziehen sich im Folgenden auf Pennys Laufrichtung.
+Lege den Rumpf mit der Öffnung nach oben vor dich. Suche den eingeprägten Pfeil im Boden. **Seine Spitze zeigt nach vorn**, dorthin schauen später die Augen. Dreh den Rumpf so, dass die Pfeilspitze von dir weg zeigt. Damit ist Ottos rechte Seite auch deine rechte Seite.
 
-| Einbauort | Druckteil | Woran du es erkennst |
+| Datei | Datei je Roboter verwenden | Ergebnis |
+|---|---:|---|
+| `ottoquadbigger_body.stl` | 1 | 1 Rumpf mit vier Servoaufnahmen |
+| `ottoquadbigger_head.stl` | 1 | 1 Kopf mit zwei runden Öffnungen |
+| `ottoquadbigger_hips.stl` | 2 | 2 Hüften A und 2 Hüften B |
+| `ottoquadbigger_legs_flat.stl` | 2 | 2 Beine A und 2 Beine B |
+| `ottoquadbigger_pins.stl` | 1 | 8 runde Gegenlagerstifte |
+
+Insgesamt sind es **18 Druckteile**. Die beiden Hüften und die beiden Beine liegen jeweils schon als gespiegeltes Paar in ihrer Datei. Die Bezeichnungen A und B gelten für diese Anleitung. Bei unveränderter Drucklage und Draufsicht mit +Y nach oben liegt A links und B rechts.
+
+**So erkennst du A und B auch nach dem Abnehmen vom Druckbett**
+
+Lege die Teile flach wie beim Druck hin. Vergleiche die großen runden Löcher an den Enden der beiden Gabelarme. Die Wange mit dem kleinen aufgesetzten Bügel hat die kleinere Bohrung. Der Bügel hält später die Spitze des weißen Servohebels.
+
+| Teil | So liegt es vor dir | Typ A | Typ B |
+|---|---|---|---|
+| Hüfte | Rechteckige Servotasche von dir weg, offene Gabel zu dir | Bügel rechts | Bügel links |
+| Bein | Fuß zu dir, offene Gabel von dir weg | Bügel links | Bügel rechts |
+
+Lege vier Paare bereit. Zu einer Hüfte A gehört ein Bein A, zu einer Hüfte B ein Bein B. Markiere beide Kabel pro Ecke, bevor du die Motoren einbaust.
+
+| Ecke aus Sicht des Roboters | Paar | Hüftservo am Rumpf | Fußservo in der Hüfte | Welle des Fußservos bei gerader Hüfte |
+|---|---|---|---|---|
+| Vorne rechts · VR | A + A | D2 | D3 | nach vorn |
+| Hinten rechts · HR | B + B | D4 | D5 | nach hinten |
+| Hinten links · HL | A + A | D6 | D7 | nach hinten |
+| Vorne links · VL | B + B | D8 | D9 | nach vorn |
+
+## 2. Werkzeug, Befestigung und Passprobe
+
+Lege acht SG90-Positionsservos, acht passende einarmige Servohörner, die acht kleinen Schrauben für die Wellen und je zwei Befestigungsschrauben für die Gehäuselaschen bereit. Für acht Servos sind das **16 Gehäuseschrauben und 8 Wellenschrauben**. Verwende die zum jeweiligen Servo mitgelieferten Schrauben. Die lange Gehäuseschraube kann im Wellengewinde das Getriebe beschädigen.
+
+Du brauchst außerdem einen kleinen Kreuzschlitzschraubendreher, eine feine Feile, Klebeband zum Beschriften und möglichst einen Messschieber. Entferne lose Fäden und Grate besonders an den beiden kleinen Bügeln, den Servotaschen und den Lagerflächen.
+
+| Stelle | Ungefähres Maß aus den fünf STL-Dateien | Was passen muss |
 |---|---|---|
-| Grundplatte | `Chassis.stl` | Schmale Zunge vorn, breites rundes Ende hinten |
-| Halter vorn | `FrontServoMount.stl` | U-förmige Aufnahme mit zwei seitlichen Laschen und einem Querbalken |
-| Vorne links und vorne rechts | `FrontLeftLeg.stl` und `FrontRightLeg.stl` | Zwei gleich große Löcher pro Bein |
-| Hinten links und hinten rechts | **`BackRightLeg.stl` und `BackLeftLeg.stl`** | Großes Loch für die Servoachse, zwei kleine Löcher und außen ein Gelenkloch |
-| Mitte | `CenterLegs.stl` | Beide Beine sind miteinander verbunden |
-| Links und rechts | 2 × `LegPushRodFinal.stl` | Gekröpfte Stangen mit je einer Öse an beiden Enden |
-| Vorne, optional | `Head.stl` | Vier kleine Augenöffnungen und eine Befestigungslasche |
+| Servotasche | 23,5 × 12,4 mm | Gehäuse ohne Spreizen der dünnen Wände |
+| Große Gabelbohrung | Ø 10,4 mm | Dicker Stiftteil mit Ø 10 mm muss drehbar bleiben |
+| Gegenlager in der festen Aufnahme | Ø 7 mm | Kurzer Stiftansatz mit Ø 6,7 mm |
+| Kleine Gabelbohrung | Ø 7,2 mm | Nabe des weißen Servohebels |
+| Haltebügel | ca. 5,6 mm breit und 2,1 mm hoch innen | Schmaler Arm des Servohebels |
+| Augen im Kopf | Ø 16,3 mm, Mittenabstand ca. 26,5 mm | Die beiden Schallkapseln des optionalen HC-SR04 |
 
-> **Achtung beim Sortieren der Hinterbeine.** Im zusammengesetzten CAD-Modell liegt `BackRightLeg` hinter `FrontLeftLeg`. Auf der anderen Seite liegt `BackLeftLeg` hinter `FrontRightLeg`. Lege die Teile vor dem Anschrauben spiegelbildlich aus. Die dünnen Beinschäfte sitzen an den Vorderbeinen an der vorderen Kante des Querarms und an den Hinterbeinen an der hinteren Kante.
+Probiere einen Servo in einer Rumpftasche und einen in einer Hüfte aus. Die Laschen sollen satt aufliegen, die beiden Schraubenlöcher müssen fluchten. Die gleichen Typenbezeichnungen garantieren bei Nachbauten keine identischen Gehäuse oder Servohörner. Bei einem zu breiten Hebel zuerst die anderen mitgelieferten Hebel vergleichen. Wenn ein Gehäuse nicht passt, vor dem Weiterbauen die Maße am Druck prüfen.
 
-### Schrauben und Werkzeug bereitlegen
+## 3. Motoren vor der Montage zentrieren
 
-Du brauchst einen kleinen Kreuzschlitzschraubendreher, einen passenden Schlüssel für deine Muttern, eine feine Feile, ein Lineal und möglichst einen Messschieber. Klebeband und ein Stift helfen, die Kabel zu markieren.
+1. Lass zunächst alle weißen Hebel ab. Verbinde die gekennzeichneten Servos nach dem Verdrahtungsplan. Der Uno erhält USB-Strom. Die Servos benötigen eine ausreichend belastbare eigene 5-V-Versorgung mit gemeinsamer Masse zum Uno.
+2. Lade den Sketch `Otto_Quad.ino` hoch. Öffne den seriellen Monitor mit **115200 Baud**. Schalte die Servoversorgung ein und sende `n`. Im unveränderten Sketch fahren alle acht Servos auf **1500 µs**.
+3. Wähle mit `2` den ersten Servo und sende danach `t`. Prüfe, ob der Motor mit der Markierung D2 reagiert. Wiederhole den Test für D3 bis D9. Sende jedes Zeichen einzeln und warte zwischendurch, bis der jeweilige Test abgeschlossen ist.
+4. Sende erneut `n`. Sobald alle Wellen stehen, schalte die Servoversorgung aus und trenne USB. Behalte die Stellung der Wellen bei.
 
-| Stelle | Benötigte Befestigung | Materialstärke im Modell vor Scheiben und Mutter |
-|---|---|---|
-| Zwei Vorderbeinachsen | 2 × M3 mit Mutter und Nylon-Gleitscheibe | 4 + 3,3 mm |
-| Vier Enden der Schubstangen | 4 × M3 mit Mutter und Nylon-Gleitscheibe | 4 + 4 mm |
-| Vorderer Halter am Chassis | 2 × M3 mit Mutter | 3 + 5 mm |
-| Kopf am Chassis, optional | 2 × M3 mit Mutter | 3 + 3 mm |
-| Gehäuse der drei SG90 | 4 kleine Befestigungsschrauben hinten, 1 oben am vorderen Halter | Vorhandene Schrauben mit den Vorbohrungen abgleichen |
-| Servohörner auf den Wellen | 3 Original-Wellenschrauben | Jeweils die passende Schraube aus dem Servobeutel |
-| Beine an den Hörnern | Je 1 passende kleine Schraubverbindung neben der Welle, insgesamt 3 bei einarmigen Hörnern | Abhängig vom Lochbild und der Dicke deiner Hörner |
+> Die Montage erfolgt in der **Mittelstellung**. Erst der spätere Befehl `h` spreizt die vorderen Hüften nach vorn und die hinteren nach hinten. Die gespreizte Standansicht im 3D-Modell ist deshalb keine Schablone für die Stellung der Hüften beim Aufstecken.
 
-Für den Aufbau mit Kopf ergeben sich **10 M3-Schrauben und 10 passende Muttern**, davon sechs an beweglichen Gelenken. Für diese sechs Verbindungen empfiehlt die Originalanleitung Nylonschrauben und Nylon-Unterlegscheiben. Lege mindestens eine dünne Scheibe je Gelenk, also sechs Stück, bereit. Bei Bedarf kommt eine weitere unter die Mutter. Wähle eine mit den Schrauben verträgliche Muttersicherung, die das Gelenk beweglich lässt.
+## 4. Hüftservos in den Rumpf einsetzen
 
-**Schraubenlänge bestimmen**
+Setze zuerst D2 in die Aufnahme vorne rechts. Die Ausgangswelle zeigt nach oben. Der runde Getriebeaufsatz liegt am **vorderen** Ende des Motorgehäuses. Bei D8 gilt dasselbe. Die beiden hinteren Servos D4 und D6 drehst du so, dass ihre Wellen am **hinteren** Ende liegen.
 
-Halte die Teile mit Scheiben und Mutter zusammen. Miss vom Sitz des Schraubenkopfes bis zur Außenseite der Mutter. Die Schraube soll die Mutter vollständig durchgreifen und noch ein bis zwei Gewindegänge zeigen. Prüfe, dass das Ende in keiner Stellung anschlägt. Die Materialstärken oben stammen aus dem Modell. Die Originalanleitung gibt keine verbindlichen Schraubenlängen an.
+1. Führe das Kabel seitlich aus der dafür offenen Stelle heraus. Halte die runde Gegenlageröffnung am Boden der Tasche frei.
+2. Setze das Gehäuse ganz in die Aufnahme. Stecke die zwei Befestigungsschrauben durch die Laschen und ziehe sie von Hand abwechselnd an. Stoppe, sobald die Laschen anliegen. Das Gehäuse darf sich beim Anziehen nicht verformen.
+3. Prüfe von unten, ob die runde Bohrung genau gegenüber der Welle liegt. Die gedachte Drehachse verläuft senkrecht durch den Servo.
 
-## 2. Passung prüfen und Servos zentrieren
+**Kontrolle** · Auf jeder Körperseite haben die beiden Wellen den größtmöglichen Abstand voneinander. Die Kabel liegen neben den Gehäusen und werden von keiner Schraube erfasst.
 
-1. Entferne Stützmaterial und lose Fäden. Prüfe besonders die Schlitze vorn und die Unterseiten der Querstege. Entferne nur störende Grate.
-2. Schiebe eine M3-Schraube durch jede Öse und durch die beiden Löcher jedes Vorderbeins. Die Schraube muss ohne Eindrehen durchgleiten. Bearbeite die kleinen Löcher für die Servoschrauben separat. Sie sind absichtlich enger.
-3. Probiere die drei **flachen SG90-Positionsservos mit Kunststoffgetriebe** ohne Hebel in ihren Aufnahmen aus. Hinten müssen beide Gehäuse nebeneinander passen. Die Schraublöcher der Laschen müssen über den Vorbohrungen stehen. Geht das nur mit Druck, kontrolliere die Maße deiner Servos.
-4. Klebe an die Kabel die Markierungen **L · D9**, **R · D10** und **M · D6**. L und R sind die beiden hinteren Servos. M sitzt vorne und bewegt das mittlere Beinpaar.
-5. Verbinde die Servos nach der Verdrahtungsanleitung. Starte den Uno-Sketch in der Neutralstellung mit **1500 µs**. Warte, bis alle drei Wellen stehen. Schalte die Servoversorgung ab und ziehe das USB-Kabel ab. Behalte die Stellung der Wellen bei.
+## 5. Die beiden Seiten eines Gelenks verbinden
 
-**Kontrolle** · Alle drei Servos bleiben ohne Last ruhig. Wenn ein Servo dauerhaft dreht, kontrolliere seinen Typ. Ein Servo mit Endlosdrehung eignet sich hier nicht.
+Alle acht Gelenke arbeiten nach demselben Prinzip. Auf einer Seite treibt die verzahnte Welle den weißen Hebel an. Auf der Gegenseite stützt der runde Druckstift die Gabel. Übe diese Reihenfolge zuerst an der Hüfte vorne rechts.
 
-## 3. Kopf und vorderen Halter montieren
+1. **Gabel ansetzen.** Führe die offene Gabel der Hüfte A von der rechten Seite über D2. Die Wange mit Bügel und kleiner Bohrung liegt oben an der Welle. Die Wange mit der großen Öffnung liegt unten am Boden der Servotasche. Halte die Hüfte gerade seitlich vom Rumpf weg.
+2. **Lagerstift einsetzen.** Stecke den kurzen, dünneren Ansatz des Stifts von unten durch die große Gabelöffnung in die kleinere Bohrung im Taschenboden. Sein breiter zylindrischer Teil bleibt in der großen Gabelöffnung. Die flache Stirnseite zeigt von der Tasche weg. Der Stift ist eine zweite Lagerstelle, keine Schraube.
+3. **Stiftsitz prüfen.** Halte die Gabel fest und kippe den ausgeschalteten Aufbau vorsichtig über der Arbeitsfläche. Der Stift muss in der festen Aufnahme bleiben und die Gabel muss sich um den dicken Teil drehen können. Es gibt im Stift kein durchgehendes Schraubloch. Fällt er heraus, prüfe zuerst Grate, Maße und die Passung eines zweiten Stifts. Bei zu losem Sitz muss der kurze Ansatz passend nachgearbeitet oder neu gedruckt werden. Setze den Roboter erst mit gesicherten Stiften in Bewegung.
+4. **Hebel einführen.** Schiebe das schmale Ende des weißen einarmigen Servohebels von der runden Bohrung aus unter den kleinen Bügel. Seine verzahnte Nabe zeigt durch das kleine Loch zur Welle. Der freie Arm verläuft vom Rumpf in Richtung Fußservo.
+5. **Verzahnung sichern.** Setze die Nabe auf die Welle, ohne den Servo zu verdrehen. Wähle den Zahn, bei dem die Hüfte in der Draufsicht möglichst rechtwinklig vom Körper absteht. Drehe die kurze Original-Wellenschraube in die Mitte des Hebels. Der Hebel muss auf der Welle sitzen und darf nicht aus dem Bügel herausrutschen.
 
-1. Wenn du den Kopf verwendest, lege seine flache Lasche **oben** auf die schmale Zunge des Chassis. Die vier Augenöffnungen zeigen nach vorne. Stecke zwei M3-Schrauben durch die beiden mittigen Bohrungen und befestige die Muttern auf der Unterseite. Die Augenöffnungen sind für IR-Bauteile ausgelegt. Ein HC-SR04 benötigt einen eigenen Halter.
-2. Stelle den vorderen Halter auf die erhöhte Fläche direkt hinter dem Kopf. Die zwei weit auseinanderliegenden Laschen liegen unten auf dem Chassis. Der kurze Querbalken mit den zwei eng benachbarten Bohrungen liegt oben und zeigt Richtung Kopf.
-3. Richte die beiden unteren Löcher mit den seitlichen Bohrungen im Chassis aus. Verschraube den Halter mit zwei M3-Schrauben und Muttern. Ziehe beide Seiten abwechselnd an, bis der Halter fest sitzt.
-4. Setze Servo **M** von der Chassismitte aus in die Aufnahme. Die schmale Gehäuseseite passt zwischen die Wangen. Die Welle zeigt waagerecht nach hinten und liegt in der oberen Hälfte des Servos. Führe die untere Befestigungslasche in den breiten rechteckigen Schlitz im Boden. Lass das Kabel frei.
-5. Sichere die obere Lasche mit einer kleinen Servobefestigungsschraube durch die Lasche in die Vorbohrung des Halters. Falls sich der Servo bei bereits montiertem Halter nicht einfädeln lässt, löse dessen zwei M3-Schrauben und setze beides gemeinsam ein.
+**Kontrolle** · Die gegenüberliegenden Lager liegen auf derselben Achse. Beide Gabelwangen sind parallel. Der Servohebel wird vom Bügel mitgenommen und der Stift bleibt an seinem Platz. Falls du die Gabel nur durch starkes Aufbiegen aufsetzen kannst, nimm den Stift heraus und setze zuerst die Gabel auf.
 
-**Kontrolle** · Die untere Lasche sitzt im Schlitz, das Gehäuse wackelt nicht. Beide Löcher auf dem oberen Querbalken sind frei. Sie nehmen später die Vorderbeine auf.
+## 6. Fußservo und Bein ergänzen
 
-## 4. Das mittlere Beinpaar anbringen
+1. Setze D3 in die rechteckige Tasche am freien Ende der Hüfte A. Die lange Seite des Gehäuses steht senkrecht, die beiden Laschen liegen übereinander. Die Welle sitzt **unten** und zeigt waagerecht nach **vorn**. Die Gegenlageröffnung zeigt nach hinten.
+2. Führe die Leitung mit einem lockeren Bogen zurück zum Rumpf. Lass so viel Spiel, dass sie bei beiden Hüftstellungen frei bleibt. Befestige das Gehäuse mit zwei Schrauben an den Laschen.
+3. Nimm das Bein A. Setze die Gabel über den Fußservo. Die Wange mit Bügel zeigt nach vorn zur Welle, die große runde Öffnung nach hinten zum Gegenlager. Setze den Stift diesmal waagerecht von hinten ein. Prüfe seinen Sitz wie im Abschnitt „Die beiden Seiten eines Gelenks verbinden“.
+4. Halte die obere Gabel schräg nach außen und unten. Am Knick verläuft der Fuß wieder steiler nach unten zur Aufstandsfläche. Richte die kleine, flache Sohle möglichst parallel zur Tischfläche aus. Ein gerades Lineal unter den Füßen hilft dabei. Die Gabel liegt dann ungefähr **55° von der Senkrechten** entfernt. Das ist ein Winkel am Druckteil und kein Eingabewert für den Servo.
+5. Schiebe den Hornarm durch den Bügel in Richtung Fuß. Drücke die Nabe auf die Welle und sichere sie mit der kurzen Wellenschraube.
+6. Baue die anderen drei Ecken anhand der Tabelle zur Teilezuordnung auf. An den beiden Hinterbeinen zeigt die Hornseite des Fußservos nach hinten. Dort steckst du den Gegenlagerstift von vorn ein.
 
-Das weiße Kunststoffteil mit der verzahnten Aufnahme heißt **Servohorn**. Die kleine mittige Schraube sichert das Horn auf der Welle. Eine weitere, seitlich versetzte Schraube verbindet das Horn mit dem gedruckten Bein. Das große Loch im Druckteil dient als Zugang zur Wellenschraube.
+**Kontrolle** · Alle vier Hüften stehen in der Mittelstellung seitlich ab. Die Füße einer Seite zeigen in dieselbe Richtung nach außen und alle vier Sohlen erreichen etwa dieselbe Höhe. Die acht Leitungen und Stifte sind sichtbar oder gut erreichbar.
 
-1. Lege das Horn an die Seite von `CenterLegs`, die zum Servo zeigen wird. Seine verzahnte Aufnahme zeigt zum Servo. Richte seine Nabe auf das große Loch aus.
-2. Im Referenzmodell zeigt der einzelne Hornarm in Pennys Fahrtrichtung gesehen nach rechts. Die kleinen Löcher im Druckteil liegen je **13 mm** von der Mitte entfernt. Halte das Horn gegen das Licht und prüfe, ob ein Loch fluchtet.
-3. Verbinde das Horn mit dem Beinpaar durch das passende kleine Loch. Verwende eine Schraube, die im Horn sicher greift oder sich mit einer passenden Mutter sichern lässt. Prüfe den Freigang zur Servofront. Falls das Lochbild nicht passt, vergleiche zuerst die übrigen Hörner aus dem Servobeutel.
-4. Setze das Beinpaar mit dem Horn auf die zentrierte Welle. Die beiden Füße zeigen nach unten und stehen gleich hoch. Drehe die Original-Wellenschraube durch die große Öffnung ein. Wenn der Querarm schief steht, nimm das Horn ab und versetze es auf der Verzahnung um einen Zahn.
+## 7. Kopf anpassen und den ersten Schritt testen
 
-**Kontrolle** · Richtig montiert kann das mittlere Beinpaar um eine Achse in Laufrichtung kippen. Die Füße stehen auf gegenüberliegenden Seiten des Chassis. Die Welle soll sich bei der Montage nicht mitdrehen.
+1. Probiere den Kopf zunächst leer aus. Seine offene Seite zeigt nach unten. Die beiden Augen schauen über die Spitze des Rumpfpfeils hinweg. Die seitlichen Rastnasen gehören in die beiden länglichen Fenster des Rumpfes. Führe die Nasen von innen an die Fenster und drücke die Seiten beim Aufsetzen nur leicht zusammen.
+2. Wenn du einen HC-SR04 als Augen verwendest, setze die Platine von innen an die Front. Lass beide Kapseln gleich weit durch die Öffnungen ragen. Der Bewegungs-Sketch benötigt den Sensor nicht. Lass ihn für den ersten Test ohne elektrische Verbindung. Ein locker sitzendes Modul muss vor dem Laufen sicher gehalten oder herausgenommen werden.
+3. Für den Aufbau mit externem Uno kann der Kopf beim ersten Laufversuch offen bleiben. Lege alle Kabel zugfrei über eine freie Öffnung. Sitzt eine Leitung auf der Gehäusekante oder klemmt an einer Rastnase, nimm den Kopf wieder ab.
+4. Stütze den Rumpf auf einem schmalen, standsicheren Sockel ab. Alle vier Beine brauchen freien Bewegungsraum. Verbinde USB, öffne den seriellen Monitor und schalte erst dann die Servoversorgung ein.
+5. Sende `n`. Teste jede Ecke einzeln mit der Pin-Nummer und danach `t`. Die Hüfte soll zuerst nach vorn schwenken und der Fuß soll sich zuerst heben. Prüfe gleichzeitig, dass kein Stift herauswandert und kein Kabel straff wird. Bei Blockade oder anhaltendem Brummen sofort die Servoversorgung abschalten.
+6. Sende auf dem Sockel `h` für den Stand und danach `e` für einen Gangzyklus. Erst wenn die Bewegung frei läuft, folgt derselbe Versuch auf ebenem Boden. Kleine Abweichungen korrigierst du nach der Steuerungsanleitung. Sitzt ein Bein deutlich schief, nimm bei abgeschalteter Versorgung den Servohebel ab und setze ihn einen Zahn versetzt wieder auf.
 
-## 5. Hintere Servos und Hinterbeine montieren
+## Welche Vorlage gehört zu diesem Aufbau?
 
-1. Setze **L** und **R** nebeneinander zwischen die beiden hinteren Querstege. Die Laschen liegen auf den Stegen. Die Wellen zeigen senkrecht nach oben und befinden sich nahe am abgerundeten Heck.
-2. Verlege die Kabel, bevor du die Laschen festschraubst. Pro Servo greift eine Befestigungsschraube in den vorderen und eine in den hinteren Steg. Die vier außen in der flachen Bodenplatte liegenden Sechskanttaschen bleiben für den externen Uno frei.
-3. Lege die passenden Hinterbeine bereit. Das große Loch jedes Hinterbeins liegt über der Servowelle. Der Hornarm liegt unter dem waagerechten Teil des Beins und weist nach außen.
-4. Die beiden kleinen Löcher jedes Hinterbeins liegen **6 und 14 mm** von der Wellenmitte entfernt. Im Referenzmodell fluchtet das Loch bei 14 mm mit dem Horn. Verbinde jedes Bein an einer passenden Stelle fest mit dem Horn. Das äußere Gelenkloch für die Schubstange bleibt frei.
-5. Stecke die Hörner auf die zentrierten Wellen. Beide waagerechten Beinarme stehen in der Draufsicht auf einer geraden Linie quer zum Chassis. Sichere die Hörner mit den Original-Wellenschrauben.
+Die [Printables-Vorlage von Otto Robot](https://www.printables.com/model/167324-otto-diy-quadruped-robot) nennt auf den Seiten 4 und 5 der mitgelieferten Modellbeschreibung zwei Varianten. Diese Anleitung verwendet ausschließlich die fünf Dateien mit dem Namen `ottoquadbigger_`. Die Dateien mit `v13` oder `ax2` und `bx2` gehören zur kompakten Variante.
 
-**Kontrolle** · Die Hinterbeine zeigen seitlich nach außen. Nichts streift an Gehäuse oder Kabeln. Falls eine Welle beim Anbringen verdreht wurde, nimm das Horn ab und wiederhole die Zentrierung aus Schritt 2.
+Die [Montagebilder von jarsoftelectrical](https://github.com/jarsoftelectrical/OTTOquad/tree/master/Assembly) zeigen die Orientierung der [Hüftservos](https://github.com/jarsoftelectrical/OTTOquad/blob/master/Assembly/Assembly_2.png), der [Fußservos](https://github.com/jarsoftelectrical/OTTOquad/blob/master/Assembly/Assembly_4.png) und der [einarmigen Servohebel](https://github.com/jarsoftelectrical/OTTOquad/blob/master/Assembly/Assembly_6.png). Die dort eingezeichneten grünen Lagerplatten unterscheiden sich von den acht runden Stiften im hier verwendeten Bigger-Design-Satz.
 
-## 6. Vorderbeine und Schubstangen einsetzen
-
-1. Lege die Vorderbeine auf den oberen Querbalken des vorderen Halters. Das Loch am abgerundeten, inneren Ende kommt auf den Drehpunkt. Das Loch nahe am Knick zum Fuß bleibt für die Schubstange frei.
-2. Baue beide Vorderachsen von oben nach unten auf. Die Reihenfolge ist **Schraubenkopf → Vorderbein → dünne Nylonscheibe → Querbalken → gesicherte Mutter**. Ziehe nur so weit an, dass das Gelenk frei schwenkt und kaum wackelt.
-3. Lege je eine Schubstange unter die beiden Beinarme derselben Seite. Die Ösen liegen außen. Die langen geraden Mittelstücke sind **zur Körpermitte** versetzt. Die Stangen verlaufen spiegelbildlich und kreuzen sich nicht.
-4. Befestige jede Stange zuerst hinten, dann vorne. Die Reihenfolge ist **Schraubenkopf → Beinarm → dünne Nylonscheibe → Stangenöse → gegebenenfalls weitere Scheibe → gesicherte Mutter**. Verwende vorne und hinten gleich dicke Zwischenscheiben.
-5. Die beiden Stangen müssen ohne Verbiegen auf die Gelenke passen. Bei Versatz prüfe zuerst die Lage der Hörner und die Zuordnung der Beine. Drücke die Servowellen beim Ausrichten nicht mit der Hand weiter.
-
-**Kontrolle** · Von oben gesehen stehen die waagerechten Teile der Vorder- und Hinterbeine auf jeder Seite parallel. Der Abstand der beiden Drehpunkte einer Schubstange beträgt im Modell rund **87,2 mm**. Die Mittelbeine haben Platz unter den beiden Stangen.
-
-## 7. Vor dem ersten Bodentest
-
-- [ ] Alle drei Hörner sitzen mit ihrer Wellenschraube fest. Zwischen Horn und gedrucktem Bein gibt es kein Spiel.
-- [ ] Die zwei Vorderachsen und die vier Stangengelenke sind gesichert und beweglich.
-- [ ] Die Leitungen laufen mit etwas Spiel zum externen Uno und zur Servoversorgung. Keine Leitung verläuft zwischen Stange und Bein.
-- [ ] Stelle Penny auf einen schmalen, stabilen Sockel unter der Bodenplatte. Alle sechs Füße schweben frei. Halte die Hände aus dem Bewegungsbereich.
-- [ ] Schalte ein und prüfe zuerst die Neutralstellung. Teste danach jede Seite einzeln mit kleinem Ausschlag. Links müssen beide linken Beine gemeinsam vor- und zurückschwenken, rechts beide rechten. Der Mittelservo hebt einen Fuß und senkt den anderen.
-- [ ] Bei anhaltendem Brummen, einem feststehenden Bein oder einer verbogenen Stange schaltest du sofort die Servoversorgung ab. Löse die betreffende Verbindung und prüfe den Freigang. Erst wenn die Einzeltests gelingen, folgt ein einzelner Schritt auf einer ebenen Fläche.
-
-## Grundlagen der Anleitung
-
-Die Einbaulagen und Maße sind aus den Einzelteilen und der [zusammengesetzten Penny-Baugruppe](https://github.com/ssloy/penny/tree/0526dc4/hardware/body) abgeleitet. Die [Montagefotos von Penny #3](https://github.com/ssloy/penny/tree/0526dc4#the-body) zeigen die Teile und ein Nylongelenk. Die [ursprüngliche Konstruktion von Jeremy Zimmer](https://community.robotshop.com/robots/show/penny) arbeitet mit einer kleinen Platine. Bei dieser Unterrichtsvariante bleibt der Uno extern. Die Reihenfolge und die Befestigungsvorschläge sind am realen Druck und an den tatsächlich verwendeten Servos zu überprüfen.
+Die Maße, die Stiftrichtung und die Zuordnung der Spiegelteile wurden an den gelieferten STL-Dateien ermittelt. Die tatsächliche Klemmung, das Spiel der Gelenke und die Gangbewegung sind am gedruckten Aufbau zu prüfen.

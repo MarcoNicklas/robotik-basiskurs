@@ -2,11 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Penny #3 · Hexapod bauen | Robotik Basiskurs</title>
-<meta name="description" content="Einen Hexapod aus zehn Druckteilen, drei Servos und einem Uno R3 bauen. Mit interaktivem 3D-Modell, Verdrahtung und Arduino-Programm.">
+<title>Otto Quad · Bigger Design bauen | Robotik Basiskurs</title>
+<meta name="description" content="Den Otto Quad aus 18 Druckteilen, acht Servos und einem Uno R3 bauen. Mit interaktivem 3D-Modell, Verdrahtung und Arduino-Programm.">
 <meta name="theme-color" content="#122e33">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="gestaltung.css">
+<link rel="stylesheet" href="gestaltung.css?v=otto-1">
 </head>
 <body>
 <header><div class="wrap top">
@@ -14,409 +14,450 @@
  <nav><a href="#material">Teileliste</a><a href="#strom">Schaltplan</a><a class="source" href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">GitHub ↗</a></nav>
 </div></header>
 <main class="wrap">
- <div class="titel"><div><p class="eyebrow">Werkstatt &nbsp; / &nbsp; Laufroboter</p>
- <h1>Penny <em>#3</em></h1>
- <p class="sub">Ein Hexapod mit sechs Beinen, drei Servos und einem Uno R3.</p></div>
- <div class="downloads"><a class="download" href="Penny.glb" download>↓ &nbsp;3D-Modell <small>GLB</small></a><a class="download" href="Penny_Uno/Penny_Uno.ino" download>↓ &nbsp;Uno-Sketch <small>INO</small></a></div>
+ <div class="titel"><div><p class="eyebrow">Werkstatt &nbsp; / &nbsp; Bigger Design</p>
+ <h1>Otto <em>Quad</em></h1>
+ <p class="sub">Vier Beine, acht Servos und ein Uno R3. Baue deinen eigenen Laufroboter.</p></div>
+ <div class="downloads"><a class="download" href="Druckteile.zip" download="Druckteile.zip">↓ &nbsp;Druckteile <small>ZIP</small></a><a class="download" href="Otto_Quad.glb" download="Otto_Quad.glb">↓ &nbsp;3D-Modell <small>GLB</small></a><a class="download" href="Otto_Quad/Otto_Quad.ino" download="Otto_Quad.ino">↓ &nbsp;Uno-Sketch <small>INO</small></a></div>
  </div>
  <div class="workspace">
   <section id="modell" aria-label="Interaktives Modell">
    <div id="buehne">
     <div id="schatten"></div>
-    <canvas id="penny" tabindex="0" aria-label="Penny in 3D. Mit Ziehen oder Pfeiltasten drehen, mit Plus und Minus zoomen, mit Null zurücksetzen."></canvas>
-    <img id="ersatz" src="penny.png" hidden alt="Montierter Sechsbeiner mit drei blauen Servos">
-    <div class="modelltop"><span id="ausgabe">Penny #3 · Gesamtes Modell</span>
+    <canvas id="otto" tabindex="0" aria-label="Otto in 3D. Mit Ziehen oder Pfeiltasten drehen, mit Plus und Minus zoomen, mit Null zurücksetzen."></canvas>
+    <img id="ersatz" src="otto.png" hidden alt="Otto Quad mit grünem Kopf, Ultraschallsensor und vier beweglichen Beinen">
+    <div class="modelltop"><span id="ausgabe">Otto Quad · Gesamtes Modell</span>
       <button title="Ausgangsansicht wiederherstellen" id="reset" aria-label="Ausgangsansicht wiederherstellen">↺</button></div>
-    <div class="compass"><svg width="35" height="35" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" stroke="#90adb3" fill="none"/><g id="nadel"><path d="M18 3 24 24 18 20 12 24Z" fill="#087d75"/><circle cx="18" cy="18" r="1.7" fill="#fff"/></g></svg>Vorn</div>
+    <div id="ecken" hidden><span>VL · D8/D9</span><span>VR · D2/D3</span><span>HL · D6/D7</span><span>HR · D4/D5</span></div><div class="compass"><svg width="35" height="35" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" stroke="#90adb3" fill="none"/><g id="nadel"><path d="M18 3 24 24 18 20 12 24Z" fill="#087d75"/><circle cx="18" cy="18" r="1.7" fill="#fff"/></g></svg>Vorn</div>
     <div class="zooms"><button id="nah" aria-label="Vergrößern">+</button><button id="fern" aria-label="Verkleinern">−</button></div>
     <div class="camera"><button id="vorn">Vorne</button><button id="oben">Oben</button><button id="unten">Unten</button></div>
    </div>
    <div id="werkzeuge">
-    <div class="bar"><button id="gang" class="primary" aria-pressed="false"><span id="lauftext">Gang zeigen</span></button><select id="gruppe" aria-label="Bauteil hervorheben"><option value="">Bauteil hervorheben</option></select></div>
+    <div class="bar"><button id="gang" class="primary" aria-pressed="false"><span id="lauftext">Gang zeigen</span></button><button id="neutral" aria-pressed="false">Neutralstellung</button><select id="gruppe" aria-label="Bauteil hervorheben"><option value="">Bauteil hervorheben</option></select></div>
     <div class="regler"><label for="teile">Aufbau<span id="stufe">Alle Baugruppen</span><input id="teile" type="range" min="1" max="7" step="1" value="7"></label>
     <label for="gesprengt">Explosionsansicht<span id="anteil">0 %</span><input id="gesprengt" type="range" min="0" max="100" value="0"></label></div>
    </div>
-   <p class="legende"><span style="--farbe:#f76f30">Seitenbeine</span><span style="--farbe:#00a396">Wippe</span><span style="--farbe:#d99b09">Schubstangen</span><span style="--farbe:#347de1">Servos</span></p>
-   <p class="hint">Zum Drehen am Modell ziehen. Die Bewegung zeigt die Gelenke auf einem gedachten Sockel. Maße, Schrauben und Lager sind vereinfacht, Kabel und Uno ausgeblendet.</p>
+   <p class="legende"><span style="--farbe:#52ad35">Beine und Kopf</span><span style="--farbe:#91adb9">Rumpf und Hüften</span><span style="--farbe:#e69816">Lagerstifte</span><span style="--farbe:#347de1">Servos</span></p>
+   <p class="hint">Ziehe zum Drehen am Modell. Mit dem Regler „Aufbau“ kannst du den Kopf abnehmen. Das Modell zeigt die Druckteile mit vereinfachten Antrieben und Sensor. Kabel und Uno sind ausgeblendet.</p>
   </section>
   <div id="kurs">
    <div class="pager"><div class="stepnav"><label for="kapitel">Bauanleitung</label><span id="fortschritt"></span></div>
     <select id="kapitel" aria-label="Bauschritt auswählen"></select>
     <div id="balken"></div>
    </div>
-   <div id="texte"><article id="start" data-name="Überblick" data-view="0,36,26" ><h2>Wie laufen sechs Beine mit drei Servos?</h2><p>Die beiden hinteren Servos schwenken die orangefarbenen Beine. Auf jeder Seite nimmt eine gelbe Schubstange das Vorderbein mit. Der dritte Servo kippt die türkise Wippe und verlagert so Pennys Gewicht.</p>
-<p><strong>Probiere es aus.</strong> Starte „Gang zeigen“ und wechsle auf „Oben“. Beobachte, wie die beiden Beine einer Seite gemeinsam vor- und zurückschwenken.</p>
-<h3>Dein Weg zum ersten Schritt</h3>
+   <div id="texte"><article id="start" data-name="Überblick" data-view="0,32,20" ><h2>Wie bewegt Otto seine vier Beine?</h2><p>Jedes Bein hat zwei Servos. Die <strong>Hüfte</strong> schwenkt das ganze Bein vor und zurück. Der <strong>Fußservo</strong> hebt und senkt den grünen Unterschenkel. Beim Laufen arbeiten jeweils zwei diagonal gegenüberliegende Beine zusammen.</p>
+<p><strong>Probiere es aus.</strong> Wähle „Gang zeigen“ und dann „Oben“. Beobachte zuerst das rechte Vorderbein und das linke Hinterbein. Drehe Otto mit der Maus oder dem Finger, um auch die Gegenlager zu sehen.</p>
+<h3>Vom Druck zum ersten Schritt</h3>
 <ol>
-<li>Teile prüfen und die Mechanik drucken.</li>
-<li>Servos verkabeln und ohne Hebel zentrieren.</li>
-<li>Die Beine montieren und mit den Schubstangen verbinden.</li>
-<li>Penny aufbocken, ausrichten und einen Gangzyklus testen.</li>
+<li>Prüfe die acht Servos und drucke die 18 Teile.</li>
+<li>Schließe die Antriebe an und zentriere sie ohne Hebel.</li>
+<li>Baue zuerst die Ecke vorne rechts auf. Prüfe den Sitz der Stifte und montiere die drei übrigen Beine.</li>
+<li>Teste Otto auf einem Sockel, bevor du ihn auf den Boden stellst.</li>
 </ol>
-<p>Der Uno bleibt am USB-Kabel neben dem Roboter. Die Servos bekommen eine eigene 5-V-Versorgung. Die Bedienung erfolgt am Computer.</p>
+<p>Diese Anleitung gilt für <strong>Bigger Design</strong>. Der Uno bleibt neben dem Roboter. Die Servos erhalten separat geregelte 5 V.</p>
 </article>
-<article id="material" data-name="Material und Werkzeug" data-view="0,40,32,55" hidden><h2>Das brauchst du für einen Roboter</h2><p>Für einen Roboter brauchst du drei <strong>SG90-Positionsservos mit flachem Gehäuse</strong>. Der Motor dreht sich auf einen vorgegebenen Winkel und hält ihn. Ein 360°-Servo mit Dauerrotation ist ungeeignet. Wenn ihr pro ELEGOO-Kit nur einen passenden Servo habt, könnt ihr drei Kits für einen Roboter zusammenlegen.</p>
-<div class="tabelle"><table>
+<article id="material" data-name="Material und Werkzeug" data-view="0,37,29,60" hidden><h2>Was habt ihr schon im Starter-Kit?</h2><div class="tabelle"><table>
 <thead>
 <tr>
 <th>Menge</th>
 <th>Bauteil</th>
-<th>Prüfen</th>
+<th>Worauf du achten solltest</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>1</td>
 <td>ELEGOO Uno R3 oder Arduino Uno R3 mit USB-Datenkabel</td>
-<td>Der Uno bleibt auf dem Tisch.</td>
+<td>Der Uno bleibt für den Versuch neben dem Roboter.</td>
 </tr>
 <tr>
-<td>3</td>
-<td>Flache SG90 mit Kunststoffgetriebe</td>
-<td>Je ein passendes Servohorn und die kleine Schraube für die Welle</td>
+<td>8</td>
+<td>SG90-Microservos, Positionsregelung, für 5 V geeignet</td>
+<td>Vier schwenken die Hüften, vier heben und senken die Füße. Keine 360°-Dauerläufer verwenden.</td>
+</tr>
+<tr>
+<td>8 Sätze</td>
+<td>Einarmige Servohörner, Wellenschrauben und Befestigungsschrauben</td>
+<td>Vor dem Druck an einer Aufnahme prüfen. Je Servo eine Wellenschraube und in der Regel zwei Schrauben an den Gehäuselaschen vorsehen.</td>
 </tr>
 <tr>
 <td>1</td>
-<td>Geregelte 5-V-Servoversorgung mit Schalter</td>
-<td>Genug Strom für alle drei Servos unter Last, passende Verteiler und Kabel</td>
-</tr>
-<tr>
-<td>8 oder 10</td>
-<td>M3-Schrauben und ebenso viele Muttern</td>
-<td>Zwei davon entfallen ohne Kopf. Für die sechs Gelenke vorzugsweise Nylon.</td>
-</tr>
-<tr>
-<td>Mindestens 6</td>
-<td>Dünne Nylon-Unterlegscheiben</td>
-<td>Je eine zwischen den beweglichen Teilen</td>
-</tr>
-<tr>
-<td>5 + 3 + 3</td>
-<td>Kleine Schrauben</td>
-<td>Fünf für die Servogehäuse, drei für die Wellen, drei passende Verbindungen zwischen gedruckten Beinen und Hörnern</td>
+<td>Abschaltbare, geregelte 5-V-Quelle für die Servos</td>
+<td>Ausreichend belastbare und abgesicherte Verteilung mit gemeinsamer Masse zum Uno</td>
 </tr>
 <tr>
 <td>1 Satz</td>
-<td>Handwerkzeug</td>
-<td>Kleiner Kreuzschlitzdreher, passender Schlüssel, Feile, Messschieber und Klebeband</td>
+<td>Leitungen, Verteiler und Markierungen</td>
+<td>Die acht Signale gehen einzeln zum Uno. Rot und Masse werden separat verteilt.</td>
+</tr>
+<tr>
+<td>Optional</td>
+<td>HC-SR04 und passiver Piezo-Summer, 330-Ω-Widerstand</td>
+<td>Der mitgelieferte Kopf hat zwei runde Öffnungen für den Ultraschallsensor.</td>
+</tr>
+<tr>
+<td>1 Satz</td>
+<td>Kleiner Kreuzschlitzdreher, Messschieber, Feile, Klebeband und stabiler Sockel</td>
+<td>Für den ersten Servotest müssen alle Füße frei hängen.</td>
 </tr>
 </tbody></table></div>
-<p>Für die ersten Schritte sind weder die ursprüngliche ATmega8-Platine noch Akku, Bluetooth oder Sensoren erforderlich. Die vier Löcher im Kopf sind für die ursprünglichen IR-Bauteile gedacht. Der Ultraschallsensor HC-SR04 aus dem Kit passt dort nicht direkt hinein.</p>
+<p><strong>Mit den Starter-Kits arbeiten.</strong> Zähle zuerst die passenden Positionsservos. Steht ein SG90 pro Kit zur Verfügung, fehlen für diesen Vierbeiner sieben. Ihr könnt mehrere Kits zusammenlegen und vorhandene SG90 aus anderen Projekten verwenden. Mit einem einzigen Servo lässt sich vorab eine Gelenkaufnahme ausprobieren.</p>
+<p>In der Modellbeschreibung ist ein Nano mit I/O-Platine vorgesehen. Für den kabelgebundenen Aufbau reichen der Uno und die getrennte Stromversorgung. Bluetooth, LiPo, Wandler und LED-Matrix sind für diese Übung entbehrlich.</p>
 </article>
-<article id="drucken" data-name="Druckteile vorbereiten" data-view="0,27,42,90" hidden><h2>Zehn Teile aus neun Dateien</h2><p>Die Links öffnen die <a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/tree/0526dc4/hardware/body">Originalteile von Penny #3</a> auf GitHub. Öffne dort die gewünschte Datei und klicke auf <strong>Download raw file</strong>. Wenn du das lokale Unterrichtspaket hast, verwende stattdessen den vollständigen Satz aus dem Ordner <code>Druckteile</code>. Er enthält überarbeitete Bohrungen und Mutternaufnahmen.</p>
+<article id="drucken" data-name="Druckteile vorbereiten" data-view="0,32,37,81" hidden><h2>Fünf Dateien, 18 Druckteile</h2><p><strong><a href="Druckteile.zip" download="Druckteile.zip">Druckdateien als ZIP herunterladen</a></strong> und entpacken. Importiere die Dateien in Millimetern bei 100 %. Dupliziere in Bambu Studio nur das komplette Hüftpaar und das komplette Beinpaar.</p>
 <div class="tabelle"><table>
 <thead>
 <tr>
-<th>Platte</th>
-<th>Datei</th>
-<th align="right">Stück</th>
+<th>STL-Datei</th>
+<th>Inhalt</th>
+<th align="right">Drucke</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>1</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/blob/0526dc4/hardware/body/Chassis.stl">Chassis.stl</a></td>
-<td align="right">1</td>
+<td><a href="Druckteile/ottoquadbigger_body.stl" download="ottoquadbigger_body.stl">body</a></td>
+<td>1 Rumpf mit vier Servoaufnahmen</td>
+<td align="right">1 ×</td>
 </tr>
 <tr>
-<td>1</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/blob/0526dc4/hardware/body/FrontServoMount.stl">FrontServoMount.stl</a></td>
-<td align="right">1</td>
+<td><a href="Druckteile/ottoquadbigger_head.stl" download="ottoquadbigger_head.stl">head</a></td>
+<td>1 Kopf mit zwei runden Öffnungen</td>
+<td align="right">1 ×</td>
 </tr>
 <tr>
-<td>1</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/blob/0526dc4/hardware/body/Head.stl">Head.stl</a> · optional</td>
-<td align="right">1</td>
+<td><a href="Druckteile/ottoquadbigger_hips.stl" download="ottoquadbigger_hips.stl">hips</a></td>
+<td>2 spiegelbildliche Hüften</td>
+<td align="right"><strong>2 ×</strong></td>
 </tr>
 <tr>
-<td>2</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/blob/0526dc4/hardware/body/FrontLeftLeg.stl">FrontLeftLeg.stl</a></td>
-<td align="right">1</td>
+<td><a href="Druckteile/ottoquadbigger_legs_flat.stl" download="ottoquadbigger_legs_flat.stl">legs_flat</a></td>
+<td>2 spiegelbildliche Beine</td>
+<td align="right"><strong>2 ×</strong></td>
 </tr>
 <tr>
-<td>2</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/blob/0526dc4/hardware/body/FrontRightLeg.stl">FrontRightLeg.stl</a></td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td>2</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/blob/0526dc4/hardware/body/BackLeftLeg.stl">BackLeftLeg.stl</a></td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td>2</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/blob/0526dc4/hardware/body/BackRightLeg.stl">BackRightLeg.stl</a></td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td>2</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/blob/0526dc4/hardware/body/CenterLegs.stl">CenterLegs.stl</a></td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td>2</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/blob/0526dc4/hardware/body/LegPushRodFinal.stl">LegPushRodFinal.stl</a></td>
-<td align="right"><strong>2</strong></td>
+<td><a href="Druckteile/ottoquadbigger_pins.stl" download="ottoquadbigger_pins.stl">pins</a></td>
+<td>8 runde Lagerstifte</td>
+<td align="right">1 ×</td>
 </tr>
 </tbody></table></div>
-<p><strong>Mit Kopf ergeben neun Dateien zehn Teile.</strong> Drucke die Schubstange zweimal. Die gesamte Baugruppe als GLB oder als zusammengesetzte STL ist nur zum Anschauen gedacht.</p>
+<p>Zähle vor dem Zusammenbau einmal nach. Du brauchst einen Rumpf, einen Kopf, vier Hüften, vier Beine und acht Stifte. Die Dateien für „Compact design“ gehören zu einer anderen Variante.</p>
 <h3>In Bambu Studio vorbereiten</h3>
 <ol>
-<li>Wähle dein Druckermodell, PLA und eine 0,4-mm-Düse. Importiere die STL-Dateien einzeln in Millimetern mit 100 % Skalierung. Bei der Frage nach einem einzigen Objekt mit mehreren Teilen wählst du Nein.</li>
-<li>Lege zwei Platten entsprechend der Tabelle an. Dupliziere die Schubstange auf Platte 2. Die Beine liegen mit der großen flachen Seite auf dem Bett. Das Chassis steht mit den beiden Stegen nach oben. Beim optimierten Satz ist die Lage bereits eingestellt.</li>
-<li>Starte mit 0,20 mm Schichthöhe, drei Wandlinien und 20 % Füllung. Verwende auf Platte 1 bei Bedarf automatische Baumstützen nur vom Bett aus. Bei den optimierten Teilen ist 45° ein erprobter Slicer-Startwert. Platte 2 kommt dort ohne Stützen aus.</li>
-<li>Kontrolliere die Vorschau Schicht für Schicht. Bleiben die Gelenklöcher frei? Sind die Brücken am vorderen Halter unterstützt? Beim Originalchassis können dünne Zwischenhäute in den vier äußeren Mutternaufnahmen bleiben. Beim externen Uno bleiben diese Taschen ungenutzt.</li>
-<li>Drucke im Zweifel zuerst eine Schubstange zur M3-Passprobe und prüfe das Chassis mit den echten Servos, bevor ihr eine ganze Klasse versorgt. Hinten misst die lichte Weite im Modell rund 23,2 mm. Die beiden Servos sitzen mit etwa 12,5 mm Achsabstand nebeneinander.</li>
+<li>Wähle dein Druckermodell, PLA, eine 0,4-mm-Düse und zunächst 0,20 mm Schichthöhe mit 15 % Füllung. Der Konstrukteur empfiehlt als Ausgangspunkt einen Druck ohne Raft und Stützen.</li>
+<li>Lass die Bauteile in ihrer gespeicherten Drucklage und setze sie auf das Bett. Der Kopf liegt auf seinem Dach, der Rumpf auf dem Boden und die Stifte stehen mit der breiten Seite unten.</li>
+<li>Drucke für die Passprobe zuerst ein Hüftpaar, ein Beinpaar und den Satz Stifte. Lege einen echten Servo und ein Horn an. Prüfe, ob die Schraublaschen passen und das Gelenk ohne Klemmen schwenken kann.</li>
+<li>Kontrolliere die Vorschau, besonders die Brücken an den Servoausschnitten bei etwa 12 mm Höhe. Setze nur bei Bedarf lokal Stützen. Drucke dann die restlichen Teile. Halte die beiden Teile jedes Paares nach dem Ablösen auseinander und beschrifte sie.</li>
+<li>Entferne lose Fäden und Grate. Halte Bohrungen, Führungsbügel und Rastnasen frei. Vergrößere enge Passungen erst nach einer Prüfung mit den echten Teilen.</li>
 </ol>
-<p>Für den optimierten Satz ergab eine digitale Slicer-Probe auf dem Bambu A1 mini etwa <strong>42 g PLA und 2 h 9 min</strong> einschließlich Stützen. Die tatsächlichen Werte hängen von Drucker, Profil und Bauteilsatz ab.</p>
+<p><strong>Planungswert für einen A1 mini.</strong> Die einzeln geslicten Dateien ergeben mit den nötigen Wiederholungen rund 127 g PLA und 6 h 13 min. Das war eine digitale Probe mit Bambu Studio 2.8.2.61 und dem Profil „0,20 mm Standard“. Gemeinsame Druckplatten und abweichende Einstellungen verändern die Werte.</p>
+<p>Die Datei <code>legs_flat</code> enthält das auf der Auflagefläche ausgerichtete und reparierte Beinpaar. Alle fünf Druckdateien wurden ohne Druckwarnung geslicet. Die Hüften haben im ursprünglichen Netz fünf punktförmige Flächenkontakte. Prüfe bei einem anderen Slicer die Vorschau. Die Passungen wurden noch nicht physisch getestet.</p>
 </article>
-<article id="sortieren" data-name="Teile und Schrauben sortieren" data-view="0,180,89.95,30" hidden><h2>Wo ist links?</h2><p><button data-stufe="7" data-teil="hL" data-yaw="180" data-pitch="76" data-ex="0">Linkes Hinterbein anzeigen ↗</button></p>
-<p>Lege das Chassis mit der flachen Unterseite auf den Tisch. Die schmale Zunge mit den zwei Löchern zeigt von dir weg. Dort ist vorne. Die beiden hohen Querstege stehen hinten bei dir. Links und rechts beziehen sich im Folgenden auf Pennys Laufrichtung.</p>
+<article id="sortieren" data-name="Druckteile zuordnen" data-view="0,180,89.95,19" hidden><h2>Welche Teile gehören zusammen?</h2><p><button data-stufe="1" data-teil="" data-yaw="180" data-pitch="89.95" data-ex="0">Pfeil im Rumpf ansehen ↗</button></p>
+<p>Lege den Rumpf mit der Öffnung nach oben vor dich. Suche den eingeprägten Pfeil im Boden. <strong>Seine Spitze zeigt nach vorn</strong>, dorthin schauen später die Augen. Dreh den Rumpf so, dass die Pfeilspitze von dir weg zeigt. Damit ist Ottos rechte Seite auch deine rechte Seite.</p>
+<p>Bei unveränderter Drucklage und Draufsicht mit +Y nach oben liegt A links und B rechts. In der Ansicht „Oben“ stehen die Pinnummern immer in der Reihenfolge Hüfte und Fuß. Markiere jedes Teil nach dem Druck.</p>
+<p><button data-stufe="6" data-teil="vrH" data-yaw="180" data-pitch="76" data-ex="0">Hüfte A vorne rechts ↗</button></p>
+<p><button data-stufe="6" data-teil="vrB" data-yaw="180" data-pitch="76" data-ex="0">Bein A vorne rechts ↗</button></p>
+<p><strong>So erkennst du A und B auch nach dem Abnehmen vom Druckbett</strong></p>
+<p>Lege die Teile flach wie beim Druck hin. Vergleiche die großen runden Löcher an den Enden der beiden Gabelarme. Die Wange mit dem kleinen aufgesetzten Bügel hat die kleinere Bohrung. Der Bügel hält später die Spitze des weißen Servohebels.</p>
 <div class="tabelle"><table>
 <thead>
 <tr>
-<th>Einbauort</th>
-<th>Druckteil</th>
-<th>Woran du es erkennst</th>
+<th>Teil</th>
+<th>So liegt es vor dir</th>
+<th>Typ A</th>
+<th>Typ B</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Grundplatte</td>
-<td><code>Chassis.stl</code></td>
-<td>Schmale Zunge vorn, breites rundes Ende hinten</td>
+<td>Hüfte</td>
+<td>Rechteckige Servotasche von dir weg, offene Gabel zu dir</td>
+<td>Bügel rechts</td>
+<td>Bügel links</td>
 </tr>
 <tr>
-<td>Halter vorn</td>
-<td><code>FrontServoMount.stl</code></td>
-<td>U-förmige Aufnahme mit zwei seitlichen Laschen und einem Querbalken</td>
-</tr>
-<tr>
-<td>Vorne links und vorne rechts</td>
-<td><code>FrontLeftLeg.stl</code> und <code>FrontRightLeg.stl</code></td>
-<td>Zwei gleich große Löcher pro Bein</td>
-</tr>
-<tr>
-<td>Hinten links und hinten rechts</td>
-<td><strong><code>BackRightLeg.stl</code> und <code>BackLeftLeg.stl</code></strong></td>
-<td>Großes Loch für die Servoachse, zwei kleine Löcher und außen ein Gelenkloch</td>
-</tr>
-<tr>
-<td>Mitte</td>
-<td><code>CenterLegs.stl</code></td>
-<td>Beide Beine sind miteinander verbunden</td>
-</tr>
-<tr>
-<td>Links und rechts</td>
-<td>2 × <code>LegPushRodFinal.stl</code></td>
-<td>Gekröpfte Stangen mit je einer Öse an beiden Enden</td>
-</tr>
-<tr>
-<td>Vorne, optional</td>
-<td><code>Head.stl</code></td>
-<td>Vier kleine Augenöffnungen und eine Befestigungslasche</td>
+<td>Bein</td>
+<td>Fuß zu dir, offene Gabel von dir weg</td>
+<td>Bügel links</td>
+<td>Bügel rechts</td>
 </tr>
 </tbody></table></div>
-<blockquote>
-<p><strong>Achtung beim Sortieren der Hinterbeine.</strong> Im zusammengesetzten CAD-Modell liegt <code>BackRightLeg</code> hinter <code>FrontLeftLeg</code>. Auf der anderen Seite liegt <code>BackLeftLeg</code> hinter <code>FrontRightLeg</code>. Lege die Teile vor dem Anschrauben spiegelbildlich aus. Die dünnen Beinschäfte sitzen an den Vorderbeinen an der vorderen Kante des Querarms und an den Hinterbeinen an der hinteren Kante.</p>
-</blockquote>
-<h3>Schrauben und Werkzeug bereitlegen</h3>
-<p>Du brauchst einen kleinen Kreuzschlitzschraubendreher, einen passenden Schlüssel für deine Muttern, eine feine Feile, ein Lineal und möglichst einen Messschieber. Klebeband und ein Stift helfen, die Kabel zu markieren.</p>
+<p>Lege vier Paare bereit. Zu einer Hüfte A gehört ein Bein A, zu einer Hüfte B ein Bein B. Markiere beide Kabel pro Ecke, bevor du die Motoren einbaust.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Ecke aus Sicht des Roboters</th>
+<th>Paar</th>
+<th>Hüftservo am Rumpf</th>
+<th>Fußservo in der Hüfte</th>
+<th>Welle des Fußservos bei gerader Hüfte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vorne rechts · VR</td>
+<td>A + A</td>
+<td>D2</td>
+<td>D3</td>
+<td>nach vorn</td>
+</tr>
+<tr>
+<td>Hinten rechts · HR</td>
+<td>B + B</td>
+<td>D4</td>
+<td>D5</td>
+<td>nach hinten</td>
+</tr>
+<tr>
+<td>Hinten links · HL</td>
+<td>A + A</td>
+<td>D6</td>
+<td>D7</td>
+<td>nach hinten</td>
+</tr>
+<tr>
+<td>Vorne links · VL</td>
+<td>B + B</td>
+<td>D8</td>
+<td>D9</td>
+<td>nach vorn</td>
+</tr>
+</tbody></table></div>
+<h3>Passung vor der Montage</h3>
+<p>Lege acht SG90-Positionsservos, acht passende einarmige Servohörner, die acht kleinen Schrauben für die Wellen und je zwei Befestigungsschrauben für die Gehäuselaschen bereit. Für acht Servos sind das <strong>16 Gehäuseschrauben und 8 Wellenschrauben</strong>. Verwende die zum jeweiligen Servo mitgelieferten Schrauben. Die lange Gehäuseschraube kann im Wellengewinde das Getriebe beschädigen.</p>
+<p>Du brauchst außerdem einen kleinen Kreuzschlitzschraubendreher, eine feine Feile, Klebeband zum Beschriften und möglichst einen Messschieber. Entferne lose Fäden und Grate besonders an den beiden kleinen Bügeln, den Servotaschen und den Lagerflächen.</p>
 <div class="tabelle"><table>
 <thead>
 <tr>
 <th>Stelle</th>
-<th>Benötigte Befestigung</th>
-<th>Materialstärke im Modell vor Scheiben und Mutter</th>
+<th>Ungefähres Maß aus den fünf STL-Dateien</th>
+<th>Was passen muss</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Zwei Vorderbeinachsen</td>
-<td>2 × M3 mit Mutter und Nylon-Gleitscheibe</td>
-<td>4 + 3,3 mm</td>
+<td>Servotasche</td>
+<td>23,5 × 12,4 mm</td>
+<td>Gehäuse ohne Spreizen der dünnen Wände</td>
 </tr>
 <tr>
-<td>Vier Enden der Schubstangen</td>
-<td>4 × M3 mit Mutter und Nylon-Gleitscheibe</td>
-<td>4 + 4 mm</td>
+<td>Große Gabelbohrung</td>
+<td>Ø 10,4 mm</td>
+<td>Dicker Stiftteil mit Ø 10 mm muss drehbar bleiben</td>
 </tr>
 <tr>
-<td>Vorderer Halter am Chassis</td>
-<td>2 × M3 mit Mutter</td>
-<td>3 + 5 mm</td>
+<td>Gegenlager in der festen Aufnahme</td>
+<td>Ø 7 mm</td>
+<td>Kurzer Stiftansatz mit Ø 6,7 mm</td>
 </tr>
 <tr>
-<td>Kopf am Chassis, optional</td>
-<td>2 × M3 mit Mutter</td>
-<td>3 + 3 mm</td>
+<td>Kleine Gabelbohrung</td>
+<td>Ø 7,2 mm</td>
+<td>Nabe des weißen Servohebels</td>
 </tr>
 <tr>
-<td>Gehäuse der drei SG90</td>
-<td>4 kleine Befestigungsschrauben hinten, 1 oben am vorderen Halter</td>
-<td>Vorhandene Schrauben mit den Vorbohrungen abgleichen</td>
+<td>Haltebügel</td>
+<td>ca. 5,6 mm breit und 2,1 mm hoch innen</td>
+<td>Schmaler Arm des Servohebels</td>
 </tr>
 <tr>
-<td>Servohörner auf den Wellen</td>
-<td>3 Original-Wellenschrauben</td>
-<td>Jeweils die passende Schraube aus dem Servobeutel</td>
-</tr>
-<tr>
-<td>Beine an den Hörnern</td>
-<td>Je 1 passende kleine Schraubverbindung neben der Welle, insgesamt 3 bei einarmigen Hörnern</td>
-<td>Abhängig vom Lochbild und der Dicke deiner Hörner</td>
+<td>Augen im Kopf</td>
+<td>Ø 16,3 mm, Mittenabstand ca. 26,5 mm</td>
+<td>Die beiden Schallkapseln des optionalen HC-SR04</td>
 </tr>
 </tbody></table></div>
-<p>Für den Aufbau mit Kopf ergeben sich <strong>10 M3-Schrauben und 10 passende Muttern</strong>, davon sechs an beweglichen Gelenken. Für diese sechs Verbindungen empfiehlt die Originalanleitung Nylonschrauben und Nylon-Unterlegscheiben. Lege mindestens eine dünne Scheibe je Gelenk, also sechs Stück, bereit. Bei Bedarf kommt eine weitere unter die Mutter. Wähle eine mit den Schrauben verträgliche Muttersicherung, die das Gelenk beweglich lässt.</p>
-<p><strong>Schraubenlänge bestimmen</strong></p>
-<p>Halte die Teile mit Scheiben und Mutter zusammen. Miss vom Sitz des Schraubenkopfes bis zur Außenseite der Mutter. Die Schraube soll die Mutter vollständig durchgreifen und noch ein bis zwei Gewindegänge zeigen. Prüfe, dass das Ende in keiner Stellung anschlägt. Die Materialstärken oben stammen aus dem Modell. Die Originalanleitung gibt keine verbindlichen Schraubenlängen an.</p>
-<h3>Passung prüfen</h3>
-<ol>
-<li>Entferne Stützmaterial und lose Fäden. Prüfe besonders die Schlitze vorn und die Unterseiten der Querstege. Entferne nur störende Grate.</li>
-<li>Schiebe eine M3-Schraube durch jede Öse und durch die beiden Löcher jedes Vorderbeins. Die Schraube muss ohne Eindrehen durchgleiten. Bearbeite die kleinen Löcher für die Servoschrauben separat. Sie sind absichtlich enger.</li>
-<li>Probiere die drei <strong>flachen SG90-Positionsservos mit Kunststoffgetriebe</strong> ohne Hebel in ihren Aufnahmen aus. Hinten müssen beide Gehäuse nebeneinander passen. Die Schraublöcher der Laschen müssen über den Vorbohrungen stehen. Geht das nur mit Druck, kontrolliere die Maße deiner Servos.</li>
-<li>Klebe an die Kabel die Markierungen <strong>L · D9</strong>, <strong>R · D10</strong> und <strong>M · D6</strong>. L und R sind die beiden hinteren Servos. M sitzt vorne und bewegt das mittlere Beinpaar.</li>
-</ol>
+<p>Probiere einen Servo in einer Rumpftasche und einen in einer Hüfte aus. Die Laschen sollen satt aufliegen, die beiden Schraubenlöcher müssen fluchten. Die gleichen Typenbezeichnungen garantieren bei Nachbauten keine identischen Gehäuse oder Servohörner. Bei einem zu breiten Hebel zuerst die anderen mitgelieferten Hebel vergleichen. Wenn ein Gehäuse nicht passt, vor dem Weiterbauen die Maße am Druck prüfen.</p>
 </article>
-<article id="strom" data-name="Strom und Verkabelung" data-view="0,147,51,58" hidden><h2>Drei Signale und eine gemeinsame Masse</h2><p>Du brauchst einen Uno R3, ein USB-Datenkabel, drei für 5 V geeignete SG90-Positionsservos, Kabel, einen geeigneten Stromverteiler und eine abschaltbare, geregelte 5-V-Quelle für die Servos. Ein Labornetzteil mit Strombegrenzung eignet sich gut. Lass die Lehrkraft Spannung, zulässige Stromstärke und Polung prüfen. Halte den Schalter der Servoversorgung jederzeit erreichbar.</p>
-<p>Dimensioniere Netzteil, Verteiler und Zuleitung nach der Summe der Blockierströme der drei Servos mit etwas Reserve. Wenn im Datenblatt beispielsweise 0,8 A Blockierstrom je Servo stehen, brauchst du insgesamt 3 × 0,8 A = 2,4 A. Eine 5-V-Quelle mit 3 A bietet in diesem Beispiel 0,6 A Reserve. Prüfe den tatsächlichen Wert deiner Modelle. Er kann bei anderen SG90 abweichen. <a target="_blank" rel="noopener" href="https://docs.arduino.cc/learn/electronics/servo-motors/">Arduino erklärt die Stromaufnahme unter Last.</a></p>
+<article id="strom" data-name="Strom und Verkabelung" data-view="0,155,56,52" hidden><h2>Acht Servos sicher anschließen</h2><p>Du brauchst einen Uno R3 mit USB-Datenkabel, acht für 5 V geeignete SG90-Positionsservos, Signalkabel, belastbare Stromverteiler für Plus und Minus und eine abschaltbare, geregelte 5-V-Quelle für die Servos. Ein Labornetzteil mit Strombegrenzung eignet sich zum Testen. Lass die Lehrkraft Spannung, zulässige Stromstärke, Leitungen und Polung prüfen. Halte den Schalter der Servoversorgung jederzeit erreichbar.</p>
+<p>Dimensioniere die 5-V-Quelle und ihre Verteilung nach den <strong>Blockierströmen deiner Servos</strong>. Dieser Strom fließt, wenn der Antrieb gegen ein Hindernis arbeitet. Wenn das Datenblatt beispielsweise 0,8 A pro Servo nennt, ergeben acht Servos zusammen 6,4 A. Eine Quelle mit 5 V und 8 A hätte in diesem Beispiel 1,6 A Reserve. Andere SG90 können mehr benötigen. <a target="_blank" rel="noopener" href="https://docs.arduino.cc/learn/electronics/servo-motors/">Arduino erklärt die Stromaufnahme bei Belastung.</a></p>
 <blockquote>
-<p><strong>Vor dem Einschalten</strong><br>Die rote Servoleitung gehört an den externen 5-V-Pluspol. Halte diesen Pluspol vom Uno getrennt. Ein 9-V-Block, der 5-V-Pin des Uno und das kleine Steckbrett-Netzteil aus dem Starter-Kit sind für diese Dreiergruppe ungeeignet. Bei einem blockierten Bein oder anhaltend lautem Brummen sofort die Servoversorgung abschalten.</p>
+<p><strong>Vor dem Einschalten</strong><br>Der gesamte Servostrom darf weder über den Uno noch über das Steckbrett oder eine einzelne dünne Steckleitung fließen. Auch der 9-V-Block und das kleine Steckbrett-Netzteil aus dem Starter-Kit sind dafür ungeeignet. Verwende ausreichend belastbare Verteiler, passende Leitungen und eine zur Verkabelung passende Absicherung. <strong>Wenn ein Gelenk klemmt oder anhaltend laut brummt, schalte die Servoversorgung sofort ab.</strong></p>
 </blockquote>
-<h3>Servoanschlüsse am Uno R3</h3>
-<p><a href="verdrahtung.svg" target="_blank" title="Schaltplan groß öffnen"><img src="verdrahtung.svg" alt="Anschlussplan der drei Servos an Uno R3, externe 5 V und gemeinsame Masse"></a></p>
-<p>Zieh das USB-Kabel ab und schalte die Servoversorgung aus. Richte Penny mit dem Kopf von dir weg aus. Links und rechts beziehen sich immer auf die Laufrichtung. Markiere jeden Servostecker mit seiner Nummer.</p>
+<h3>Kabel am Uno anschließen</h3>
+<p><a href="verdrahtung.svg?v=otto-1" target="_blank" title="Schaltplan groß öffnen"><img src="verdrahtung.svg?v=otto-1" alt="Acht Servoanschlüsse am Uno R3 mit eigener geregelter 5-V-Versorgung und gemeinsamer Masse"></a></p>
+<p>Zieh das USB-Kabel ab und schalte das Servonetzteil aus. Schau von oben auf Otto. Richte sein Gesicht von dir weg. Rechts und links gelten <strong>aus Ottos Sicht in Laufrichtung</strong>. Die Hüfte ist das innere Gelenk am Körper, der Fuß das äußere Gelenk am Ende des Arms.</p>
 <div class="tabelle"><table>
 <thead>
 <tr>
-<th>Nr.</th>
-<th>Antrieb</th>
-<th>Signalleitung zum Uno</th>
-<th>Was bewegt sich später?</th>
+<th>Ecke</th>
+<th>Hüftservo</th>
+<th>Fußservo</th>
+<th>Kürzel</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>1</td>
-<td>Servo hinten links</td>
-<td>D9</td>
-<td>Linkes Hinterbein und über die Schubstange das linke Vorderbein</td>
+<td>Vorn rechts</td>
+<td>D2</td>
+<td>D3</td>
+<td>VR</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Servo hinten rechts</td>
-<td>D10</td>
-<td>Rechtes Hinterbein und über die Schubstange das rechte Vorderbein</td>
+<td>Hinten rechts</td>
+<td>D4</td>
+<td>D5</td>
+<td>HR</td>
 </tr>
 <tr>
-<td>3</td>
-<td>Servo vorn mit waagerechter Welle</td>
+<td>Hinten links</td>
 <td>D6</td>
-<td>Mittleres Beinpaar als gemeinsame Wippe</td>
+<td>D7</td>
+<td>HL</td>
+</tr>
+<tr>
+<td>Vorn links</td>
+<td>D8</td>
+<td>D9</td>
+<td>VL</td>
 </tr>
 </tbody></table></div>
 <ol>
-<li>Prüfe die Kabelfarben am Datenblatt des Servos. Meist ist <strong>Braun oder Schwarz</strong> die Masse, <strong>Rot</strong> die Versorgung und <strong>Orange, Gelb oder Weiß</strong> das Signal.</li>
-<li>Schließe alle drei Masseleitungen am Minusverteiler der externen Quelle an. Verbinde diesen Verteiler zusätzlich mit einem <strong>GND</strong>-Pin des Uno. Über diese gemeinsame Masse haben alle drei Signale denselben Bezugspunkt. <a target="_blank" rel="noopener" href="https://learn.adafruit.com/using-servos-with-circuitpython/hardware">Adafruit zeigt die drei Servoanschlüsse.</a></li>
-<li>Verbinde die roten Leitungen über den Plusverteiler mit dem externen <strong>+5-V-Ausgang</strong>. Der Motorstrom fließt direkt über die Verteiler. Nutze dafür ausreichend belastbare Klemmen und Leitungen.</li>
-<li>Verbinde die einzelnen Signalleitungen wie in der Tabelle mit dem Uno. Die Anschlüsse tragen auf dem Board die Zahlen 9, 10 und 6. Prüfe den gesamten Plan, bevor du Strom einschaltest.</li>
+<li>Beschrifte die acht Stecker mit ihren Pinnummern. Prüfe die Kabelfarben am Datenblatt. Meist ist <strong>Braun oder Schwarz</strong> die Masse, <strong>Rot</strong> die Versorgung und <strong>Orange, Gelb oder Weiß</strong> das Signal.</li>
+<li>Schließe die acht Masseleitungen am Minusverteiler der externen Quelle an. Verbinde diesen Verteiler zusätzlich mit einem <strong>GND</strong>-Pin des Uno. Über diese gemeinsame Masse haben alle Steuersignale denselben Bezugspunkt. <a target="_blank" rel="noopener" href="https://learn.adafruit.com/using-servos-with-circuitpython/hardware">Adafruit zeigt die Servoanschlüsse.</a></li>
+<li>Verbinde die roten Leitungen über den Plusverteiler mit dem externen <strong>+5-V-Ausgang</strong>. Der externe Pluspol bleibt vom Uno getrennt. Der Uno erhält seine Versorgung über USB.</li>
+<li>Stecke die Signalleitungen entsprechend der Tabelle einzeln an die digitalen Pins mit den Zahlen 2 bis 9. Auch die Pins ohne Wellensymbol können mit der <a target="_blank" rel="noopener" href="https://github.com/arduino-libraries/Servo">Arduino-Bibliothek Servo</a> Servos ansteuern.</li>
+<li>Kontrolliere die Verbindungen und prüfe, ob die Kabel bei jeder Bewegung frei bleiben. Wenn du umstecken musst, schalte zuerst das Servonetzteil aus und zieh USB ab.</li>
 </ol>
 </article>
-<article id="nullstellung" data-name="Programm und Nullstellung" data-view="0,160,40,65" hidden><h2>Servos vor dem Einbau zentrieren</h2><ol>
-<li>Lass die Beine und Servohebel zunächst ab. Lege die Servos so hin, dass sich die Abtriebswellen frei drehen können. Schalte die Servoversorgung noch nicht ein.</li>
-<li>Verbinde den Uno per USB. Öffne <a download href="Penny_Uno/Penny_Uno.ino">Penny_Uno.ino</a> in der Arduino IDE. Der Ordner dazu heißt ebenfalls <code>Penny_Uno</code>. Falls <code>Servo.h</code> fehlt, installiere im Bibliotheksverwalter <a target="_blank" rel="noopener" href="https://github.com/arduino-libraries/Servo">Servo von Arduino</a>.</li>
+<article id="nullstellung" data-name="Programm und Nullstellung" data-view="0,180,84,0" hidden><h2>Alle acht Wellen zentrieren</h2><ol>
+<li>Lass die Servohebel und Gelenke zunächst ab. Lege die Servos so hin, dass sich ihre Wellen frei drehen können. Lass das Servonetzteil ausgeschaltet.</li>
+<li>Verbinde den Uno per USB. Öffne <a href="Otto_Quad/Otto_Quad.ino" download="Otto_Quad.ino">Otto_Quad.ino</a> im gleichnamigen Ordner mit der Arduino IDE. Falls <code>Servo.h</code> fehlt, installiere im Bibliotheksverwalter <strong>Servo</strong> von Arduino.</li>
 <li>Wähle <strong>Arduino Uno</strong> aus dem Paket <strong>Arduino AVR Boards</strong> und den passenden USB-Port. Klicke auf <strong>Hochladen</strong>.</li>
-<li>Öffne den <strong>seriellen Monitor</strong> und wähle <strong>115200 Baud</strong>. Sende <code>?</code>. Du siehst die Befehle und die eingestellten Korrekturen. Der Monitor darf einen Zeilenumbruch anhängen.</li>
-<li>Schalte die Servoversorgung ein. Alle drei Servos fahren in ihre Mitte. Im unveränderten Programm erhalten sie dafür Impulse von 1500 µs. Die Welle eines bereits zentrierten Servos bewegt sich dabei kaum.</li>
-<li>Sende <code>1</code>, dann separat <code>t</code>. Nur der linke Antrieb darf kurz in beide Richtungen drehen. Warte auf <code>Neutral. Bereit.</code> und wiederhole den Test für <code>2</code> und <code>3</code>. Prüfe, ob die Nummern zu den Signalleitungen passen.</li>
-<li>Sende <code>n</code> und warte auf <code>Neutral. Bereit.</code>. Schalte zuerst die Servoversorgung aus und ziehe dann USB ab. Stecke die Beine bzw. Hebel in der vorgesehenen Stellung auf. Halte dabei die Wellen möglichst in der zuvor angefahrenen Stellung und drehe sie nicht mit Gewalt.</li>
+<li>Öffne den <strong>seriellen Monitor</strong> und wähle <strong>115200 Baud</strong>. Sende <code>?</code>. Du siehst die Befehle und die eingestellten Korrekturen. Ein angehängter Zeilenumbruch ist erlaubt.</li>
+<li>Schalte die Servoversorgung ein. Alle acht Servos fahren in die Mitte. Im unveränderten Programm erhalten sie Impulse von 1500 µs. Eine bereits zentrierte Welle bewegt sich dabei kaum.</li>
+<li>Sende <code>2</code>, dann separat <code>t</code>. Nur der Servo an D2 darf kurz ausschlagen und zurückkehren. Warte auf <code>Mitte. Bereit.</code> und wiederhole den Test nacheinander mit <code>3</code> bis <code>9</code>. Bestätige jeweils die Nummer auf dem Stecker.</li>
+<li>Sende <code>n</code> und warte auf <code>Mitte. Bereit.</code>. Schalte zuerst die Servoversorgung aus, zieh dann USB ab. Behalte die Wellenpositionen bei, während du die Servos in die Halter einsetzt.</li>
 </ol>
-<p><strong>Kontrolle</strong> · Alle drei Servos bleiben ohne Last ruhig. Wenn ein Servo dauerhaft dreht, kontrolliere seinen Typ. Ein Servo mit Endlosdrehung eignet sich hier nicht.</p>
+<p><strong>Montagestellung</strong><br>Die vier Hüften zeigen von oben gesehen quer zur Längsachse nach außen. Richte die Füße so aus, dass alle vier Sohlen flach auf einer ebenen Fläche stehen können. Die Spreizung für den Lauf entsteht später mit dem Befehl <code>h</code>. Wenn ein Gelenk deutlich schief steht, korrigiere seine Position auf der Verzahnung im stromlosen Zustand.</p>
+<blockquote>
+<p>Das Modell zeigt die Neutralstellung. In der Ansicht „Oben“ siehst du die acht Anschlüsse. Die Spreizung beim Gehen entsteht später durch das Programm.</p>
+</blockquote>
 </article>
-<article id="halter" data-name="Halter und Kippservo" data-view="2,30,22,12" hidden><h2>Kopf und vorderen Halter montieren</h2><p><button data-stufe="2" data-teil="bracket" data-yaw="-38" data-pitch="19" data-ex="47">Halter einzeln hervorheben ↗</button></p>
-<p><button data-stufe="2" data-teil="servoM" data-yaw="150" data-pitch="25" data-ex="29">Wellenrichtung prüfen ↗</button></p>
+<article id="rumpf" data-name="Hüftservos im Rumpf" data-view="2,180,68,28" hidden><h2>Wohin zeigt die Welle?</h2><p><button data-stufe="2" data-teil="vrS" data-yaw="180" data-pitch="65" data-ex="21">D2 vorne rechts ↗</button></p>
+<p><button data-stufe="2" data-teil="hrS" data-yaw="180" data-pitch="65" data-ex="21">D4 hinten rechts ↗</button></p>
+<p>Setze zuerst D2 in die Aufnahme vorne rechts. Die Ausgangswelle zeigt nach oben. Der runde Getriebeaufsatz liegt am <strong>vorderen</strong> Ende des Motorgehäuses. Bei D8 gilt dasselbe. Die beiden hinteren Servos D4 und D6 drehst du so, dass ihre Wellen am <strong>hinteren</strong> Ende liegen.</p>
 <ol>
-<li>Wenn du den Kopf verwendest, lege seine flache Lasche <strong>oben</strong> auf die schmale Zunge des Chassis. Die vier Augenöffnungen zeigen nach vorne. Stecke zwei M3-Schrauben durch die beiden mittigen Bohrungen und befestige die Muttern auf der Unterseite. Die Augenöffnungen sind für IR-Bauteile ausgelegt. Ein HC-SR04 benötigt einen eigenen Halter.</li>
-<li>Stelle den vorderen Halter auf die erhöhte Fläche direkt hinter dem Kopf. Die zwei weit auseinanderliegenden Laschen liegen unten auf dem Chassis. Der kurze Querbalken mit den zwei eng benachbarten Bohrungen liegt oben und zeigt Richtung Kopf.</li>
-<li>Richte die beiden unteren Löcher mit den seitlichen Bohrungen im Chassis aus. Verschraube den Halter mit zwei M3-Schrauben und Muttern. Ziehe beide Seiten abwechselnd an, bis der Halter fest sitzt.</li>
-<li>Setze Servo <strong>M</strong> von der Chassismitte aus in die Aufnahme. Die schmale Gehäuseseite passt zwischen die Wangen. Die Welle zeigt waagerecht nach hinten und liegt in der oberen Hälfte des Servos. Führe die untere Befestigungslasche in den breiten rechteckigen Schlitz im Boden. Lass das Kabel frei.</li>
-<li>Sichere die obere Lasche mit einer kleinen Servobefestigungsschraube durch die Lasche in die Vorbohrung des Halters. Falls sich der Servo bei bereits montiertem Halter nicht einfädeln lässt, löse dessen zwei M3-Schrauben und setze beides gemeinsam ein.</li>
+<li>Führe das Kabel seitlich aus der dafür offenen Stelle heraus. Halte die runde Gegenlageröffnung am Boden der Tasche frei.</li>
+<li>Setze das Gehäuse ganz in die Aufnahme. Stecke die zwei Befestigungsschrauben durch die Laschen und ziehe sie von Hand abwechselnd an. Stoppe, sobald die Laschen anliegen. Das Gehäuse darf sich beim Anziehen nicht verformen.</li>
+<li>Prüfe von unten, ob die runde Bohrung genau gegenüber der Welle liegt. Die gedachte Drehachse verläuft senkrecht durch den Servo.</li>
 </ol>
-<p><strong>Kontrolle</strong> · Die untere Lasche sitzt im Schlitz, das Gehäuse wackelt nicht. Beide Löcher auf dem oberen Querbalken sind frei. Sie nehmen später die Vorderbeine auf.</p>
+<p><strong>Kontrolle</strong> · Auf jeder Körperseite haben die beiden Wellen den größtmöglichen Abstand voneinander. Die Kabel liegen neben den Gehäusen und werden von keiner Schraube erfasst.</p>
 </article>
-<article id="mitte" data-name="Mittleres Beinpaar" data-view="3,156,15,0" hidden><h2>Die Wippe befestigen</h2><p><button data-stufe="3" data-teil="mitte" data-yaw="148" data-pitch="18" data-ex="60">Wippe anheben ↗</button></p>
-<p>Das weiße Kunststoffteil mit der verzahnten Aufnahme heißt <strong>Servohorn</strong>. Die kleine mittige Schraube sichert das Horn auf der Welle. Eine weitere, seitlich versetzte Schraube verbindet das Horn mit dem gedruckten Bein. Das große Loch im Druckteil dient als Zugang zur Wellenschraube.</p>
+<article id="gelenk" data-name="Gabel, Stift und Hebel" data-view="4,-35,19,17" hidden><h2>Die erste Hüfte montieren</h2><p><button data-stufe="4" data-teil="vrH" data-yaw="-32" data-pitch="29" data-ex="38">Gabel A ansehen ↗</button></p>
+<p><button data-stufe="4" data-teil="vrP" data-yaw="-32" data-pitch="-49" data-ex="17">Lagerstift unten ansehen ↗</button></p>
+<p>Alle acht Gelenke arbeiten nach demselben Prinzip. Auf einer Seite treibt die verzahnte Welle den weißen Hebel an. Auf der Gegenseite stützt der runde Druckstift die Gabel. Übe diese Reihenfolge zuerst an der Hüfte vorne rechts.</p>
 <ol>
-<li>Lege das Horn an die Seite von <code>CenterLegs</code>, die zum Servo zeigen wird. Seine verzahnte Aufnahme zeigt zum Servo. Richte seine Nabe auf das große Loch aus.</li>
-<li>Im Referenzmodell zeigt der einzelne Hornarm in Pennys Fahrtrichtung gesehen nach rechts. Die kleinen Löcher im Druckteil liegen je <strong>13 mm</strong> von der Mitte entfernt. Halte das Horn gegen das Licht und prüfe, ob ein Loch fluchtet.</li>
-<li>Verbinde das Horn mit dem Beinpaar durch das passende kleine Loch. Verwende eine Schraube, die im Horn sicher greift oder sich mit einer passenden Mutter sichern lässt. Prüfe den Freigang zur Servofront. Falls das Lochbild nicht passt, vergleiche zuerst die übrigen Hörner aus dem Servobeutel.</li>
-<li>Setze das Beinpaar mit dem Horn auf die zentrierte Welle. Die beiden Füße zeigen nach unten und stehen gleich hoch. Drehe die Original-Wellenschraube durch die große Öffnung ein. Wenn der Querarm schief steht, nimm das Horn ab und versetze es auf der Verzahnung um einen Zahn.</li>
+<li><strong>Gabel ansetzen.</strong> Führe die offene Gabel der Hüfte A von der rechten Seite über D2. Die Wange mit Bügel und kleiner Bohrung liegt oben an der Welle. Die Wange mit der großen Öffnung liegt unten am Boden der Servotasche. Halte die Hüfte gerade seitlich vom Rumpf weg.</li>
+<li><strong>Lagerstift einsetzen.</strong> Stecke den kurzen, dünneren Ansatz des Stifts von unten durch die große Gabelöffnung in die kleinere Bohrung im Taschenboden. Sein breiter zylindrischer Teil bleibt in der großen Gabelöffnung. Die flache Stirnseite zeigt von der Tasche weg. Der Stift ist eine zweite Lagerstelle, keine Schraube.</li>
+<li><strong>Stiftsitz prüfen.</strong> Halte die Gabel fest und kippe den ausgeschalteten Aufbau vorsichtig über der Arbeitsfläche. Der Stift muss in der festen Aufnahme bleiben und die Gabel muss sich um den dicken Teil drehen können. Es gibt im Stift kein durchgehendes Schraubloch. Fällt er heraus, prüfe zuerst Grate, Maße und die Passung eines zweiten Stifts. Bei zu losem Sitz muss der kurze Ansatz passend nachgearbeitet oder neu gedruckt werden. Setze den Roboter erst mit gesicherten Stiften in Bewegung.</li>
+<li><strong>Hebel einführen.</strong> Schiebe das schmale Ende des weißen einarmigen Servohebels von der runden Bohrung aus unter den kleinen Bügel. Seine verzahnte Nabe zeigt durch das kleine Loch zur Welle. Der freie Arm verläuft vom Rumpf in Richtung Fußservo.</li>
+<li><strong>Verzahnung sichern.</strong> Setze die Nabe auf die Welle, ohne den Servo zu verdrehen. Wähle den Zahn, bei dem die Hüfte in der Draufsicht möglichst rechtwinklig vom Körper absteht. Drehe die kurze Original-Wellenschraube in die Mitte des Hebels. Der Hebel muss auf der Welle sitzen und darf nicht aus dem Bügel herausrutschen.</li>
 </ol>
-<p><strong>Kontrolle</strong> · Richtig montiert kann das mittlere Beinpaar um eine Achse in Laufrichtung kippen. Die Füße stehen auf gegenüberliegenden Seiten des Chassis. Die Welle soll sich bei der Montage nicht mitdrehen.</p>
+<p><strong>Kontrolle</strong> · Die gegenüberliegenden Lager liegen auf derselben Achse. Beide Gabelwangen sind parallel. Der Servohebel wird vom Bügel mitgenommen und der Stift bleibt an seinem Platz. Falls du die Gabel nur durch starkes Aufbiegen aufsetzen kannst, nimm den Stift heraus und setze zuerst die Gabel auf.</p>
 </article>
-<article id="hinten" data-name="Hintere Servos und Beine" data-view="5,156,31,0" hidden><h2>Hinterbeine montieren</h2><p><button data-stufe="4" data-teil="" data-yaw="156" data-pitch="50" data-ex="45">Servos ohne Beine zeigen ↗</button></p>
-<p><button data-stufe="5" data-teil="hL" data-yaw="180" data-pitch="65" data-ex="20">Hinterbein links prüfen ↗</button></p>
+<article id="beine" data-name="Fußservos und Beine" data-view="6,-30,18,0" hidden><h2>Das erste Bein anbringen</h2><p><button data-stufe="5" data-teil="vrF" data-yaw="-31" data-pitch="13" data-ex="35">D3 mit Welle nach vorne ↗</button></p>
+<p><button data-stufe="6" data-teil="vrB" data-yaw="-24" data-pitch="10" data-ex="40">Bein A vorne rechts ↗</button></p>
+<p><button data-stufe="6" data-teil="vrQ" data-yaw="-125" data-pitch="14" data-ex="47">Gegenlager am Fuß ↗</button></p>
 <ol>
-<li>Setze <strong>L</strong> und <strong>R</strong> nebeneinander zwischen die beiden hinteren Querstege. Die Laschen liegen auf den Stegen. Die Wellen zeigen senkrecht nach oben und befinden sich nahe am abgerundeten Heck.</li>
-<li>Verlege die Kabel, bevor du die Laschen festschraubst. Pro Servo greift eine Befestigungsschraube in den vorderen und eine in den hinteren Steg. Die vier außen in der flachen Bodenplatte liegenden Sechskanttaschen bleiben für den externen Uno frei.</li>
-<li>Lege die passenden Hinterbeine bereit. Das große Loch jedes Hinterbeins liegt über der Servowelle. Der Hornarm liegt unter dem waagerechten Teil des Beins und weist nach außen.</li>
-<li>Die beiden kleinen Löcher jedes Hinterbeins liegen <strong>6 und 14 mm</strong> von der Wellenmitte entfernt. Im Referenzmodell fluchtet das Loch bei 14 mm mit dem Horn. Verbinde jedes Bein an einer passenden Stelle fest mit dem Horn. Das äußere Gelenkloch für die Schubstange bleibt frei.</li>
-<li>Stecke die Hörner auf die zentrierten Wellen. Beide waagerechten Beinarme stehen in der Draufsicht auf einer geraden Linie quer zum Chassis. Sichere die Hörner mit den Original-Wellenschrauben.</li>
+<li>Setze D3 in die rechteckige Tasche am freien Ende der Hüfte A. Die lange Seite des Gehäuses steht senkrecht, die beiden Laschen liegen übereinander. Die Welle sitzt <strong>unten</strong> und zeigt waagerecht nach <strong>vorn</strong>. Die Gegenlageröffnung zeigt nach hinten.</li>
+<li>Führe die Leitung mit einem lockeren Bogen zurück zum Rumpf. Lass so viel Spiel, dass sie bei beiden Hüftstellungen frei bleibt. Befestige das Gehäuse mit zwei Schrauben an den Laschen.</li>
+<li>Nimm das Bein A. Setze die Gabel über den Fußservo. Die Wange mit Bügel zeigt nach vorn zur Welle, die große runde Öffnung nach hinten zum Gegenlager. Setze den Stift diesmal waagerecht von hinten ein. Prüfe seinen Sitz wie im Abschnitt „Die beiden Seiten eines Gelenks verbinden“.</li>
+<li>Halte die obere Gabel schräg nach außen und unten. Am Knick verläuft der Fuß wieder steiler nach unten zur Aufstandsfläche. Richte die kleine, flache Sohle möglichst parallel zur Tischfläche aus. Ein gerades Lineal unter den Füßen hilft dabei. Die Gabel liegt dann ungefähr <strong>55° von der Senkrechten</strong> entfernt. Das ist ein Winkel am Druckteil und kein Eingabewert für den Servo.</li>
+<li>Schiebe den Hornarm durch den Bügel in Richtung Fuß. Drücke die Nabe auf die Welle und sichere sie mit der kurzen Wellenschraube.</li>
+<li>Baue die anderen drei Ecken anhand der Tabelle zur Teilezuordnung auf. An den beiden Hinterbeinen zeigt die Hornseite des Fußservos nach hinten. Dort steckst du den Gegenlagerstift von vorn ein.</li>
 </ol>
-<p><strong>Kontrolle</strong> · Die Hinterbeine zeigen seitlich nach außen. Nichts streift an Gehäuse oder Kabeln. Falls eine Welle beim Anbringen verdreht wurde, nimm das Horn ab und wiederhole die Zentrierung aus Schritt 2.</p>
+<p><strong>Kontrolle</strong> · Alle vier Hüften stehen in der Mittelstellung seitlich ab. Die Füße einer Seite zeigen in dieselbe Richtung nach außen und alle vier Sohlen erreichen etwa dieselbe Höhe. Die acht Leitungen und Stifte sind sichtbar oder gut erreichbar.</p>
 </article>
-<article id="vorne" data-name="Vorderbeine und Schubstangen" data-view="0,40,40,0" hidden><h2>Vorder- und Hinterbeine koppeln</h2><p><button data-stufe="6" data-teil="" data-yaw="24" data-pitch="44" data-ex="22">Vorderachsen zeigen ↗</button></p>
-<p><button data-stufe="7" data-teil="stangeL" data-yaw="180" data-pitch="80" data-ex="0">Stange links prüfen ↗</button></p>
+<article id="augen" data-name="Kopf, Sensor und Summer" data-view="0,14,8,17" hidden><h2>Kopf aufsetzen und Augen testen</h2><p><button data-stufe="7" data-teil="augen" data-yaw="18" data-pitch="12" data-ex="70">Sensor hinter den Öffnungen ↗</button></p>
 <ol>
-<li>Lege die Vorderbeine auf den oberen Querbalken des vorderen Halters. Das Loch am abgerundeten, inneren Ende kommt auf den Drehpunkt. Das Loch nahe am Knick zum Fuß bleibt für die Schubstange frei.</li>
-<li>Baue beide Vorderachsen von oben nach unten auf. Die Reihenfolge ist <strong>Schraubenkopf → Vorderbein → dünne Nylonscheibe → Querbalken → gesicherte Mutter</strong>. Ziehe nur so weit an, dass das Gelenk frei schwenkt und kaum wackelt.</li>
-<li>Lege je eine Schubstange unter die beiden Beinarme derselben Seite. Die Ösen liegen außen. Die langen geraden Mittelstücke sind <strong>zur Körpermitte</strong> versetzt. Die Stangen verlaufen spiegelbildlich und kreuzen sich nicht.</li>
-<li>Befestige jede Stange zuerst hinten, dann vorne. Die Reihenfolge ist <strong>Schraubenkopf → Beinarm → dünne Nylonscheibe → Stangenöse → gegebenenfalls weitere Scheibe → gesicherte Mutter</strong>. Verwende vorne und hinten gleich dicke Zwischenscheiben.</li>
-<li>Die beiden Stangen müssen ohne Verbiegen auf die Gelenke passen. Bei Versatz prüfe zuerst die Lage der Hörner und die Zuordnung der Beine. Drücke die Servowellen beim Ausrichten nicht mit der Hand weiter.</li>
+<li>Probiere den Kopf zunächst leer aus. Seine offene Seite zeigt nach unten. Die beiden Augen schauen über die Spitze des Rumpfpfeils hinweg. Die seitlichen Rastnasen gehören in die beiden länglichen Fenster des Rumpfes. Führe die Nasen von innen an die Fenster und drücke die Seiten beim Aufsetzen nur leicht zusammen.</li>
+<li>Wenn du einen HC-SR04 als Augen verwendest, setze die Platine von innen an die Front. Lass beide Kapseln gleich weit durch die Öffnungen ragen. Der Bewegungs-Sketch benötigt den Sensor nicht. Lass ihn für den ersten Test ohne elektrische Verbindung. Ein locker sitzendes Modul muss vor dem Laufen sicher gehalten oder herausgenommen werden.</li>
+<li>Für den Aufbau mit externem Uno kann der Kopf beim ersten Laufversuch offen bleiben. Lege alle Kabel zugfrei über eine freie Öffnung. Sitzt eine Leitung auf der Gehäusekante oder klemmt an einer Rastnase, nimm den Kopf wieder ab.</li>
 </ol>
-<p><strong>Kontrolle</strong> · Von oben gesehen stehen die waagerechten Teile der Vorder- und Hinterbeine auf jeder Seite parallel. Der Abstand der beiden Drehpunkte einer Schubstange beträgt im Modell rund <strong>87,2 mm</strong>. Die Mittelbeine haben Platz unter den beiden Stangen.</p>
-</article>
-<article id="justieren" data-name="Kontrolle und Feineinstellung" data-view="0,10,7,0" hidden><h2>Aufbocken und einzeln testen</h2><p><strong>Kontrolle der Mechanik</strong><br>Von oben gesehen stehen die seitlichen Beinschenkel ungefähr rechtwinklig zur Längsachse. Vorder- und Hinterbein jeder Seite sind parallel. Beide mittleren Füße stehen gleich hoch. Falls ein Bein deutlich schief steht, korrigiere seine Position auf der Verzahnung bei abgeschaltetem Strom.</p>
-<h3>Vor dem Bodentest abhaken</h3>
-<ul>
-<li><input disabled="" type="checkbox"> Alle drei Hörner sitzen mit ihrer Wellenschraube fest. Zwischen Horn und gedrucktem Bein gibt es kein Spiel.</li>
-<li><input disabled="" type="checkbox"> Die zwei Vorderachsen und die vier Stangengelenke sind gesichert und beweglich.</li>
-<li><input disabled="" type="checkbox"> Die Leitungen laufen mit etwas Spiel zum externen Uno und zur Servoversorgung. Keine Leitung verläuft zwischen Stange und Bein.</li>
-<li><input disabled="" type="checkbox"> Stelle Penny auf einen schmalen, stabilen Sockel unter der Bodenplatte. Alle sechs Füße schweben frei. Halte die Hände aus dem Bewegungsbereich.</li>
-<li><input disabled="" type="checkbox"> Schalte ein und prüfe zuerst die Neutralstellung. Teste danach jede Seite einzeln mit kleinem Ausschlag. Links müssen beide linken Beine gemeinsam vor- und zurückschwenken, rechts beide rechten. Der Mittelservo hebt einen Fuß und senkt den anderen.</li>
-<li><input disabled="" type="checkbox"> Bei anhaltendem Brummen, einem feststehenden Bein oder einer verbogenen Stange schaltest du sofort die Servoversorgung ab. Löse die betreffende Verbindung und prüfe den Freigang. Erst wenn die Einzeltests gelingen, folgt ein einzelner Schritt auf einer ebenen Fläche.</li>
-</ul>
-<h3>Im seriellen Monitor</h3>
-<p>Stütze das Chassis mittig auf einem stabilen kleinen Sockel ab. Alle sechs Füße und beide Schubstangen brauchen freien Platz. Verbinde den Uno mit USB, öffne den Monitor und schalte dann die Servoversorgung ein.</p>
+<h3>Optionale Anschlüsse</h3>
+<p>Der mitgelieferte Kopf hat zwei Öffnungen für den <strong>HC-SR04</strong>. Der Sensor und der passive Piezo-Summer sind für die Bewegungen optional. Probiere sie erst aus, wenn die Gelenke einzeln funktionieren.</p>
+<p><strong>Ziehe USB ab und schalte die Servoversorgung aus, bevor du etwas umsteckst.</strong> Die folgenden Anschlüsse gelten für den 5-V-Uno R3. Verwende die Beschriftung der Pins auf dem Modul, denn die Steckerreihenfolge kann je nach Bauart abweichen.</p>
 <div class="tabelle"><table>
 <thead>
 <tr>
-<th>Eingabe</th>
+<th>Bauteil</th>
+<th>Anschluss am Uno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HC-SR04 · VCC</td>
+<td>5V des Uno für den Sensor</td>
+</tr>
+<tr>
+<td>HC-SR04 · GND</td>
+<td>GND des Uno</td>
+</tr>
+<tr>
+<td>HC-SR04 · TRIG</td>
+<td>D12</td>
+</tr>
+<tr>
+<td>HC-SR04 · ECHO</td>
+<td>D11</td>
+</tr>
+<tr>
+<td>Passiver Piezo-Summer · +</td>
+<td>Über 330 Ω an D13</td>
+</tr>
+<tr>
+<td>Passiver Piezo-Summer · −</td>
+<td>GND des Uno</td>
+</tr>
+</tbody></table></div>
+<p>Die roten Servokabel bleiben ausschließlich an der separaten 5-V-Quelle. Schließe nur den kleinen Ultraschallsensor an den 5-V-Pin des Uno an. Die beiden Plusleitungen bleiben getrennt.</p>
+<ol>
+<li>Probiere den Sensor zunächst lose aus. Verbinde USB, öffne den seriellen Monitor mit 115200 Baud und lass die Servoversorgung für diesen Test aus.</li>
+<li>Halte in etwa 20 cm Entfernung eine ebene Fläche vor beide Schallkapseln. Sende <code>m</code>. Der Monitor zeigt genau eine Messung an. Ändere die Entfernung und sende erneut <code>m</code>. Bei fehlendem Echo prüfe TRIG und ECHO, die Versorgung und die Ausrichtung.</li>
+<li>Sende <code>p</code>. Der passive Piezo-Summer sollte einmal kurz piepen. Ohne angeschlossenen Summer kann auch die eingebaute LED an D13 kurz aufleuchten.</li>
+<li>Trenne USB. Setze das Modul von innen in den Kopf, sichere es gegen Verrutschen und halte die Leitungen aus den Gelenken heraus. Lass bei Bedarf den Kopf offen, bis die Verkabelung passt.</li>
+</ol>
+<p>Die Befehle <code>m</code> und <code>p</code> sind nur in der Mitte oder im Stand verfügbar. Eine Messung löst keine Bewegung aus. Der Sketch hält vor Hindernissen nicht automatisch an.</p>
+<h3>Was aus dem Schaltbild entfällt</h3>
+<p>Das Nano-I/O-Shield vereinfacht den Anschluss am Nano. Für den externen Uno übernimmt eine separate, belastbare Stromverteilung diese Aufgabe. Das Bluetooth-Modul, die LED-Matrix, der LiPo-Akku mit Wandler und die Batterieüberwachung sind in diesem Versuchsaufbau nicht angeschlossen. Der mitgelieferte Ultraschallkopf hat keine passende Frontöffnung für die LED-Matrix.</p>
+<p><a target="_blank" rel="noopener" href="https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf">Zum Datenblatt des HC-SR04</a></p>
+</article>
+<article id="justieren" data-name="Richtung und Feineinstellung" data-view="0,0,6,0" hidden><h2>Aufbocken und einzeln testen</h2><ul>
+<li><input disabled="" type="checkbox"> Die acht Lagerstifte und die Wellenschrauben sitzen fest.</li>
+<li><input disabled="" type="checkbox"> Die Leitungen haben an jedem Gelenk Spiel.</li>
+<li><input disabled="" type="checkbox"> Alle vier Füße hängen frei. Die Servoversorgung lässt sich sofort ausschalten.</li>
+</ul>
+<p>Stütze Otto unter dem Körper auf einem stabilen Sockel ab. Alle vier Füße müssen den Boden frei verlassen können. Halte die Hände aus dem Bewegungsbereich. Verbinde den Uno per USB und öffne den seriellen Monitor. Schalte dann die Servoversorgung ein.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Sende jeweils ein Zeichen</th>
 <th>Wirkung</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>1</code>, <code>2</code>, <code>3</code></td>
-<td>Linke Seite, rechte Seite oder Mitte auswählen</td>
+<td><code>2</code> bis <code>9</code></td>
+<td>Den Servo mit dieser <strong>Pinnummer</strong> auswählen</td>
 </tr>
 <tr>
 <td><code>t</code></td>
-<td>Gewählten Servo langsam in beide Richtungen bewegen und zentrieren</td>
+<td>Ausgewähltes Gelenk geringfügig bewegen und wieder zentrieren</td>
 </tr>
 <tr>
 <td><code>+</code> oder <code>-</code></td>
-<td>Nullstellung des gewählten Servos um 10 µs ändern, bis höchstens ±100 µs</td>
+<td>Nullstellung um 10 µs ändern, bis höchstens ±100 µs</td>
 </tr>
 <tr>
 <td><code>u</code></td>
-<td>Bewegungsrichtung des gewählten Servos für Test und Gang umkehren</td>
+<td>Bewegungsrichtung des ausgewählten Servos umkehren</td>
 </tr>
 <tr>
 <td><code>?</code></td>
 <td>Auswahl, Korrekturen und Richtungen anzeigen</td>
 </tr>
 <tr>
-<td><code>e</code></td>
-<td>Einen Gangzyklus ausführen und wieder zentrieren</td>
+<td><code>h</code></td>
+<td>Aus der Mitte langsam in die gespreizte Standstellung fahren</td>
 </tr>
 <tr>
-<td><code>g</code></td>
-<td>Vier Gangzyklen ausführen und wieder zentrieren</td>
+<td><code>e</code> oder <code>g</code></td>
+<td>Aus dem Stand einen bzw. vier Gangzyklen ausführen und wieder stehen bleiben</td>
+</tr>
+<tr>
+<td><code>m</code> oder <code>p</code></td>
+<td>Einmal Abstand messen oder einen Testton ausgeben. Nur in Mitte oder Stand mit den <a href="#augen">optionalen Bauteilen</a></td>
 </tr>
 <tr>
 <td><code>s</code></td>
@@ -424,19 +465,21 @@
 </tr>
 <tr>
 <td><code>n</code></td>
-<td>Langsam zur eingestellten Mitte fahren und die Steuerung wieder freigeben</td>
+<td>Zur eingestellten Mitte fahren und die Einzeltests wieder freigeben</td>
 </tr>
 </tbody></table></div>
-<p>Sende immer ein Zeichen auf einmal. Während der Bewegung sind nur <code>s</code>, <code>n</code> und <code>?</code> verfügbar. Nach <code>s</code> bleiben die Servos unter Strom. Bei einer Blockade schaltest du direkt das Servonetzteil ab.</p>
-<p><strong>Beispiel für die linke Seite</strong><br>Sende <code>1</code>, dann einmal <code>+</code>. Wird die Stellung besser, korrigiere bei Bedarf in derselben Richtung weiter. Wird sie schlechter, geh mit <code>-</code> zurück. Sende <code>t</code> und prüfe, ob die Schubstange das Vorderbein ohne Klemmen mitnimmt. Wiederhole die Prüfung rechts und an der mittleren Wippe. Bei einer groben Fehlstellung hilft es, das Bein stromlos um einen Zahn umzusetzen.</p>
-<p><strong>Einstellungen behalten</strong><br>Die Änderungen gelten bis zum nächsten Reset. Auch das erneute Öffnen des seriellen Monitors kann den Uno zurücksetzen. Sende nach der Justage <code>?</code> und notiere beide Dreiergruppen. Trage die ausgegebenen Werte oben im Sketch bei <code>TRIMM_US</code> und <code>RICHTUNG</code> jeweils in der Reihenfolge <strong>links, rechts, Mitte</strong> ein. Schalte die Servoversorgung vor dem erneuten Hochladen aus. Prüfe danach mit <code>?</code>, ob die Werte stimmen.</p>
+<p><strong>Erst die Richtung prüfen.</strong> Sende <code>2</code>, dann <code>t</code>. Die rechte vordere Hüfte soll den Fuß ein kleines Stück <strong>nach vorn</strong> bewegen und wieder zurückführen. Sende <code>3</code>, dann <code>t</code>. Der rechte vordere Fuß soll sich kurz <strong>heben</strong> und danach absenken. Falls eine Bewegung umgekehrt erfolgt, warte auf <code>Mitte. Bereit.</code>, sende <code>u</code> und prüfe mit <code>t</code> erneut.</p>
+<p>Wiederhole diesen Test mit <strong>jedem</strong> Gelenk. Für alle geraden Pins gilt „nach vorn“, für alle ungeraden „anheben“. Wenn sich das falsche Gelenk bewegt, prüfe die Beschriftung und die Verkabelung bei getrennter Versorgung.</p>
+<p><strong>Dann fein ausrichten.</strong> Wähle den betreffenden Pin und sende einmal <code>+</code>. Wird die Stellung besser, korrigiere bei Bedarf in derselben Richtung weiter. Wird sie schlechter, geh mit <code>-</code> zurück. Die Hüften sollen jetzt symmetrisch seitlich stehen und die vier Sohlen auf gleicher Höhe liegen. Bei einer großen Abweichung die Verzahnung stromlos um einen Zahn versetzen und erneut prüfen.</p>
+<p><strong>Einstellungen behalten.</strong> Die Änderungen gelten bis zum nächsten Reset. Auch das erneute Öffnen des seriellen Monitors kann den Uno zurücksetzen. Sende <code>?</code> und notiere beide Zahlengruppen. Übertrage sie im Sketch in <code>TRIMM_US</code> und <code>RICHTUNG</code>, immer in der Reihenfolge <strong>D2 bis D9</strong>. Schalte die Servoversorgung vor dem erneuten Hochladen aus. Prüfe danach mit <code>?</code>, ob die Werte stimmen.</p>
 </article>
-<article id="laufen" data-name="Lauftest und Fehlersuche" data-view="0,55,17,0" hidden><h2>Der erste Gangzyklus</h2><ol>
-<li>Lass Penny zunächst auf dem Sockel. Sende <code>e</code> und beobachte den Ablauf. Die Wippe kippt, die beiden Seitenpaare schwenken gegenläufig, die Wippe kippt zur anderen Seite und die Beinpaare schwenken zurück. Zum Schluss stehen alle Beine wieder mittig.</li>
-<li>Wenn sich alle Gelenke frei bewegen, schalte die Servoversorgung aus. Stelle Penny auf eine ebene, griffige Fläche mit Abstand zur Tischkante. Führe die Kabel von oben mit genügend Spiel nach. Sorge dafür, dass keine Schubstange an einem Kabel hängen bleibt.</li>
-<li>Schalte die Servoversorgung ein und sende erneut <code>e</code>. Die mittlere Wippe verlagert das Gewicht so, dass sich jeweils zwei Seitenbeine und der gegenüberliegende mittlere Fuß abstützen. Beobachte die Füße von der Seite.</li>
-<li>Erst wenn der Einzeldurchlauf funktioniert, sende <code>g</code>. Penny führt vier Zyklen aus und bleibt dann stehen. Die Strecke hängt von Untergrund, Ausschlag und Kabelzug ab. Diese Version erkennt keine Hindernisse.</li>
-<li>Zum Ausschalten <code>n</code> senden, die Rückkehr zur Mitte abwarten, dann die externe Servoversorgung abschalten und USB abziehen.</li>
+<article id="laufen" data-name="Lauftest und Fehlersuche" data-view="0,38,12,0" hidden><h2>Der erste Gangzyklus</h2><ol>
+<li><strong>Stand auf dem Sockel prüfen.</strong> Sende <code>h</code>. Die beiden vorderen Hüften öffnen sich nach vorn, die hinteren nach hinten. Der Körper liegt zwischen vier symmetrisch gespreizten Beinen. Bei einer falschen Bewegung mit <code>n</code> zur Mitte zurückkehren und das betroffene Gelenk erneut testen.</li>
+<li><strong>Einen Zyklus beobachten.</strong> Warte auf <code>Stand.</code>, dann sende <code>e</code>. Zuerst hebt Otto die Diagonale <strong>vorn rechts und hinten links</strong>, schwenkt diese Beine nach vorn und setzt sie ab. Dann hebt er <strong>vorn links und hinten rechts</strong>, führt die Hüften zurück zur Standstellung und setzt beide Füße ab.</li>
+<li><strong>Auf den Boden wechseln.</strong> Sende <code>n</code>, warte auf die Mitte und schalte die Servoversorgung aus. Stelle Otto auf eine ebene, griffige Fläche mit Abstand zur Tischkante. Lass die Kabel locker von oben mitlaufen. Schalte die Servoversorgung ein, sende <code>h</code> und beobachte den Stand.</li>
+<li><strong>Ersten Lauf versuchen.</strong> Sende nach Erreichen des Stands <code>e</code>. Erst wenn Otto die Füße frei anhebt und stabil bleibt, probiere mit <code>g</code> vier Zyklen. Beim Wechsel der Diagonalen ruht das Gewicht kurz auf zwei Füßen. Die Balance hängt von Montage, Untergrund, Kabelführung und Gewichtsverteilung ab. Der Sketch erkennt keine Hindernisse.</li>
+<li><strong>Stoppen.</strong> Während einer Bewegung sind <code>s</code>, <code>n</code> und <code>?</code> verfügbar. Nach <code>s</code> bleiben die Servos unter Strom. Mit <code>n</code> kehrst du zur Mitte zurück, sofern die Mechanik frei ist. Bei einer Blockade sofort das Servonetzteil abschalten.</li>
+<li><strong>Ausschalten.</strong> Lass Otto die Mitte erreichen, schalte zuerst die Servoversorgung aus und ziehe dann das USB-Kabel ab.</li>
 </ol>
 <h3>Wenn etwas nicht stimmt</h3>
 <div class="tabelle"><table>
@@ -447,43 +490,41 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Im Monitor erscheinen unlesbare Zeichen.</td>
-<td>115200 Baud und den USB-Port prüfen.</td>
+<td>Der Monitor zeigt unlesbare Zeichen.</td>
+<td>115200 Baud und USB-Port kontrollieren.</td>
 </tr>
 <tr>
-<td>Ein Servo zittert oder der Uno startet neu.</td>
-<td>Abschalten. Gemeinsame Masse, Steckkontakte und die Spannung der Servoversorgung unter Last prüfen lassen.</td>
+<td><code>e</code> oder <code>g</code> löst keinen Lauf aus.</td>
+<td>Nach einem Stopp <code>n</code> senden. Anschließend <code>h</code> senden und die Meldung <code>Stand.</code> abwarten.</td>
 </tr>
 <tr>
-<td>Ein Servo brummt stark oder bewegt sich kaum.</td>
-<td>Sofort abschalten. Gelenkschrauben, Freigängigkeit, Einbaulage und Nullstellung prüfen.</td>
+<td>Ein Gelenk klemmt oder brummt stark.</td>
+<td>Servonetzteil sofort ausschalten. Achse, Schrauben, Kabelführung und Verzahnung prüfen.</td>
 </tr>
 <tr>
-<td>Beide Seitenpaare schwenken gleichzeitig nach vorn.</td>
-<td>Mit <code>1</code>, <code>t</code> und anschließend <code>2</code>, <code>t</code> einzeln prüfen. Bei gleicher Schwenkrichtung der Füße die Richtung eines Seitenservos mit <code>u</code> umkehren.</td>
+<td>Mehrere Servos zittern oder der Uno startet neu.</td>
+<td>Abschalten. Gemeinsame Masse, Steckkontakte und Spannung der Quelle unter Last durch die Lehrkraft prüfen lassen.</td>
 </tr>
 <tr>
-<td>Die Beinpaare laufen gegenläufig, aber Penny geht rückwärts.</td>
-<td><code>3</code> wählen, <code>u</code> senden und mit <code>e</code> die umgekehrte Kippfolge prüfen.</td>
-</tr>
-<tr>
-<td>Die Füße schleifen trotz korrekter Ausrichtung.</td>
-<td>Kabel entlasten und die Wippe prüfen. Wenn sie frei läuft, im Sketch nur den dritten Wert von <code>HUB_US</code> in Schritten von 10 µs erhöhen. Vor jedem Upload die Servoversorgung ausschalten und danach auf dem Sockel testen. Die Software begrenzt den Ausschlag auf 180 µs je Richtung.</td>
+<td>Ein Fuß schleift, Otto dreht sich oder kippt.</td>
+<td>Auf dem Sockel jeden der acht Richtungstests wiederholen. Danach gleiche Sohlenhöhe, freie Gelenke und Kabelzug prüfen. Die Bodenprobe erst fortsetzen, wenn die Diagonalen sauber wechseln.</td>
 </tr>
 </tbody></table></div>
-<h3>Hintergrund zum Gang</h3>
-<p>Die <a target="_blank" rel="noopener" href="https://github.com/ssloy/penny#gait-sequences">Gangfolge von Penny #3</a> verwendet vier abwechselnde Phasen. Der Uno-Sketch ergänzt einen langsamen Übergang aus der Mitte und zurück. Er verwendet bewusst kleine Anfangsausschläge. Die <a target="_blank" rel="noopener" href="https://github.com/ssloy/penny#the-motherboard">Originalelektronik</a> mit ATmega8 und Infrarotsensoren ist dafür entbehrlich.</p>
-<p>Der Sketch wurde mit dem AVR-Werkzeugsatz für den Uno R3 und der Servo-Bibliothek 1.3.0 kompiliert. Softwaretests haben die Sollwerte der Einzelfahrten, die Gangfolge, den Stopp und die Trimmung geprüft. Der praktische Aufbau und die Laufbewegung müssen am gedruckten Modell erprobt werden.</p>
-<h3>Quellen zur Mechanik</h3>
-<p>Die Einbaulagen und Maße sind aus den Einzelteilen und der <a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/tree/0526dc4/hardware/body">zusammengesetzten Penny-Baugruppe</a> abgeleitet. Die <a target="_blank" rel="noopener" href="https://github.com/ssloy/penny/tree/0526dc4#the-body">Montagefotos von Penny #3</a> zeigen die Teile und ein Nylongelenk. Die <a target="_blank" rel="noopener" href="https://community.robotshop.com/robots/show/penny">ursprüngliche Konstruktion von Jeremy Zimmer</a> arbeitet mit einer kleinen Platine. Bei dieser Unterrichtsvariante bleibt der Uno extern. Die Reihenfolge und die Befestigungsvorschläge sind am realen Druck und an den tatsächlich verwendeten Servos zu überprüfen.</p>
+<h3>Technische Grundlage und Teststand</h3>
+<p>Die Zuordnung entspricht dem Schaltbild auf Seite 2 der Modellbeschreibung und den <a target="_blank" rel="noopener" href="https://github.com/jarsoftelectrical/OTTOquad/blob/2facba378ef6d9c3b466f41a227bd49b4e47c0c9/firmwareVER_9/OTTOKame.cpp#L22-L38">Pinzuweisungen im Originalprojekt</a>. Die <a target="_blank" rel="noopener" href="https://github.com/jarsoftelectrical/OTTOquad/blob/2facba378ef6d9c3b466f41a227bd49b4e47c0c9/firmwareVER_9/OTTOKame.cpp#L260-L310">Originalfirmware</a> wechselt die beiden Diagonalen. Der Uno-Sketch setzt dieses Prinzip mit sechs langsamen Phasen um. Die <a target="_blank" rel="noopener" href="https://github.com/jarsoftelectrical/OTTOquad/blob/2facba378ef6d9c3b466f41a227bd49b4e47c0c9/firmwareVER_9/OTTOKame.cpp#L364-L377">gespreizte Grundstellung</a> wird hier erst auf Befehl angefahren. Die Startwerte der Servorichtungen musst du am eigenen Aufbau prüfen.</p>
+<p>Der Sketch wurde für den Uno R3 mit der Servo-Bibliothek 1.3.0 kompiliert. Softwaretests prüfen die acht Pinzuweisungen, Einzelbewegungen, Korrekturgrenzen, Phasenfolge und den Stopp. Der mechanische Aufbau und ein freier Lauf am gedruckten Modell stehen als Praxistest aus.</p>
+<h3>Welche Vorlage gehört zu diesem Aufbau?</h3>
+<p>Die <a target="_blank" rel="noopener" href="https://www.printables.com/model/167324-otto-diy-quadruped-robot">Printables-Vorlage von Otto Robot</a> nennt auf den Seiten 4 und 5 der mitgelieferten Modellbeschreibung zwei Varianten. Diese Anleitung verwendet ausschließlich die fünf Dateien mit dem Namen <code>ottoquadbigger_</code>. Die Dateien mit <code>v13</code> oder <code>ax2</code> und <code>bx2</code> gehören zur kompakten Variante.</p>
+<p>Die <a target="_blank" rel="noopener" href="https://github.com/jarsoftelectrical/OTTOquad/tree/master/Assembly">Montagebilder von jarsoftelectrical</a> zeigen die Orientierung der <a target="_blank" rel="noopener" href="https://github.com/jarsoftelectrical/OTTOquad/blob/master/Assembly/Assembly_2.png">Hüftservos</a>, der <a target="_blank" rel="noopener" href="https://github.com/jarsoftelectrical/OTTOquad/blob/master/Assembly/Assembly_4.png">Fußservos</a> und der <a target="_blank" rel="noopener" href="https://github.com/jarsoftelectrical/OTTOquad/blob/master/Assembly/Assembly_6.png">einarmigen Servohebel</a>. Die dort eingezeichneten grünen Lagerplatten unterscheiden sich von den acht runden Stiften im hier verwendeten Bigger-Design-Satz.</p>
+<p>Die Maße, die Stiftrichtung und die Zuordnung der Spiegelteile wurden an den gelieferten STL-Dateien ermittelt. Die tatsächliche Klemmung, das Spiel der Gelenke und die Gangbewegung sind am gedruckten Aufbau zu prüfen.</p>
 </article></div>
    <div class="weiter"><button id="zurueck">← Zurück</button><button class="primary" id="weiter">Weiter →</button></div>
   </div>
  </div>
  <div class="fuss"><p><b>Zum Nachbauen</b> &nbsp; Die mechanische Passung und der Gang sind noch am echten Roboter zu erproben.</p><button id="druck" onclick="window.print()">Anleitung drucken</button></div>
- <footer><p>Nach <a href="https://github.com/ssloy/penny#credits">Penny #3</a> von Dmitry Sokolov. Ursprüngliche Mechanik von Jeremy Zimmer, Platine von Dennis van Elteren. Die Unterrichtsversion verwendet einen externen Uno.</p><a href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">Dateien auf GitHub ↗</a></footer>
+ <footer><p>Modell nach <a href="https://www.printables.com/model/167324-otto-diy-quadruped-robot">Otto DIY Quadruped robot</a> von Otto Robot. Die Druckteile und die farbige Baugruppe mit ergänzten Servos und Sensor stehen unter <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/MarcoNicklas/robotik-basiskurs/blob/main/hexapod/QUELLEN.md">Quellen und Änderungen</a></p><a href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">Dateien auf GitHub ↗</a></footer>
 </main>
-<script src="modell.js"></script>
+<script src="modell.js?v=otto-1"></script>
 <script>
 const chapters=Array.from(document.querySelectorAll('article')),select=document.querySelector('#kapitel'),num=val=>String(val).padStart(2,'0');
 const prev=document.querySelector('#zurueck'),next=document.querySelector('#weiter'),bars=document.querySelector('#balken');
@@ -495,11 +536,12 @@ function change(auto=false){
  select.value=current;document.querySelector('#fortschritt').textContent=num(current+1)+' / '+num(chapters.length);
  prev.disabled=current===0;next.textContent=current===chapters.length-1?'Zum Anfang ↑':'Weiter →';
  if(window.ansicht)window.ansicht(...card.dataset.view.split(',').map(Number));
+ if(['nullstellung','gelenk','beine','justieren'].includes(card.id) && window.ansicht)document.querySelector('#neutral').click();
  if(auto)document.querySelector(window.innerWidth<=900?'#kurs':'.workspace').scrollIntoView({block:'start'});
 }
 function go(i){if(i>=0)location.hash=chapters[i%chapters.length].id}
 prev.onclick=()=>go(current-1);next.onclick=()=>go(current+1);select.onchange=()=>go(+select.value);
 window.addEventListener('hashchange',()=>change(true));change();
-document.querySelectorAll('article input[type=checkbox]').forEach((el,i)=>{el.disabled=false;el.setAttribute('aria-label',el.parentElement.textContent);try{el.checked=localStorage.getItem('pennyV1_'+i)==='1'}catch{}el.onchange=()=>{try{localStorage.setItem('pennyV1_'+i,el.checked?'1':'0')}catch{}}});
+document.querySelectorAll('article input[type=checkbox]').forEach((el,i)=>{el.disabled=false;el.setAttribute('aria-label',el.parentElement.textContent);try{el.checked=localStorage.getItem('ottoQuadBigger_'+i)==='1'}catch{}el.onchange=()=>{try{localStorage.setItem('ottoQuadBigger_'+i,el.checked?'1':'0')}catch{}}});
 </script>
 </body></html>

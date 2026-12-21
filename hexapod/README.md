@@ -1,38 +1,42 @@
-# Penny #3 mit dem Uno R3
+# Otto Quad · Bigger Design
 
-**[Interaktive Bauanleitung und 3D-Modell öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/)**
+**[Interaktive Bauanleitung mit 3D-Modell öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/)**
 
-[![Penny von schräg vorne, mit orangefarbenen Beinen, gelben Stangen, türkisfarbener Wippe und drei blauen Servos](penny.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/)
+[![Otto Quad mit vier Beinen, grüner Sensorkappe und acht Servos](otto.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/)
 
-Zwei Servos bewegen je ein Hinterbein. Über zwei Schubstangen nehmen sie die Vorderbeine mit. Der dritte Servo kippt die beiden mittleren Beine. So entstehen mit drei Antrieben sechs bewegliche Beine.
+Mit vier Hüftservos und vier Fußservos bewegt Otto seine Beine diagonal. Der Aufbau hier verwendet die fünf Druckdateien der Variante **Bigger Design**, einen externen ELEGOO Uno R3 und eine eigene geregelte 5-V-Versorgung für die Servos. Die Fernsteuerung erfolgt über den seriellen Monitor.
 
-Die Unterrichtsversion läuft am Kabel. Der Uno R3 bleibt neben dem Roboter. Die Servos erhalten separat geregelte 5 V mit gemeinsamer Masse zum Uno. Die Software hat keine Hinderniserkennung.
+[STL-Drucksatz herunterladen](https://marconicklas.github.io/robotik-basiskurs/hexapod/Druckteile.zip) · [3D-Ansicht auf GitHub](Otto_Ansicht.stl) · [Farbmodell als GLB](https://marconicklas.github.io/robotik-basiskurs/hexapod/Otto_Quad.glb) · [Arduino-Sketch](Otto_Quad/Otto_Quad.ino)
 
-## In dieser Reihenfolge vorgehen
+## So baust du Otto
 
-1. **[Stückliste und 3D-Druck](druck.md)** · Neun verschiedene Dateien, zehn Teile einschließlich Kopf. Die Schubstange wird zweimal gedruckt.
-2. **[Teile und Schrauben sortieren](montage.md#1-teile-sortieren)** · In Laufrichtung gehört `BackRightLeg` hinter `FrontLeftLeg`. Prüfe vor dem Befestigen die Lage im Modell.
-3. **[Verdrahten und zentrieren](steuerung.md)** · Bearbeite die Abschnitte 1 bis 3 ohne aufgesteckte Hebel. Öffne [Penny_Uno.ino](Penny_Uno/Penny_Uno.ino) in der Arduino IDE. Wähle Arduino Uno und 115200 Baud im seriellen Monitor.
-4. **[Mechanik aufbauen](montage.md#3-kopf-und-vorderen-halter-montieren)** · Schalte die Versorgung aus und trenne USB. Montiere Halter, Wippe, Hinterbeine, Vorderbeine und Stangen.
-5. **[Kalibrieren und laufen lassen](steuerung.md#4-die-beine-fein-ausrichten)** · Teste auf einem Sockel, dann auf einer ebenen Fläche. Mit `e` läuft ein Zyklus, mit `s` hält Penny ihre Stellung unter Strom. Bei einer Blockade sofort die Servoversorgung abschalten.
+1. **[Material und 3D-Druck](druck.md)** · Drucke jeweils einen Rumpf, einen Kopf und einen Satz Stifte. Hüft- und Beinpaare brauchst du jeweils zweimal. Das sind 18 Teile.
+2. **[Teile ausrichten und prüfen](montage.md)** · Die Pfeilspitze im Boden zeigt nach vorn. Beginne mit der Ecke vorn rechts und kontrolliere zuerst die Passung eines einzelnen Antriebs.
+3. **[Verkabeln, Programm hochladen und zentrieren](steuerung.md)** · Arbeite zuerst die Abschnitte 1 bis 3 durch. Die weißen Hebel bleiben dabei abgenommen.
+4. **[Die acht Gelenke montieren](montage.md#4-hüftservos-in-den-rumpf-einsetzen)** · Wähle im 3D-Modell „Neutralstellung“. Erst der Befehl `h` spreizt die Hüften.
+5. **[Augen und Summer ausprobieren](zusatz.md)** · Mit `m` misst der HC-SR04 einmal den Abstand. Mit `p` ertönt ein kurzer Testton. Beide Module sind optional.
+6. **[Justieren und laufen lassen](steuerung.md#4-richtung-und-mittelstellung-kontrollieren)** · Teste die Gelenke auf einem stabilen Sockel. Im seriellen Monitor mit 115200 Baud führt `h` zum Stand und danach `e` zu einem ersten Gangzyklus. Die Steuerung erkennt keine Hindernisse automatisch.
 
-## Anschlüsse
+## Stecker am Uno
 
-| Uno R3 | Antrieb in Laufrichtung |
-| --- | --- |
-| D9 | Linker Servo hinten |
-| D10 | Rechter Servo hinten |
-| D6 | Mittlere Wippe am vorderen Halter |
-| GND | Gemeinsame Masse mit der externen 5-V-Servoversorgung |
+| Ecke in Laufrichtung | Druckteile | Hüfte | Fuß |
+| --- | --- | --- | --- |
+| Vorne rechts | A + A | D2 | D3 |
+| Hinten rechts | B + B | D4 | D5 |
+| Hinten links | A + A | D6 | D7 |
+| Vorne links | B + B | D8 | D9 |
 
-![Schaltplan zum Vergrößern anklicken](verdrahtung.svg)
+> [!WARNING]
+> Verbinde die Masse der externen Servoversorgung mit GND des Uno. Halte die beiden Plusleitungen getrennt. Der Uno erhält USB-Strom. Bei Blockade die Servoversorgung abschalten. Der Befehl `s` hält die Position und lässt die Servos unter Strom.
 
-## Modell und Prüfstand
+![Anschlussplan der acht Servos, der externen Stromversorgung und des Uno](verdrahtung.svg)
 
-Öffne die [drehbare STL-Ansicht direkt auf GitHub](Penny_Ansicht.stl) oder lade die GLB-Datei herunter. Das [3D-Modell im GLB-Format](Penny.glb) zeigt die Mechanik vereinfacht. In der [Webansicht](https://marconicklas.github.io/robotik-basiskurs/hexapod/) kannst du die Baugruppen drehen, auseinanderziehen, einzeln hervorheben und den Gang beobachten. Zum Drucken verwendest du die in der [Druckanleitung](druck.md) verlinkten Einzelteile.
+## Was das Modell zeigt
 
-Der Sketch wurde für den Uno R3 kompiliert. Einzelbewegungen, Gangfolge und Stopp wurden in Software getestet. Ob die vorhandenen Servohörner passen und der Roboter auf dem Boden läuft, muss am realen Aufbau geprüft werden.
+Der Regler „Aufbau“ zeigt die Montage in sieben Stufen. Die Explosionsansicht trennt die Baugruppen. In der Teileauswahl kannst du jeden Servo, jeden Stift und jedes Bein hervorheben. Servos, Hörner und Sensor sind vereinfacht. Der Uno und die Leitungen bleiben außerhalb der Darstellung. Für den Druck die [Einzeldateien](Druckteile) verwenden.
 
-## Projekt und Quellen
+Alle fünf Druckdateien wurden digital geslicet. Der Sketch wurde für den Uno R3 kompiliert und in Software geprüft. Passungen, Drehrichtungen und Standfestigkeit müssen am realen Aufbau geprüft werden.
 
-Die ursprüngliche Mechanik stammt von Jeremy Zimmer, die frühere Platine von Dennis van Elteren. [Dmitry Sokolov dokumentiert Penny #3 und die Herkunft der Konstruktion](https://github.com/ssloy/penny#credits). Hier findest du ein eigenes vereinfachtes Anschauungsmodell, eine Uno-Steuerung und eine deutschsprachige Bauanleitung für den Robotikunterricht. Die originalen [STL-Dateien](https://github.com/ssloy/penny/tree/0526dc4/hardware/body) bleiben beim Ursprungsprojekt.
+## Urheber und Lizenz
+
+Die Konstruktion basiert auf [Otto DIY Quadruped robot von Otto Robot](https://www.printables.com/model/167324-otto-diy-quadruped-robot). Die Druckteile und abgeleiteten 3D-Modelle stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). [Quellen und Änderungen](QUELLEN.md)
