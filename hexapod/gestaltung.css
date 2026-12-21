@@ -169,7 +169,7 @@ body.hat-kabel .s-controls,#modell.kabel.zusatz #s-panel,#modell.kabel.zusatz #s
 #s-panel #s-uno{font:600 .72rem/1.26 var(--mono);letter-spacing:.018em;color:#4d666f}
 #s-zoom{font-family:system-ui;letter-spacing:normal}
 #s-strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr)) .48fr repeat(8,minmax(0,1fr));gap:2px}
-#s-strip[data-type=false]{grid-template-columns:repeat(8,minmax(0,1fr)) .48fr repeat(6,minmax(0,1fr))}
+#s-strip[data-type$="-false"]{grid-template-columns:repeat(8,minmax(0,1fr)) .48fr repeat(6,minmax(0,1fr))}
 #s-strip [data-contact]{font:600 .7rem var(--mono);padding:4px 0;min-width:0;text-align:center;background:#f0f3f5;border:1px solid transparent;border-radius:5px;color:#4c636c}
 #s-strip [data-contact]:before{display:block;content:'';margin:0 auto 5px;background:#0f1f2c;border:3px solid #536474;width:11px;height:11px;border-radius:2px}
 #s-strip button[data-contact]{color:#145550;background:#e4f2f1;border-color:#a9d0cc}
@@ -206,7 +206,7 @@ body.hat-kabel:not(:has(#modell.zusatz)) #s-return{display:block}
  #s-panel #s-uno{font-size:.6rem}#s-leads button:before{width:8px;height:8px;margin-right:3px}
  #s-strip{gap:1px}#s-strip [data-contact]{font-size:clamp(.47rem,2.25vw,.66rem);letter-spacing:-.07em;padding:5px 0}
  #s-strip [data-contact]:before{width:6px;height:6px;border-width:2px}
- #s-strip[data-type=false] [data-contact]{font-size:clamp(.43rem,2vw,.63rem)}
+ #s-strip[data-type$="-false"] [data-contact]{font-size:clamp(.43rem,2vw,.63rem)}
  .s-table button{font-size:.76rem;padding:8px 6px}.s-table button span{font-size:.65rem}
  .s-tag{--distance:12px;font-size:.65rem;padding:3px 4px}.s-tag:after{width:5px;height:5px}
 }
@@ -215,6 +215,53 @@ body.hat-kabel:not(:has(#modell.zusatz)) #s-return{display:block}
 #s-marks.buzz #s-from{--distance:34px}
 @media(max-width:600px){#s-marks.buzz #s-from{--distance:22px}}
 #modell.kabel.zusatz .zooms{display:flex;bottom:7px;gap:4px;right:8px}
-#s-strip[data-type=false] [data-contact]{letter-spacing:-.06em}
+#s-strip[data-type$="-false"] [data-contact]{letter-spacing:-.06em}
 #modell.kabel.zusatz:has(#s-marks.buzz) .zooms{left:8px;right:auto}
 @media print{body.hat-kabel #s-menu,body.hat-kabel #s-panel,body.hat-kabel #s-return{display:none!important}}
+
+/* ELEGOO UNO R3 · Unterrichtsversuche */
+.kit-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 17px}
+.kit-actions a{font-size:.92rem;font-weight:650;text-align:center;padding:11px 12px;border:1px solid #9dbbb9;color:#08665c;background:#f5fbfa;flex:auto;border-radius:10px;text-decoration:none}
+.kit-actions a:first-child{color:white;background:var(--teal);border-color:var(--teal)}
+.kit-actions a:hover{filter:brightness(.93)}
+#one-explain{margin:10px 0 12px;padding:8px 11px;color:#254c50;background:#eff6f5;border-left:3px solid var(--wire-color);font-size:.86rem;line-height:1.42;border-radius:0 8px 8px 0}
+#signale .k-help{font-size:.85rem;color:#355861;margin-bottom:8px}
+#signale .k-link{display:block;font-size:.85rem;margin:10px 0}
+#kabelfeld .k-leiste{grid-template-columns:repeat(4,minmax(0,1fr))}
+.s-table.one{grid-template-columns:repeat(3,minmax(0,1fr))}
+.s-table.one button{padding-inline:7px;gap:3px}
+#modell.einzeln [data-sview=all]{display:none}
+#modell.einzeln .s-tools:first-child{grid-template-columns:repeat(3,1fr)}
+#s-marks.buzz #s-from{--distance:23px}
+#s-marks.buzz #s-ohm{--distance:25px}
+#s-marks.buzz #s-from{transform:translate(-5%,var(--distance))}
+#s-marks.buzz #s-from:before,#s-marks.buzz #s-from:after{left:6%}
+#s-marks.buzz #s-ohm{transform:translate(-95%,calc(-100% - var(--distance)))}
+#s-marks.buzz #s-ohm:before,#s-marks.buzz #s-ohm:after{left:94%}
+#s-marks.buzz #s-from{min-width:26px;text-align:center}
+@media(max-width:1110px){
+ .s-table.one button{font-size:.78rem}
+ .s-table.one button i{margin-right:1px}
+ nav{gap:15px}
+}
+@media(max-width:540px){
+ nav{gap:12px;font-size:.78rem}
+ .top .brand span{display:none}
+ .top .brand svg{margin-right:2px;width:28px}
+ .s-table.one button{padding-inline:4px;font-size:.75rem}
+ .s-table.one button i{width:9px;height:9px}
+ .kit-actions a{font-size:.84rem;padding:10px}
+ #s-menu a{font-size:clamp(.65rem,3vw,.78rem)}
+ #s-marks.buzz #s-from{--distance:18px}
+}
+@media(max-width:390px){
+ .s-table.one button span{display:none}
+ .top{gap:6px}
+ .top .brand{font-size:.88rem}
+ nav{gap:9px}
+}
+@media print{.kit-actions{display:none!important}}
+#wire-note{display:none}
+#modell.kabel #wire-note{display:block;color:#734011;background:#fff6e6;text-align:center;padding:6px 5px;font-size:.81rem;font-weight:600;line-height:1.28;border:1px solid #e8dccb;border-top:0}
+@media(max-width:540px){#modell.kabel #wire-note{font-size:.7rem}}
+@media print{#wire-note{display:none!important}}

@@ -6,36 +6,37 @@
 <meta name="description" content="Den Otto Quad aus 18 Druckteilen, acht Servos und einem Uno R3 bauen. Mit interaktivem 3D-Modell, Verdrahtung und Arduino-Programm.">
 <meta name="theme-color" content="#122e33">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="gestaltung.css?v=sensor-4">
+<link rel="stylesheet" href="gestaltung.css?v=kit-5">
 </head>
 <body>
 <header><div class="wrap top">
- <a href="https://marconicklas.github.io/robotik-basiskurs/" class="brand"><svg viewBox="0 0 42 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 11 7 6 3 12m26-1 6-5 4 6M13 19 6 17 2 24m27-5 7-2 4 7m-27 2L8 29l-2 6m23-9 5 3 2 6M13 10l8-5 8 5v16l-8 5-8-5z"/><path d="M18 14h.1m5.9 0h.1M21 21v5"/></g></svg>Robotik <span>Basiskurs</span></a>
- <nav><a href="#material">Bauteile</a><a href="#strom">Verkabelung</a><a class="source" href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">GitHub ↗</a></nav>
+ <a href="https://marconicklas.github.io/robotik-basiskurs/" class="brand"><svg viewBox="0 0 42 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 11 7 6 3 12m26-1 6-5 4 6M13 26 8 29 6 35m23-9 5 3 2 6M13 10l8-5 8 5v16l-8 5-8-5z"/><path d="M18 14h.1m5.9 0h.1M21 21v5"/></g></svg>Robotik <span>Basiskurs</span></a>
+ <nav><a href="#start">Otto</a><a href="#material">Bauteile</a><a href="#strom">Verkabelung</a><a class="source" href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">GitHub ↗</a></nav>
 </div></header>
 <main class="wrap">
  <div class="titel"><div><p class="eyebrow">Robotik Basiskurs &nbsp; / &nbsp; Bigger Design</p>
  <h1>Otto <em>Quad</em></h1>
- <p class="sub">Vier Beine · Acht Servos · Ein Uno R3</p></div>
- <div class="downloads"><a class="download" href="Druckteile.zip" download="Druckteile.zip">↓ &nbsp;Druckteile <small>ZIP</small></a><a class="download" href="Otto_Quad.glb?v=sensor-4" download="Otto_Quad.glb">↓ &nbsp;3D-Modell <small>GLB</small></a><a class="download" href="Otto_Quad/Otto_Quad.ino" download="Otto_Quad.ino">↓ &nbsp;Uno-Sketch <small>INO</small></a></div>
+ <p class="sub">Vier Beine · Acht Servos · ELEGOO UNO R3</p></div>
+ <div class="downloads"><a class="download" href="Druckteile.zip" download="Druckteile.zip">↓ &nbsp;Druckteile <small>ZIP</small></a><a class="download" href="Otto_Quad.glb?v=kit-5" download="Otto_Quad.glb">↓ &nbsp;3D-Modell <small>GLB</small></a><a class="download" href="Otto_Quad/Otto_Quad.ino?v=kit-5" download="Otto_Quad.ino">↓ &nbsp;Uno-Sketch <small>INO</small></a></div>
  </div>
  <div class="workspace">
   <section id="modell" aria-label="Interaktives Modell">
    <div id="s-menu" role="group" aria-label="Verkabelung auswählen">
- <a href="#strom">Servos</a><a href="#augen">Ultraschall</a><a href="#summer">Summer</a>
+ <a href="#strom">Einzeltest</a><a href="#signale">8 Servos</a><a href="#augen">Ultraschall</a><a href="#summer">Summer</a>
 </div>
+<div id="wire-note"></div>
 <div id="buehne">
     <div id="schatten"></div>
     <canvas id="otto" tabindex="0" aria-label="Otto in 3D. Mit Ziehen oder Pfeiltasten drehen, mit Plus und Minus zoomen, mit Null zurücksetzen."></canvas>
-    <img id="ersatz" src="otto.png?v=sensor-4" hidden alt="Otto Quad mit grünem Kopf, Ultraschallsensor und vier beweglichen Beinen">
+    <img id="ersatz" src="otto.png?v=kit-5" hidden alt="Otto Quad mit grünem Kopf, Ultraschallsensor und vier beweglichen Beinen">
     <div id="s-marks" aria-hidden="true">
  <div id="s-from" class="s-tag"></div><div id="s-to" class="s-tag"></div><div id="s-ohm" class="s-tag">330 Ω</div>
  <span id="s-dot" hidden></span>
 </div>
 <div id="k-marken" aria-hidden="true">
  <div id="k-motor" class="k-tag"></div><div id="k-hole" class="k-tag"></div>
- <div id="k-minus" class="k-tag">−</div><div id="k-plus" class="k-tag">+5 V</div>
- <span class="k-plabel" id="p-signal">Signal</span><span class="k-plabel" id="p-plus">+5 V</span><span class="k-plabel" id="p-minus">Masse</span>
+
+ <span class="k-plabel" id="p-signal">Signal</span><span class="k-plabel" id="p-plus">Rot</span><span class="k-plabel" id="p-minus">Braun</span>
  <span id="k-front">↑ VORN</span>
  <div id="k-punkt" hidden></div>
 </div>
@@ -55,14 +56,14 @@
 </div>
 <div id="kabelfeld" hidden>
  <div class="k-leiste">
-  <button data-kview="full" aria-pressed="true">Gesamt</button><button data-kview="motor">Servo</button><button data-kview="plug">Stecker</button><button data-kview="board">Uno</button><button data-kview="power">Verteiler</button>
+  <button data-kview="full" aria-pressed="true">Gesamt</button><button data-kview="motor">Servo</button><button data-kview="plug">Stecker</button><button data-kview="board">Uno</button>
  </div>
  <div class="k-note"><b id="k-route" role="status"></b><button id="k-trace">Weg zeigen</button></div>
  <div class="k-chips">
   <button data-lead="three">3 Adern</button>
   <button data-lead="signal"><i></i>Signal</button>
-  <button data-lead="plus"><i></i>+5 V</button>
-  <button data-lead="minus"><i></i>Masse</button>
+  <button data-lead="plus"><i></i>Rot</button>
+  <button data-lead="minus"><i></i>Braun</button>
  </div>
  <div id="k-pins"><div class="k-pintitle"><span>USB links · DIGITAL oben</span><button id="k-board">Buchse vergrößern ↗</button></div>
  <div id="k-row" aria-label="Digitale Buchsen, von links nach rechts"></div></div>
@@ -81,77 +82,40 @@
     <select id="kapitel" aria-label="Bauschritt auswählen"></select>
     <div id="balken"></div>
    </div>
-   <div id="texte"><article id="start" data-name="Überblick" data-view="0,32,20" ><h2>So bewegt sich Otto</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp" alt=""><span class="anz">8×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="rumpf" title="Rumpf ansehen"><img src="Bauteile/rumpf.webp" alt=""><span class="anz">1×</span><span class="bez">Rumpf</span></button><button class="karte" type="button" data-id="augen" title="HC-SR04 ansehen"><img src="Bauteile/augen.webp" alt=""><span class="anz">1×</span><span class="bez">HC-SR04</span></button></div>
+   <div id="texte"><article id="start" data-name="Otto im Ganzen" data-view="0,18,37" ><h2>Das ist Otto Quad</h2><ul>
+<li><strong>Drehe Otto</strong> mit der Maus oder dem Finger.</li>
+<li><strong>Gang zeigen</strong> bewegt die vier Beine.</li>
+<li><strong>Explosionsansicht</strong> zeigt, wie die Teile zusammenpassen.</li>
+</ul>
+<div class="merke">Welche beiden Beine hebt Otto zuerst?</div>
+
+
+<div class="kit-actions"><a href="#material">Teile aus dem Kit →</a><a href="#strom" id="start-cable">Verkabelung zeigen →</a></div><details><summary>Auflösung zum Gang</summary><p>Zuerst bewegen sich <strong>vorne rechts und hinten links</strong>. Danach wechseln sich die beiden diagonalen Beinpaare ab.</p>
+</details></article>
+<article id="material" data-name="Bauteile" data-view="0,18,37" hidden><h2>ELEGOO UNO R3 Ultimate</h2><h3>Aus der Box</h3>
+<div class="karten" style="--max:4"><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="usb" title="USB-Kabel ansehen"><img src="Bauteile/usb.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">USB-Kabel</span></button><button class="karte" type="button" data-id="verteiler" title="Steckbrett ansehen"><img src="Bauteile/verteiler.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Steckbrett</span></button><button class="karte" type="button" data-id="strom" title="Stift–Stift ansehen"><img src="Bauteile/strom.svg?v=kit-5" alt=""><span class="anz">1 Set</span><span class="bez">Stift–Stift</span></button><button class="karte" type="button" data-id="augen" title="HC-SR04 ansehen"><img src="Bauteile/augen.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">HC-SR04</span></button><button class="karte" type="button" data-id="dupont" title="Buchse–Stift ansehen"><img src="Bauteile/dupont.svg?v=kit-5" alt=""><span class="anz">4×</span><span class="bez">Buchse–Stift</span></button><button class="karte" type="button" data-id="piezo" title="Summer ansehen"><img src="Bauteile/piezo.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Summer</span></button><button class="karte" type="button" data-id="widerstand" title="330 Ω ansehen"><img src="Bauteile/widerstand.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">330 Ω</span></button></div>
 
 <ul>
-<li>Der <strong>Uno</strong> steuert alle acht Motoren.</li>
-<li>Die <strong>Hüfte</strong> schwenkt das Bein vor und zurück.</li>
-<li>Der <strong>Fußservo</strong> hebt und senkt den Fuß.</li>
-<li>Der <strong>Sensor</strong> misst auf Wunsch den Abstand.</li>
+<li><strong>Einzeltest</strong> · 1 loser SG90 und 3 Kabel mit zwei Stiften.</li>
+<li><strong>Abstand und Ton</strong> · 4 Kabel mit Buchse und Stift, 2 mit zwei Stiften.</li>
 </ul>
-<div class="merke">Klicke auf „Gang zeigen“. Welche zwei Beine hebt Otto zuerst?</div><details><summary>Auflösung zum Gang</summary><p>Zuerst bewegen sich <strong>vorne rechts und hinten links</strong>. Danach wechseln sich die beiden diagonalen Beinpaare ab.</p>
-</details></article>
-<article id="material" data-name="Material sammeln" data-view="0,37,29,60" hidden><h2>Was ist im Starter-Kit?</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="usb" title="USB-Kabel ansehen"><img src="Bauteile/usb.svg" alt=""><span class="anz">1×</span><span class="bez">USB-Kabel</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp" alt=""><span class="anz">8×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="horn" title="Hebelset ansehen"><img src="Bauteile/horn.svg" alt=""><span class="anz">8×</span><span class="bez">Hebelset</span></button><button class="karte" type="button" data-id="strom" title="5-V-Netzteil ansehen"><img src="Bauteile/strom.svg" alt=""><span class="anz">1×</span><span class="bez">5-V-Netzteil</span></button><button class="karte" type="button" data-id="verteiler" title="Verteiler ansehen"><img src="Bauteile/verteiler.svg" alt=""><span class="anz">1 Set</span><span class="bez">Verteiler</span></button><button class="karte" type="button" data-id="werkzeug" title="Werkzeug ansehen"><img src="Bauteile/werkzeug.svg" alt=""><span class="anz">1 Set</span><span class="bez">Werkzeug</span></button><button class="karte" type="button" data-id="sockel" title="Sockel ansehen"><img src="Bauteile/sockel.svg" alt=""><span class="anz">1×</span><span class="bez">Sockel</span></button></div>
+<h3>Für den ganzen Otto</h3>
+<div class="karten" style="--max:4"><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp?v=kit-5" alt=""><span class="anz">8×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="horn" title="Hebelset ansehen"><img src="Bauteile/horn.svg?v=kit-5" alt=""><span class="anz">8×</span><span class="bez">Hebelset</span></button><button class="karte" type="button" data-id="werkzeug" title="Werkzeug ansehen"><img src="Bauteile/werkzeug.svg?v=kit-5" alt=""><span class="anz">1 Set</span><span class="bez">Werkzeug</span></button><button class="karte" type="button" data-id="sockel" title="Sockel ansehen"><img src="Bauteile/sockel.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Sockel</span></button></div>
 
 
-<div class="zaehler"><label for="vorrat">SG90 im Kit <select id="vorrat"><option >0</option><option selected>1</option><option >2</option><option >3</option><option >4</option><option >5</option><option >6</option><option >7</option><option >8</option></select></label><output id="offen" for="vorrat"></output></div>
+<div class="zaehler"><label for="vorrat">SG90 im Vorrat <select id="vorrat"><option >0</option><option >1</option><option >2</option><option >3</option><option >4</option><option >5</option><option >6</option><option >7</option><option selected>8</option></select></label><output id="offen" for="vorrat"></output></div>
 
 <ul>
-<li><strong>Zu wenige Servos?</strong> Legt mehrere Kits zusammen.</li>
-<li>Mit einem SG90 könnt ihr ein Gelenk testen.</li>
-<li>18 Druckteile kommen im nächsten Schritt dazu.</li>
+<li>Nutzt eure <strong>8 vorhandenen SG90</strong> mit Hebeln. Das Kit enthält üblicherweise einen davon.</li>
+<li>18 Druckteile und Werkzeug bereitlegen.</li>
 </ul>
-<h3>Optional für Abstand und Ton</h3>
-<div class="karten" style="--max:2"><button class="karte" type="button" data-id="augen" title="HC-SR04 ansehen"><img src="Bauteile/augen.webp" alt=""><span class="anz">1×</span><span class="bez">HC-SR04</span></button><button class="karte" type="button" data-id="piezo" title="Summer ansehen"><img src="Bauteile/piezo.svg" alt=""><span class="anz">1×</span><span class="bez">Summer</span></button></div><details><summary>Was kann ich weglassen?</summary><p>Das Nano-I/O-Shield vereinfacht den Anschluss am Nano. Für den externen Uno übernimmt eine separate, belastbare Stromverteilung diese Aufgabe. Das Bluetooth-Modul, die LED-Matrix, der LiPo-Akku mit Wandler und die Batterieüberwachung sind in diesem Versuchsaufbau nicht angeschlossen. Der mitgelieferte Ultraschallkopf hat keine passende Frontöffnung für die LED-Matrix.</p>
-<p><a target="_blank" rel="noopener" href="https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf">Zum Datenblatt des HC-SR04</a></p>
-</details><details><summary>Material und Werkzeug im Detail</summary><div class="tabelle"><table>
-<thead>
-<tr>
-<th>Menge</th>
-<th>Bauteil</th>
-<th>Worauf du achten solltest</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>ELEGOO Uno R3 oder Arduino Uno R3 mit USB-Datenkabel</td>
-<td>Der Uno bleibt für den Versuch neben dem Roboter.</td>
-</tr>
-<tr>
-<td>8</td>
-<td>SG90-Microservos, Positionsregelung, für 5 V geeignet</td>
-<td>Vier schwenken die Hüften, vier heben und senken die Füße. Keine 360°-Dauerläufer verwenden.</td>
-</tr>
-<tr>
-<td>8 Sätze</td>
-<td>Einarmige Servohörner, Wellenschrauben und Befestigungsschrauben</td>
-<td>Vor dem Druck an einer Aufnahme prüfen. Je Servo eine Wellenschraube und in der Regel zwei Schrauben an den Gehäuselaschen vorsehen.</td>
-</tr>
-<tr>
-<td>1</td>
-<td>Abschaltbare, geregelte 5-V-Quelle für die Servos</td>
-<td>Ausreichend belastbare und abgesicherte Verteilung mit gemeinsamer Masse zum Uno</td>
-</tr>
-<tr>
-<td>1 Satz</td>
-<td>Leitungen, Verteiler und Markierungen</td>
-<td>Die acht Signale gehen einzeln zum Uno. Rot und Masse werden separat verteilt.</td>
-</tr>
-<tr>
-<td>Optional</td>
-<td>HC-SR04 und passiver Piezo-Summer, 330-Ω-Widerstand</td>
-<td>Der mitgelieferte Kopf hat zwei runde Öffnungen für den Ultraschallsensor.</td>
-</tr>
-<tr>
-<td>1 Satz</td>
-<td>Kleiner Kreuzschlitzdreher, Messschieber, Feile, Klebeband und stabiler Sockel</td>
-<td>Für den ersten Servotest müssen alle Füße frei hängen.</td>
-</tr>
-</tbody></table></div>
-<p><strong>Mit den Starter-Kits arbeiten.</strong> Zähle zuerst die passenden Positionsservos. Steht ein SG90 pro Kit zur Verfügung, fehlen für diesen Vierbeiner sieben. Ihr könnt mehrere Kits zusammenlegen und vorhandene SG90 aus anderen Projekten verwenden. Mit einem einzigen Servo lässt sich vorab eine Gelenkaufnahme ausprobieren.</p>
-<p>In der Modellbeschreibung ist ein Nano mit I/O-Platine vorgesehen. Für den kabelgebundenen Aufbau reichen der Uno und die getrennte Stromversorgung. Bluetooth, LiPo, Wandler und LED-Matrix sind für diese Übung entbehrlich.</p>
+<blockquote>
+<p><strong>Zum Laufen</strong> braucht Otto eine passende separate 5-V-Versorgung für acht Servos. Fragt zuerst im Technikraum nach.</p>
+</blockquote>
+<details><summary>Was bleibt in der Box?</summary><p>Das Strommodul für das Steckbrett und die 9-V-Quelle bleiben unbenutzt. Die acht Servos brauchen mehr Strom, als das Modul liefern kann. Für die Übungen reichen USB und die oben gezeigten Kit-Teile.</p>
+</details><details><summary>Welches Kit verwenden wir?</summary><p><a target="_blank" rel="noopener" href="https://de.elegoo.com/products/elegoo-uno-most-complete-starter-kit">ELEGOO UNO R3 Ultimate</a> · ASIN B01IHCCKKK · GE-EL-KIT-001. Prüfe bei abweichenden Kit-Versionen die Beschriftung der Teile.</p>
 </details></article>
-<article id="drucken" data-name="3D-Druck" data-view="0,32,37,81" hidden><h2>Drucke 18 Teile</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="rumpf" title="Rumpf ansehen"><img src="Bauteile/rumpf.webp" alt=""><span class="anz">1×</span><span class="bez">Rumpf</span></button><button class="karte" type="button" data-id="kopf" title="Kopf ansehen"><img src="Bauteile/kopf.webp" alt=""><span class="anz">1×</span><span class="bez">Kopf</span></button><button class="karte" type="button" data-id="vrP" title="Lagerstift ansehen"><img src="Bauteile/vrP.webp" alt=""><span class="anz">8×</span><span class="bez">Lagerstift</span></button><button class="karte" type="button" data-id="vrH" title="Hüfte A ansehen"><img src="Bauteile/vrH.webp" alt=""><span class="anz">2×</span><span class="bez">Hüfte A</span></button><button class="karte" type="button" data-id="hrH" title="Hüfte B ansehen"><img src="Bauteile/hrH.webp" alt=""><span class="anz">2×</span><span class="bez">Hüfte B</span></button><button class="karte" type="button" data-id="vrB" title="Bein A ansehen"><img src="Bauteile/vrB.webp" alt=""><span class="anz">2×</span><span class="bez">Bein A</span></button><button class="karte" type="button" data-id="hrB" title="Bein B ansehen"><img src="Bauteile/hrB.webp" alt=""><span class="anz">2×</span><span class="bez">Bein B</span></button></div>
+<article id="drucken" data-name="3D-Druck" data-view="0,32,37,81" hidden><h2>Drucke 18 Teile</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="rumpf" title="Rumpf ansehen"><img src="Bauteile/rumpf.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Rumpf</span></button><button class="karte" type="button" data-id="kopf" title="Kopf ansehen"><img src="Bauteile/kopf.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Kopf</span></button><button class="karte" type="button" data-id="vrP" title="Lagerstift ansehen"><img src="Bauteile/vrP.webp?v=kit-5" alt=""><span class="anz">8×</span><span class="bez">Lagerstift</span></button><button class="karte" type="button" data-id="vrH" title="Hüfte A ansehen"><img src="Bauteile/vrH.webp?v=kit-5" alt=""><span class="anz">2×</span><span class="bez">Hüfte A</span></button><button class="karte" type="button" data-id="hrH" title="Hüfte B ansehen"><img src="Bauteile/hrH.webp?v=kit-5" alt=""><span class="anz">2×</span><span class="bez">Hüfte B</span></button><button class="karte" type="button" data-id="vrB" title="Bein A ansehen"><img src="Bauteile/vrB.webp?v=kit-5" alt=""><span class="anz">2×</span><span class="bez">Bein A</span></button><button class="karte" type="button" data-id="hrB" title="Bein B ansehen"><img src="Bauteile/hrB.webp?v=kit-5" alt=""><span class="anz">2×</span><span class="bez">Bein B</span></button></div>
 
 <ul>
 <li><a href="Druckteile.zip" download="Druckteile.zip">Druckdateien laden</a> und entpacken.</li>
@@ -205,7 +169,7 @@
 <p><strong>Planungswert für einen A1 mini.</strong> Die einzeln geslicten Dateien ergeben mit den nötigen Wiederholungen rund 127 g PLA und 6 h 13 min. Das war eine digitale Probe mit Bambu Studio 2.8.2.61 und dem Profil „0,20 mm Standard“. Gemeinsame Druckplatten und abweichende Einstellungen verändern die Werte.</p>
 <p>Die Datei <code>legs_flat</code> enthält das auf der Auflagefläche ausgerichtete und reparierte Beinpaar. Alle fünf Druckdateien wurden ohne Druckwarnung geslicet. Die Hüften haben im ursprünglichen Netz fünf punktförmige Flächenkontakte. Prüfe bei einem anderen Slicer die Vorschau. Die Passungen wurden noch nicht physisch getestet.</p>
 </details></article>
-<article id="sortieren" data-name="A und B zuordnen" data-view="0,180,89.95,19" hidden><h2>Welches Teil gehört wohin?</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="vrH" title="Hüfte A ansehen"><img src="Bauteile/vrH.webp" alt=""><span class="anz">2×</span><span class="bez">Hüfte A</span></button><button class="karte" type="button" data-id="hrH" title="Hüfte B ansehen"><img src="Bauteile/hrH.webp" alt=""><span class="anz">2×</span><span class="bez">Hüfte B</span></button><button class="karte" type="button" data-id="vrB" title="Bein A ansehen"><img src="Bauteile/vrB.webp" alt=""><span class="anz">2×</span><span class="bez">Bein A</span></button><button class="karte" type="button" data-id="hrB" title="Bein B ansehen"><img src="Bauteile/hrB.webp" alt=""><span class="anz">2×</span><span class="bez">Bein B</span></button></div>
+<article id="sortieren" data-name="A und B zuordnen" data-view="0,180,89.95,19" hidden><h2>Welches Teil gehört wohin?</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="vrH" title="Hüfte A ansehen"><img src="Bauteile/vrH.webp?v=kit-5" alt=""><span class="anz">2×</span><span class="bez">Hüfte A</span></button><button class="karte" type="button" data-id="hrH" title="Hüfte B ansehen"><img src="Bauteile/hrH.webp?v=kit-5" alt=""><span class="anz">2×</span><span class="bez">Hüfte B</span></button><button class="karte" type="button" data-id="vrB" title="Bein A ansehen"><img src="Bauteile/vrB.webp?v=kit-5" alt=""><span class="anz">2×</span><span class="bez">Bein A</span></button><button class="karte" type="button" data-id="hrB" title="Bein B ansehen"><img src="Bauteile/hrB.webp?v=kit-5" alt=""><span class="anz">2×</span><span class="bez">Bein B</span></button></div>
 
 <ul>
 <li>Rumpf mit der Öffnung nach oben hinlegen. Der Pfeil zeigt von dir weg.</li>
@@ -356,8 +320,34 @@
 </tbody></table></div>
 <p>Probiere einen Servo in einer Rumpftasche und einen in einer Hüfte aus. Die Laschen sollen satt aufliegen, die beiden Schraubenlöcher müssen fluchten. Die gleichen Typenbezeichnungen garantieren bei Nachbauten keine identischen Gehäuse oder Servohörner. Bei einem zu breiten Hebel zuerst die anderen mitgelieferten Hebel vergleichen. Wenn ein Gehäuse nicht passt, vor dem Weiterbauen die Maße am Druck prüfen.</p>
 </details></article>
-<article id="strom" data-name="Verkabelung in 3D" data-view="0,155,56,52" hidden><h2>Wohin kommt das Kabel?</h2><blockquote>
-<p><strong>Servostrom aus, USB abziehen.</strong> Stromstärke, Sicherung und Polung von der Lehrkraft prüfen lassen.</p>
+<article id="strom" data-name="Einzeltest mit dem Kit" data-view="0,18,37" hidden><h2>Einen SG90 zentrieren</h2><blockquote>
+<p>Nur <strong>einen losen Kit-Servo ohne Hebel</strong> testen. Andere Bauteile abstecken. Lehrkraft prüft den Strombedarf. Bei Brummen oder Neustart sofort USB ziehen.</p>
+</blockquote>
+<div class="s-controls">
+  <div class="s-table one">
+  <button data-conn="oneSig"><i></i>Orange <span>→</span> <b>D9</b></button>
+  <button data-conn="onePlus"><i></i>Rot <span>→</span> <b>5V</b></button>
+  <button data-conn="oneGnd"><i></i>Braun <span>→</span> <b>GND</b></button>
+  </div><div id="one-explain"></div></div>
+
+
+<ol>
+<li>Uno <strong>ohne Servo</strong> per USB verbinden. <a href="Einzeltest/Einzeltest.ino?v=kit-5" download="Einzeltest.ino">Einzeltest laden</a>. In der Arduino IDE <strong>Arduino Uno</strong> und Port wählen. Hochladen.</li>
+<li><strong>USB abziehen.</strong> Drei Stift–Stift-Kabel in die Servobuchse und den Uno stecken. Farben am Servo prüfen.</li>
+<li>USB einstecken. Die Welle dreht kurz und hält in der Mitte. Sobald <strong>L dauerhaft leuchtet</strong>, USB abziehen.</li>
+<li>Welle so lassen. Weitere SG90 nur bei geprüftem Strombedarf einzeln zentrieren.</li>
+</ol>
+<div class="merke">D9 ist der Testpin. Danach bekommt jedes Gelenk seine eigene Nummer.</div>
+
+
+<details class="plan-only" id="plan"><summary>Steckplan für den Einzeltest und Pinliste</summary><a class="schaltbild" href="verdrahtung.svg?v=kit-5" target="_blank"><img src="verdrahtung.svg?v=kit-5" alt="Ein loses SG90 an D9, 5V und GND. Daneben die Pinzuordnung für Otto.">Schaltplan vergrößern ↗</a></details>
+
+<p><a class="k-link" id="testlink" href="Einzeltest.glb?v=kit-5" download="Einzeltest.glb">↓ Einzeltest in 3D · GLB</a></p>
+<div class="karten" style="--max:4"><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="strom" title="Stift–Stift ansehen"><img src="Bauteile/strom.svg?v=kit-5" alt=""><span class="anz">3×</span><span class="bez">Stift–Stift</span></button><button class="karte" type="button" data-id="usb" title="USB-Kabel ansehen"><img src="Bauteile/usb.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">USB-Kabel</span></button></div><details><summary>Welcher Servo ist geeignet?</summary><p>Die <a target="_blank" rel="noopener" href="https://wiki.elegoo.com/en/oshw-getting-started-%26-kits/servo-uno">ELEGOO-Übung</a> gilt für einen freien SG90 am Uno. Bei unbekanntem Strombedarf oder Last den USB-Test auslassen. Werte des Servos und Stromgrenze von Board und USB zuerst prüfen.</p>
+</details><details><summary>Arduino IDE vorbereiten</summary><p>Öffne die INO-Datei in der Arduino IDE und bestätige den gleichnamigen Ordner. Fehlt Servo.h, installiere <a target="_blank" rel="noopener" href="https://github.com/arduino-libraries/Servo">Servo von Arduino</a> über die Bibliotheksverwaltung.</p>
+</details></article>
+<article id="signale" data-name="Kabel an Otto zuordnen" data-view="0,155,56,52" hidden><h2>Welcher Servo gehört wohin?</h2><blockquote>
+<p><strong>Zuordnen bei abgezogenem USB.</strong> Die roten und braunen Kontakte am Servostecker bleiben offen.</p>
 </blockquote>
 <div id="k-schritt">
  <button id="k-open">3D-Verkabelung öffnen ↗</button>
@@ -374,90 +364,50 @@
 
 
 <ul>
-<li><strong>Orange</strong> über ein passendes Steckkabel zum Digitalpin. Jeden Kontakt einzeln verbinden.</li>
-<li><strong>Rot</strong> zum externen +5-V-Verteiler. Plus vom Uno getrennt halten.</li>
-<li><strong>Braun</strong> zum Minusverteiler. Diesen auch mit <strong>GND</strong> am Uno verbinden.</li>
+<li><strong>Orange</strong> führt das Signal. Kabel mit D2 bis D9 beschriften.</li>
+<li><strong>Rot und Braun</strong> bleiben beim Zuordnen frei. Beim Lauf brauchen alle acht Servos eine eigene Stromversorgung.</li>
 </ul>
-<div class="merke">Nur das Signal geht an D2 bis D9. Kabelfarben am Datenblatt prüfen. Servos über ein eigenes Netzteil versorgen.</div>
+<div class="merke">Ohne zusätzliche Stromquelle kannst du den Gang am Modell sowie Sensor und Summer am Uno testen.</div>
 
 
+<p><a href="#augen">Sensor und Summer testen →</a></p>
+<details><summary>Alle acht Pins als Tabelle</summary>
 
-<details class="plan-only" id="plan"><summary>Schaltplan für alle acht Servos</summary><a class="schaltbild" href="verdrahtung.svg?v=sensor-4" target="_blank"><img src="verdrahtung.svg?v=sensor-4" alt="Schaltplan mit D2 bis D9, 5 V und gemeinsamer Masse">Schaltplan vergrößern ↗</a></details>
-
-<p><a class="k-link" href="Otto_Quad_Kabel.glb?v=sensor-4" download="Otto_Quad_Kabel.glb">↓ Verkabeltes 3D-Modell · GLB</a></p>
-<div class="karten" style="--max:4"><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp" alt=""><span class="anz">8×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="strom" title="5-V-Netzteil ansehen"><img src="Bauteile/strom.svg" alt=""><span class="anz">1×</span><span class="bez">5-V-Netzteil</span></button><button class="karte" type="button" data-id="verteiler" title="Verteiler ansehen"><img src="Bauteile/verteiler.svg" alt=""><span class="anz">1 Set</span><span class="bez">Verteiler</span></button></div><details><summary>Pinbelegung und Kabelfarben</summary><p>Zieh das USB-Kabel ab und schalte das Servonetzteil aus. Schau von oben auf Otto. Richte sein Gesicht von dir weg. Rechts und links gelten <strong>aus Ottos Sicht in Laufrichtung</strong>. Die Hüfte ist das innere Gelenk am Körper, der Fuß das äußere Gelenk am Ende des Arms.</p>
 <div class="tabelle"><table>
 <thead>
 <tr>
 <th>Ecke</th>
-<th>Hüftservo</th>
-<th>Fußservo</th>
-<th>Kürzel</th>
+<th>Hüfte</th>
+<th>Fuß</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Vorn rechts</td>
+<td>Vorne rechts</td>
 <td>D2</td>
 <td>D3</td>
-<td>VR</td>
 </tr>
 <tr>
 <td>Hinten rechts</td>
 <td>D4</td>
 <td>D5</td>
-<td>HR</td>
 </tr>
 <tr>
 <td>Hinten links</td>
 <td>D6</td>
 <td>D7</td>
-<td>HL</td>
 </tr>
 <tr>
-<td>Vorn links</td>
+<td>Vorne links</td>
 <td>D8</td>
 <td>D9</td>
-<td>VL</td>
 </tr>
 </tbody></table></div>
-<ol>
-<li>Beschrifte die acht Stecker mit ihren Pinnummern. Prüfe die Kabelfarben am Datenblatt. Meist ist <strong>Braun oder Schwarz</strong> die Masse, <strong>Rot</strong> die Versorgung und <strong>Orange, Gelb oder Weiß</strong> das Signal.</li>
-<li>Schließe die acht Masseleitungen am Minusverteiler der externen Quelle an. Verbinde diesen Verteiler zusätzlich mit einem <strong>GND</strong>-Pin des Uno. Über diese gemeinsame Masse haben alle Steuersignale denselben Bezugspunkt. <a target="_blank" rel="noopener" href="https://learn.adafruit.com/using-servos-with-circuitpython/hardware">Adafruit zeigt die Servoanschlüsse.</a></li>
-<li>Verbinde die roten Leitungen über den Plusverteiler mit dem externen <strong>+5-V-Ausgang</strong>. Der externe Pluspol bleibt vom Uno getrennt. Der Uno erhält seine Versorgung über USB.</li>
-<li>Stecke die Signalleitungen entsprechend der Tabelle einzeln an die digitalen Pins mit den Zahlen 2 bis 9. Auch die Pins ohne Wellensymbol können mit der <a target="_blank" rel="noopener" href="https://github.com/arduino-libraries/Servo">Arduino-Bibliothek Servo</a> Servos ansteuern.</li>
-<li>Kontrolliere die Verbindungen und prüfe, ob die Kabel bei jeder Bewegung frei bleiben. Wenn du umstecken musst, schalte zuerst das Servonetzteil aus und zieh USB ab.</li>
-</ol>
-</details><details><summary>Netzteil und Sicherung auswählen</summary><p>Du brauchst einen Uno R3 mit USB-Datenkabel, acht für 5 V geeignete SG90-Positionsservos, Signalkabel, belastbare Stromverteiler für Plus und Minus und eine abschaltbare, geregelte 5-V-Quelle für die Servos. Ein Labornetzteil mit Strombegrenzung eignet sich zum Testen. Lass die Lehrkraft Spannung, zulässige Stromstärke, Leitungen und Polung prüfen. Halte den Schalter der Servoversorgung jederzeit erreichbar.</p>
-<p>Dimensioniere die 5-V-Quelle und ihre Verteilung nach den <strong>Blockierströmen deiner Servos</strong>. Dieser Strom fließt, wenn der Antrieb gegen ein Hindernis arbeitet. Wenn das Datenblatt beispielsweise 0,8 A pro Servo nennt, ergeben acht Servos zusammen 6,4 A. Eine Quelle mit 5 V und 8 A hätte in diesem Beispiel 1,6 A Reserve. Andere SG90 können mehr benötigen. <a target="_blank" rel="noopener" href="https://docs.arduino.cc/learn/electronics/servo-motors/">Arduino erklärt die Stromaufnahme bei Belastung.</a></p>
-<blockquote>
-<p><strong>Vor dem Einschalten</strong><br>Der gesamte Servostrom darf weder über den Uno noch über das Steckbrett oder eine einzelne dünne Steckleitung fließen. Auch der 9-V-Block und das kleine Steckbrett-Netzteil aus dem Starter-Kit sind dafür ungeeignet. Verwende ausreichend belastbare Verteiler, passende Leitungen und eine zur Verkabelung passende Absicherung. <strong>Wenn ein Gelenk klemmt oder anhaltend laut brummt, schalte die Servoversorgung sofort ab.</strong></p>
-</blockquote>
-</details></article>
-<article id="nullstellung" data-name="Servos zentrieren" data-view="0,180,84,0" hidden><h2>Stelle alle Servos auf Mitte</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="usb" title="USB-Kabel ansehen"><img src="Bauteile/usb.svg" alt=""><span class="anz">1×</span><span class="bez">USB-Kabel</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp" alt=""><span class="anz">8×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="strom" title="5-V-Netzteil ansehen"><img src="Bauteile/strom.svg" alt=""><span class="anz">1×</span><span class="bez">5-V-Netzteil</span></button></div>
+</details>
 
-<blockquote>
-<p><strong>Hebel noch nicht aufstecken.</strong> Wellen frei halten. Servostrom bleibt zunächst aus.</p>
-</blockquote>
-<ol>
-<li>Uno per USB verbinden. <a href="Otto_Quad/Otto_Quad.ino" download="Otto_Quad.ino">Programm laden</a>.</li>
-<li>In der Arduino IDE <strong>Uno und Port</strong> wählen. Hochladen.</li>
-<li>Seriellen Monitor öffnen. <strong>115200 Baud</strong> wählen. <code>?</code> senden.</li>
-<li>Sobald die Hilfe erscheint, Servostrom einschalten.</li>
-<li><code>2</code> senden, dann <code>t</code>. Nur D2 dreht kurz. Nach jedem Test auf „Mitte. Bereit.“ warten. Für <code>3</code> bis <code>9</code> wiederholen.</li>
-<li><code>n</code> senden. Auf <strong>Mitte. Bereit.</strong> warten.</li>
-</ol>
-<div class="merke">Servostrom ausschalten. USB abziehen. Wellen bis zum Einbau so lassen.</div><details><summary>Arduino IDE und Servo-Bibliothek</summary><ol>
-<li>Lass die Servohebel und Gelenke zunächst ab. Lege die Servos so hin, dass sich ihre Wellen frei drehen können. Lass das Servonetzteil ausgeschaltet.</li>
-<li>Verbinde den Uno per USB. Öffne <a href="Otto_Quad/Otto_Quad.ino" download="Otto_Quad.ino">Otto_Quad.ino</a> im gleichnamigen Ordner mit der Arduino IDE. Falls <code>Servo.h</code> fehlt, installiere im Bibliotheksverwalter <strong>Servo</strong> von Arduino.</li>
-<li>Wähle <strong>Arduino Uno</strong> aus dem Paket <strong>Arduino AVR Boards</strong> und den passenden USB-Port. Klicke auf <strong>Hochladen</strong>.</li>
-<li>Öffne den <strong>seriellen Monitor</strong> und wähle <strong>115200 Baud</strong>. Sende <code>?</code>. Du siehst die Befehle und die eingestellten Korrekturen. Ein angehängter Zeilenumbruch ist erlaubt.</li>
-<li>Schalte die Servoversorgung ein. Alle acht Servos fahren in die Mitte. Im unveränderten Programm erhalten sie Impulse von 1500 µs. Eine bereits zentrierte Welle bewegt sich dabei kaum.</li>
-<li>Sende <code>2</code>, dann separat <code>t</code>. Nur der Servo an D2 darf kurz ausschlagen und zurückkehren. Warte auf <code>Mitte. Bereit.</code> und wiederhole den Test nacheinander mit <code>3</code> bis <code>9</code>. Bestätige jeweils die Nummer auf dem Stecker.</li>
-<li>Sende <code>n</code> und warte auf <code>Mitte. Bereit.</code>. Schalte zuerst die Servoversorgung aus, zieh dann USB ab. Behalte die Wellenpositionen bei, während du die Servos in die Halter einsetzt.</li>
-</ol>
-<p><strong>Montagestellung</strong><br>Die vier Hüften zeigen von oben gesehen quer zur Längsachse nach außen. Richte die Füße so aus, dass alle vier Sohlen flach auf einer ebenen Fläche stehen können. Die Spreizung für den Lauf entsteht später mit dem Befehl <code>h</code>. Wenn ein Gelenk deutlich schief steht, korrigiere seine Position auf der Verzahnung im stromlosen Zustand.</p>
+<p><a class="k-link" href="Otto_Quad_Kabel.glb?v=kit-5" download="Otto_Quad_Kabel.glb">↓ Otto mit Signalkabeln · GLB</a></p>
+<details><summary>Wieso bleiben zwei Kontakte frei?</summary><p>Das <a target="_blank" rel="noopener" href="https://wiki.elegoo.com/en/oshw-getting-started-%26-kits/dc-motor-uno">Steckbrettmodul</a> liefert höchstens 700 mA. Es reicht nicht für acht SG90. Die 9-V-Quelle darf nie direkt an die Servos. Für den Lauf folgt die Lehrkraft der Anleitung in Schritt 11.</p>
 </details></article>
-<article id="rumpf" data-name="Hüftservos einsetzen" data-view="2,180,68,28" hidden><h2>Setze vier Servos ein</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="rumpf" title="Rumpf ansehen"><img src="Bauteile/rumpf.webp" alt=""><span class="anz">1×</span><span class="bez">Rumpf</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp" alt=""><span class="anz">4×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="horn" title="Hebelset ansehen"><img src="Bauteile/horn.svg" alt=""><span class="anz">4×</span><span class="bez">Hebelset</span></button><button class="karte" type="button" data-id="werkzeug" title="Werkzeug ansehen"><img src="Bauteile/werkzeug.svg" alt=""><span class="anz">1 Set</span><span class="bez">Werkzeug</span></button></div>
+<article id="rumpf" data-name="Hüftservos einsetzen" data-view="2,180,68,28" hidden><h2>Setze vier Servos ein</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="rumpf" title="Rumpf ansehen"><img src="Bauteile/rumpf.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Rumpf</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp?v=kit-5" alt=""><span class="anz">4×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="horn" title="Hebelset ansehen"><img src="Bauteile/horn.svg?v=kit-5" alt=""><span class="anz">4×</span><span class="bez">Hebelset</span></button><button class="karte" type="button" data-id="werkzeug" title="Werkzeug ansehen"><img src="Bauteile/werkzeug.svg?v=kit-5" alt=""><span class="anz">1 Set</span><span class="bez">Werkzeug</span></button></div>
 
 <ul>
 <li>Ohne Strom arbeiten. Wellen zeigen <strong>nach oben</strong>.</li>
@@ -475,7 +425,7 @@
 </ol>
 <p><strong>Kontrolle</strong> · Auf jeder Körperseite haben die beiden Wellen den größtmöglichen Abstand voneinander. Die Kabel liegen neben den Gehäusen und werden von keiner Schraube erfasst.</p>
 </details></article>
-<article id="gelenk" data-name="Hüfte montieren" data-view="4,-35,19,17" hidden><h2>Beginne vorne rechts</h2><div class="karten" style="--max:3"><button class="karte" type="button" data-id="vrH" title="Hüfte A ansehen"><img src="Bauteile/vrH.webp" alt=""><span class="anz">1×</span><span class="bez">Hüfte A</span></button><button class="karte" type="button" data-id="vrP" title="Lagerstift ansehen"><img src="Bauteile/vrP.webp" alt=""><span class="anz">1×</span><span class="bez">Lagerstift</span></button><button class="karte" type="button" data-id="horn" title="Hebelset ansehen"><img src="Bauteile/horn.svg" alt=""><span class="anz">1×</span><span class="bez">Hebelset</span></button></div>
+<article id="gelenk" data-name="Hüfte montieren" data-view="4,-35,19,17" hidden><h2>Beginne vorne rechts</h2><div class="karten" style="--max:3"><button class="karte" type="button" data-id="vrH" title="Hüfte A ansehen"><img src="Bauteile/vrH.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Hüfte A</span></button><button class="karte" type="button" data-id="vrP" title="Lagerstift ansehen"><img src="Bauteile/vrP.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Lagerstift</span></button><button class="karte" type="button" data-id="horn" title="Hebelset ansehen"><img src="Bauteile/horn.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Hebelset</span></button></div>
 
 <ol>
 <li>Hüfte A seitlich über <strong>D2</strong> schieben. Bügel oben.</li>
@@ -497,7 +447,7 @@
 </ol>
 <p><strong>Kontrolle</strong> · Die gegenüberliegenden Lager liegen auf derselben Achse. Beide Gabelwangen sind parallel. Der Servohebel wird vom Bügel mitgenommen und der Stift bleibt an seinem Platz. Falls du die Gabel nur durch starkes Aufbiegen aufsetzen kannst, nimm den Stift heraus und setze zuerst die Gabel auf.</p>
 </details></article>
-<article id="beine" data-name="Fußservo und Bein" data-view="6,-30,18,0" hidden><h2>Baue das erste Bein an</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp" alt=""><span class="anz">1×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="vrB" title="Bein A ansehen"><img src="Bauteile/vrB.webp" alt=""><span class="anz">1×</span><span class="bez">Bein A</span></button><button class="karte" type="button" data-id="vrP" title="Lagerstift ansehen"><img src="Bauteile/vrP.webp" alt=""><span class="anz">1×</span><span class="bez">Lagerstift</span></button><button class="karte" type="button" data-id="horn" title="Hebelset ansehen"><img src="Bauteile/horn.svg" alt=""><span class="anz">1×</span><span class="bez">Hebelset</span></button></div>
+<article id="beine" data-name="Fußservo und Bein" data-view="6,-30,18,0" hidden><h2>Baue das erste Bein an</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="vrB" title="Bein A ansehen"><img src="Bauteile/vrB.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Bein A</span></button><button class="karte" type="button" data-id="vrP" title="Lagerstift ansehen"><img src="Bauteile/vrP.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Lagerstift</span></button><button class="karte" type="button" data-id="horn" title="Hebelset ansehen"><img src="Bauteile/horn.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Hebelset</span></button></div>
 
 <ol>
 <li><strong>D3</strong> senkrecht in Hüfte A schrauben. Welle unten, nach vorn.</li>
@@ -554,8 +504,8 @@
 </tr>
 </tbody></table></div>
 </details></article>
-<article id="augen" data-name="Ultraschall und Summer" data-view="0,14,8,17" hidden><h2>Sensor und Summer anschließen</h2><blockquote>
-<p><strong>Servostrom aus, USB abziehen.</strong> Prüfe zuerst die Beschriftung der Pins. Der Sensor bekommt seine 5 V vom Uno. Die Servos bleiben am eigenen Netzteil.</p>
+<article id="augen" data-name="Ultraschall und Summer" data-view="0,14,8,17" hidden><h2>Abstand messen und piepen</h2><blockquote>
+<p><strong>USB abziehen. Alle Servos abstecken.</strong> Die 5V-Buchse ist jetzt für den HC-SR04 frei.</p>
 </blockquote>
 <div class="s-controls">
  <div class="s-table">
@@ -564,7 +514,7 @@
   <button data-conn="trig"><i></i>TRIG <span>→</span> <b>D12</b></button>
   <button data-conn="echo"><i></i>ECHO <span>→</span> <b>D11</b></button>
   <button data-conn="sgnd"><i></i>GND <span>→</span> <b>GND</b></button>
-  <h3>Passiver Piezo-Summer · 2 Pins</h3>
+  <h3>Passiver Summer · 2 Pins</h3>
   <button data-conn="buzzp"><i></i>+ <span>→ 330 Ω →</span> <b>D13</b></button>
   <button data-conn="buzzm"><i></i>− <span>→</span> <b>GND</b></button>
  </div>
@@ -572,64 +522,39 @@
 </div>
 
 <p><button id="s-return">Zurück zur Verkabelung ↗</button></p>
+<h3>Auf dem 830er-Steckbrett</h3>
 <ul>
-<li><strong>Sensor</strong> mit den beiden Kapseln nach vorne einsetzen. Kabel frei halten und Kopf aufstecken.</li>
-<li><strong>Summer</strong> mit zwei Anschlüssen verwenden. Den 330-Ω-Widerstand in die Plusleitung setzen.</li>
-<li><strong>Test</strong> nur mit USB und ausgeschalteten Servos. Im seriellen Monitor bei 115200 Baud <code>m</code> zum Messen oder <code>p</code> zum Piepen senden.</li>
+<li><strong>Summer</strong> · Plus in <strong>e16</strong>, Minus in <strong>e18</strong>.</li>
+<li><strong>330 Ω</strong> · von <strong>c10</strong> nach <strong>c16</strong>.</li>
+<li><strong>Stift–Stift</strong> · D13 nach <strong>a10</strong>, GND neben VIN nach <strong>a18</strong>.</li>
+<li><strong>HC-SR04</strong> · 4 Buchse–Stift-Kabel direkt zum Uno.</li>
 </ul>
-<p><button data-stufe="7" data-teil="augen" data-yaw="18" data-pitch="12" data-ex="70" data-mitte="0">Sensor im Kopf ↗</button></p>
-<details class="plan-only" id="s-plan"><summary>Schaltplan für Sensor und Summer</summary><a class="schaltbild" href="zusatzplan.svg" target="_blank"><img src="zusatzplan.svg" alt="Schaltplan für HC-SR04 und passiven Summer am Uno">Schaltplan vergrößern ↗</a></details>
-
-<p><a class="k-link" href="Otto_Quad_Kabel.glb?v=sensor-4" download="Otto_Quad_Kabel.glb">↓ Verkabeltes 3D-Modell · GLB</a></p>
-<div class="karten" style="--max:3"><button class="karte" type="button" data-id="kopf" title="Kopf ansehen"><img src="Bauteile/kopf.webp" alt=""><span class="anz">1×</span><span class="bez">Kopf</span></button><button class="karte" type="button" data-id="augen" title="HC-SR04 ansehen"><img src="Bauteile/augen.webp" alt=""><span class="anz">1×</span><span class="bez">HC-SR04</span></button><button class="karte" type="button" data-id="piezo" title="Summer ansehen"><img src="Bauteile/piezo.svg" alt=""><span class="anz">1×</span><span class="bez">Summer</span></button></div><details><summary>Messung und Ton testen</summary><p>Der mitgelieferte Kopf hat zwei Öffnungen für den <strong>HC-SR04</strong>. Der Sensor und der passive Piezo-Summer sind für die Bewegungen optional. Probiere sie erst aus, wenn die Gelenke einzeln funktionieren.</p>
-<p><strong>Ziehe USB ab und schalte die Servoversorgung aus, bevor du etwas umsteckst.</strong> Die folgenden Anschlüsse gelten für den 5-V-Uno R3. Verwende die Beschriftung der Pins auf dem Modul, denn die Steckerreihenfolge kann je nach Bauart abweichen.</p>
-<div class="tabelle"><table>
-<thead>
-<tr>
-<th>Bauteil</th>
-<th>Anschluss am Uno</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>HC-SR04 · VCC</td>
-<td>5V des Uno für den Sensor</td>
-</tr>
-<tr>
-<td>HC-SR04 · GND</td>
-<td>GND des Uno</td>
-</tr>
-<tr>
-<td>HC-SR04 · TRIG</td>
-<td>D12</td>
-</tr>
-<tr>
-<td>HC-SR04 · ECHO</td>
-<td>D11</td>
-</tr>
-<tr>
-<td>Passiver Piezo-Summer · +</td>
-<td>Über 330 Ω an D13</td>
-</tr>
-<tr>
-<td>Passiver Piezo-Summer · −</td>
-<td>GND des Uno</td>
-</tr>
-</tbody></table></div>
-<p>Die roten Servokabel bleiben ausschließlich an der separaten 5-V-Quelle. Schließe nur den kleinen Ultraschallsensor an den 5-V-Pin des Uno an. Die beiden Plusleitungen bleiben getrennt.</p>
+<h3>Test per USB</h3>
 <ol>
-<li>Probiere den Sensor zunächst lose aus. Verbinde USB, öffne den seriellen Monitor mit 115200 Baud und lass die Servoversorgung für diesen Test aus.</li>
-<li>Halte in etwa 20 cm Entfernung eine ebene Fläche vor beide Schallkapseln. Sende <code>m</code>. Der Monitor zeigt genau eine Messung an. Ändere die Entfernung und sende erneut <code>m</code>. Bei fehlendem Echo prüfe TRIG und ECHO, die Versorgung und die Ausrichtung.</li>
-<li>Sende <code>p</code>. Der passive Piezo-Summer sollte einmal kurz piepen. Ohne angeschlossenen Summer kann auch die eingebaute LED an D13 kurz aufleuchten.</li>
-<li>Trenne USB. Setze das Modul von innen in den Kopf, sichere es gegen Verrutschen und halte die Leitungen aus den Gelenken heraus. Lass bei Bedarf den Kopf offen, bis die Verkabelung passt.</li>
+<li><a href="Otto_Quad/Otto_Quad.ino?v=kit-5" download="Otto_Quad.ino">Otto-Programm</a> hochladen. Seriellen Monitor mit <strong>115200 Baud</strong> öffnen.</li>
+<li><code>m</code> misst den Abstand zu einem Buch. <code>p</code> lässt den Summer kurz piepen.</li>
+<li>USB abziehen. Sensor mit den Augen nach vorn in den Kopf einsetzen.</li>
 </ol>
-<p>Die Befehle <code>m</code> und <code>p</code> sind nur in der Mitte oder im Stand verfügbar. Eine Messung löst keine Bewegung aus. Der Sketch hält vor Hindernissen nicht automatisch an.</p>
+<p><button data-stufe="7" data-teil="augen" data-yaw="18" data-pitch="12" data-ex="70" data-mitte="0">Sensor im Kopf ↗</button></p>
+<details class="plan-only" id="s-plan"><summary>Schaltplan für Sensor und Summer</summary><a class="schaltbild" href="zusatzplan.svg?v=kit-5" target="_blank"><img src="zusatzplan.svg?v=kit-5" alt="Schaltplan für HC-SR04 und passiven Summer am Uno">Schaltplan vergrößern ↗</a></details>
+
+<p><a class="k-link" href="Otto_Quad_Kabel.glb?v=kit-5" download="Otto_Quad_Kabel.glb">↓ Verkabeltes 3D-Modell · GLB</a></p>
+<div class="karten" style="--max:4"><button class="karte" type="button" data-id="augen" title="HC-SR04 ansehen"><img src="Bauteile/augen.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">HC-SR04</span></button><button class="karte" type="button" data-id="dupont" title="Buchse–Stift ansehen"><img src="Bauteile/dupont.svg?v=kit-5" alt=""><span class="anz">4×</span><span class="bez">Buchse–Stift</span></button><button class="karte" type="button" data-id="verteiler" title="Steckbrett ansehen"><img src="Bauteile/verteiler.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Steckbrett</span></button><button class="karte" type="button" data-id="widerstand" title="330 Ω ansehen"><img src="Bauteile/widerstand.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">330 Ω</span></button><button class="karte" type="button" data-id="piezo" title="Summer ansehen"><img src="Bauteile/piezo.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Summer</span></button><button class="karte" type="button" data-id="strom" title="Stift–Stift ansehen"><img src="Bauteile/strom.svg?v=kit-5" alt=""><span class="anz">2×</span><span class="bez">Stift–Stift</span></button><button class="karte" type="button" data-id="kopf" title="Kopf ansehen"><img src="Bauteile/kopf.webp?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Kopf</span></button></div><details><summary>Welche Löcher hängen zusammen?</summary><p>Lege das Brett mit Spalte 1 links und Reihe a unten hin. Jeweils a bis e derselben Nummer sind verbunden. So kommt der Ton von D13 über a10, c10, den Widerstand und c16 zu e16. Die Masse führt von e18 über a18 zum Uno. Die langen Stromleisten bleiben frei.</p>
 </details><details><summary>Kopf und Kabel prüfen</summary><ol>
 <li>Probiere den Kopf zunächst leer aus. Seine offene Seite zeigt nach unten. Die beiden Augen schauen über die Spitze des Rumpfpfeils hinweg. Die seitlichen Rastnasen gehören in die beiden länglichen Fenster des Rumpfes. Führe die Nasen von innen an die Fenster und drücke die Seiten beim Aufsetzen nur leicht zusammen.</li>
 <li>Wenn du einen HC-SR04 als Augen verwendest, setze die Platine von innen an die Front. Lass beide Kapseln gleich weit durch die Öffnungen ragen. Der Bewegungs-Sketch benötigt den Sensor nicht. Lass ihn für den ersten Test ohne elektrische Verbindung. Ein locker sitzendes Modul muss vor dem Laufen sicher gehalten oder herausgenommen werden.</li>
 <li>Für den Aufbau mit externem Uno kann der Kopf beim ersten Laufversuch offen bleiben. Lege alle Kabel zugfrei über eine freie Öffnung. Sitzt eine Leitung auf der Gehäusekante oder klemmt an einer Rastnase, nimm den Kopf wieder ab.</li>
 </ol>
 </details></article>
-<article id="justieren" data-name="Gelenke prüfen" data-view="0,0,6,0" hidden><h2>Teste jedes Gelenk</h2><div class="karten" style="--max:3"><button class="karte" type="button" data-id="sockel" title="Sockel ansehen"><img src="Bauteile/sockel.svg" alt=""><span class="anz">1×</span><span class="bez">Sockel</span></button><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp" alt=""><span class="anz">8×</span><span class="bez">SG90</span></button></div>
+<article id="justieren" data-name="Gelenke prüfen · Ausbau" data-view="0,0,6,0" hidden><h2>Acht Servos testen</h2><blockquote>
+<p><strong>Nur mit zusätzlicher Servoversorgung.</strong> Ohne diese bleibt Otto stromlos. Du kannst den <a href="#start">Gang in 3D ansehen</a>.</p>
+</blockquote>
+<ul>
+<li>Lehrkraft prüft <strong>geregelte 5 V</strong>, Stromreserve, Sicherung und belastbare Anschlüsse für acht Servos. Kein Servostrom über Uno, Kit-Modul oder Steckbrett.</li>
+<li><strong>Strom aus.</strong> Orange an D2–D9. Rot an externe 5 V. Braun an externes Minus. Minus zusätzlich mit <strong>GND neben D13</strong> verbinden. Plus vom Uno getrennt halten.</li>
+<li>Nur das <a href="Otto_Quad/Otto_Quad.ino?v=kit-5" download="Otto_Quad.ino">Otto-Programm</a> verwenden. Bei Bedarf vorher ohne Servos hochladen.</li>
+</ul>
+<div class="karten" style="--max:3"><button class="karte" type="button" data-id="sockel" title="Sockel ansehen"><img src="Bauteile/sockel.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Sockel</span></button><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp?v=kit-5" alt=""><span class="anz">8×</span><span class="bez">SG90</span></button></div>
 
 <ul>
 <li><input disabled="" type="checkbox"> Alle Stifte und Schrauben sitzen fest.</li>
@@ -637,7 +562,7 @@
 <li><input disabled="" type="checkbox"> Otto steht sicher auf dem Sockel.</li>
 </ul>
 <ol>
-<li>USB verbinden. Monitor öffnen. Servostrom einschalten.</li>
+<li>USB verbinden. Monitor mit <strong>115200 Baud</strong> öffnen. <code>?</code> senden. Erst nach der Hilfe Servostrom einschalten.</li>
 <li><code>2</code> senden, dann <code>t</code>. Nacheinander bis <code>9</code> testen.</li>
 <li><strong>Gerade Nummern</strong> bewegen die Hüfte nach vorn. <strong>Ungerade</strong> heben den Fuß.</li>
 <li>Falsche Richtung? Auf Mitte warten, <code>u</code> senden und erneut testen.</li>
@@ -645,7 +570,8 @@
 <blockquote>
 <p>Hände weg von den Gelenken. Bei Blockade oder Dauerbrummen sofort den Servostrom ausschalten.</p>
 </blockquote>
-<details><summary>Mitte korrigieren und Werte sichern</summary><p>Stütze Otto unter dem Körper auf einem stabilen Sockel ab. Alle vier Füße müssen den Boden frei verlassen können. Halte die Hände aus dem Bewegungsbereich. Verbinde den Uno per USB und öffne den seriellen Monitor. Schalte dann die Servoversorgung ein.</p>
+<details><summary>Stromversorgung für den Lauf</summary><p>Für alle acht SG90 braucht ihr eine separate abschaltbare 5-V-Quelle. Die Lehrkraft legt Stromreserve, Leitungen, Steckkontakte und Sicherung nach der Summe der Blockierströme aus. Kein Motorstrom für den Lauf über USB, Uno, Steckbrett oder Jumperkabel. <a target="_blank" rel="noopener" href="https://docs.arduino.cc/learn/electronics/servo-motors/">Strombedarf bei Arduino</a></p>
+</details><details><summary>Mitte korrigieren und Werte sichern</summary><p>Stütze Otto unter dem Körper auf einem stabilen Sockel ab. Alle vier Füße müssen den Boden frei verlassen können. Halte die Hände aus dem Bewegungsbereich. Verbinde den Uno per USB und öffne den seriellen Monitor. Schalte dann die Servoversorgung ein.</p>
 <div class="tabelle"><table>
 <thead>
 <tr>
@@ -699,7 +625,10 @@
 <p><strong>Dann fein ausrichten.</strong> Wähle den betreffenden Pin und sende einmal <code>+</code>. Wird die Stellung besser, korrigiere bei Bedarf in derselben Richtung weiter. Wird sie schlechter, geh mit <code>-</code> zurück. Die Hüften sollen jetzt symmetrisch seitlich stehen und die vier Sohlen auf gleicher Höhe liegen. Bei einer großen Abweichung die Verzahnung stromlos um einen Zahn versetzen und erneut prüfen.</p>
 <p><strong>Einstellungen behalten.</strong> Die Änderungen gelten bis zum nächsten Reset. Auch das erneute Öffnen des seriellen Monitors kann den Uno zurücksetzen. Sende <code>?</code> und notiere beide Zahlengruppen. Übertrage sie im Sketch in <code>TRIMM_US</code> und <code>RICHTUNG</code>, immer in der Reihenfolge <strong>D2 bis D9</strong>. Schalte die Servoversorgung vor dem erneuten Hochladen aus. Prüfe danach mit <code>?</code>, ob die Werte stimmen.</p>
 </details></article>
-<article id="laufen" data-name="Erster Gang" data-view="0,38,12,0" hidden><h2>Lass Otto laufen</h2><div class="karten" style="--max:3"><button class="karte" type="button" data-id="sockel" title="Sockel ansehen"><img src="Bauteile/sockel.svg" alt=""><span class="anz">1×</span><span class="bez">Sockel</span></button><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="strom" title="5-V-Netzteil ansehen"><img src="Bauteile/strom.svg" alt=""><span class="anz">1×</span><span class="bez">5-V-Netzteil</span></button></div>
+<article id="laufen" data-name="Erster Gang · Ausbau" data-view="0,38,12,0" hidden><h2>Lass Otto laufen</h2><blockquote>
+<p>Erst nach dem <a href="#justieren">Gelenktest mit separater Servoversorgung</a>. Ohne diese nur „Gang zeigen“ im Modell benutzen.</p>
+</blockquote>
+<div class="karten" style="--max:2"><button class="karte" type="button" data-id="sockel" title="Sockel ansehen"><img src="Bauteile/sockel.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Sockel</span></button><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg?v=kit-5" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button></div>
 
 <ol>
 <li><strong>Auf dem Sockel</strong> <code>h</code> senden. Auf „Stand.“ warten. <code>e</code> startet einen Gangzyklus.</li>
@@ -755,7 +684,7 @@
   </div>
  </div>
  <div class="fuss"><p><b>Zum Nachbauen</b> &nbsp; Passung und Gang am echten Roboter prüfen.</p><button id="druck" onclick="window.print()">Anleitung drucken</button></div>
- <footer><p>Die Kabelwege sind schematisch. In Schritt 5 und 10 sind Uno und Anschlussdetails vergrößert. Modell nach <a href="https://www.printables.com/model/167324-otto-diy-quadruped-robot">Otto DIY Quadruped robot</a> von Otto Robot. Die Druckteile und die farbige Baugruppe mit ergänzten Servos und Sensor stehen unter <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/MarcoNicklas/robotik-basiskurs/blob/main/hexapod/QUELLEN.md">Quellen und Änderungen</a></p><a href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">Dateien auf GitHub ↗</a></footer>
+ <footer><p>Die Kabelwege sind schematisch. In Schritt 5, 6 und 10 sind Uno und Anschlussdetails vergrößert. Modell nach <a href="https://www.printables.com/model/167324-otto-diy-quadruped-robot">Otto DIY Quadruped robot</a> von Otto Robot. Die Druckteile und die farbige Baugruppe mit ergänzten Servos und Sensor stehen unter <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/MarcoNicklas/robotik-basiskurs/blob/main/hexapod/QUELLEN.md">Quellen und Änderungen</a></p><a href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">Dateien auf GitHub ↗</a></footer>
 </main><dialog id="detail" aria-labelledby="teilTitel">
  <div class="kopfzeile"><div><div class="eyebrow" id="teilArt"></div><h2 id="teilTitel"></h2></div><button id="schliessen" aria-label="Schließen" autofocus>×</button></div>
  <div id="lupe"><img id="abbildung" alt=""></div>
@@ -764,46 +693,59 @@
  <div class="aktion"><button id="anOtto" class="primary">Am Roboter zeigen</button><button id="fertig">Zurück zum Schritt</button></div>
 </dialog>
 
-<script src="modell.js?v=sensor-4"></script>
+<script src="modell.js?v=kit-5"></script>
 <script>
 const chapters=Array.from(document.querySelectorAll('article')),select=document.querySelector('#kapitel'),num=val=>String(val).padStart(2,'0');
 const prev=document.querySelector('#zurueck'),next=document.querySelector('#weiter'),bars=document.querySelector('#balken');
-const modellDownload=document.querySelectorAll('.download')[1],montageLink=modellDownload.href,kabelLink=document.querySelector('.k-link').href;
+const modellDownload=document.querySelectorAll('.download')[1],montageLink=modellDownload.href,kabelLink=document.querySelector('#signale .k-link').href;
+const testLink=document.querySelector('#testlink').href, sketch=document.querySelectorAll('.download')[2], sketchURL=sketch.href, singleURL=document.querySelector('#strom a[download="Einzeltest.ino"]').href;
+const eintritt={'#strom':'Zum Einzeltest','#signale':'Zu den 8 Servos','#augen':'Zum Ultraschall','#summer':'Zum Summer','#nullstellung':'Zum Einzeltest'};
+if(eintritt[location.hash]){
+ const link=document.querySelector('#start-cable');
+ link.href=location.hash;link.textContent=eintritt[location.hash]+' →';
+ history.replaceState(null,'',location.href.split('#')[0]);
+ window.scrollTo(0,0);
+}
 let zusatzVorDruck,planVorDruck;
 window.addEventListener('beforeprint',()=>{let p=document.querySelector('#plan');planVorDruck=p.open;p.open=true;const addon=document.querySelector('#s-plan');zusatzVorDruck=addon.open;addon.open=true});
 window.addEventListener('afterprint',()=>{document.querySelector('#plan').open=planVorDruck;document.querySelector('#s-plan').open=zusatzVorDruck});
 let current=0;
+if(!window.kabelAnsicht)document.querySelector("#signale details").open=true;
 chapters.forEach((v,i)=>{select.add(new Option(num(i+1)+'   '+v.dataset.name,i));const b=document.createElement('a');b.href='#'+v.id;b.title=b.ariaLabel=v.dataset.name;bars.append(b)});
 function change(auto=false){
- current=chapters.findIndex(v=>'#'+v.id===(location.hash==='#summer'?'#augen':location.hash));if(current<0)current=0;
+ current=chapters.findIndex(v=>'#'+v.id===(location.hash==='#summer'?'#augen':location.hash==='#nullstellung'?'#strom':location.hash));if(current<0)current=0;
  let card=chapters[current];chapters.forEach((v,i)=>{v.hidden=i!==current;bars.children[i].classList.toggle('done',i<=current);bars.children[i].classList.toggle('here',i===current)});
- const istKabel=card.id==='strom'||card.id==='augen';
- modellDownload.href=istKabel?kabelLink:montageLink;
- modellDownload.download=istKabel?'Otto_Quad_Kabel.glb':'Otto_Quad.glb';
- modellDownload.innerHTML=istKabel?'↓ &nbsp;3D mit Kabeln <small>GLB</small>':'↓ &nbsp;3D-Modell <small>GLB</small>';
+ const einTest=card.id==='strom', istKabel=einTest||card.id==='augen'||card.id==='signale';
+ modellDownload.href=einTest?testLink:istKabel?kabelLink:montageLink;
+ modellDownload.download=einTest?'Einzeltest.glb':istKabel?'Otto_Quad_Kabel.glb':'Otto_Quad.glb';
+ modellDownload.innerHTML=(einTest?'↓ &nbsp;Einzeltest':istKabel?'↓ &nbsp;3D mit Kabeln':'↓ &nbsp;3D-Modell')+' <small>GLB</small>';
+ sketch.href=einTest?singleURL:sketchURL;
+ sketch.download=einTest?'Einzeltest.ino':'Otto_Quad.ino';
+ sketch.innerHTML=(einTest?'↓ &nbsp;Einzeltest':'↓ &nbsp;Otto-Programm')+' <small>INO</small>';
  select.value=current;document.querySelector('#fortschritt').textContent=num(current+1)+' / '+num(chapters.length);
  prev.disabled=current===0;next.textContent=current===chapters.length-1?'Zum Anfang ↑':'Weiter →';
  if(window.ansicht)window.ansicht(...card.dataset.view.split(',').map(Number));
  if(['nullstellung','gelenk','beine','justieren'].includes(card.id) && window.ansicht)document.querySelector('#neutral').click();
- if(istKabel&&window.kabelAnsicht)window.kabelAnsicht(card.id==='augen'?'modules':true);
- if(auto||istKabel)requestAnimationFrame(()=>document.querySelector(window.innerWidth>900?'.workspace':istKabel&&window.kabelAnsicht?'#modell':'#kurs').scrollIntoView({block:'start'}));
+ if(istKabel&&window.kabelAnsicht)window.kabelAnsicht(card.id==='signale'?true:'modules');
+ if(auto||istKabel)requestAnimationFrame(()=>document.querySelector(window.innerWidth>900?'.workspace':current===0||istKabel&&window.kabelAnsicht?'#modell':'#kurs').scrollIntoView({block:'start'}));
 }
 function go(i){if(i>=0)location.hash=chapters[i%chapters.length].id}
 prev.onclick=()=>go(current-1);next.onclick=()=>go(current+1);select.onchange=()=>go(+select.value);
 window.addEventListener('hashchange',()=>change(true));change();
+if(!location.hash)requestAnimationFrame(()=>window.scrollTo(0,0));
 document.querySelector('nav a[href="#strom"]').addEventListener('click',e=>{if(location.hash==='#strom'){e.preventDefault();change(true)}});
-window.addEventListener('load',()=>{if(['#strom','#augen','#summer'].includes(location.hash)&&window.kabelAnsicht)requestAnimationFrame(()=>document.querySelector(window.innerWidth>900?'.workspace':'#modell').scrollIntoView({block:'start'}))});
+window.addEventListener('load',()=>{if(['#strom','#signale','#augen','#summer'].includes(location.hash)&&window.kabelAnsicht)requestAnimationFrame(()=>document.querySelector(window.innerWidth>900?'.workspace':'#modell').scrollIntoView({block:'start'}))});
 document.querySelectorAll('article input[type=checkbox]').forEach((el,i)=>{el.disabled=false;el.setAttribute('aria-label',el.parentElement.textContent);try{el.checked=localStorage.getItem('ottoQuadBigger_'+i)==='1'}catch{}el.onchange=()=>{try{localStorage.setItem('ottoQuadBigger_'+i,el.checked?'1':'0')}catch{}}});
 </script>
 <script>(()=>{
- const parts={"uno":{"key":"uno","title":"Uno R3","count":"1","group":"Steuerung","how":"Der Uno sagt jedem Servo, wie weit er sich drehen soll.","tip":"Lege ihn neben Otto. Verbinde die Signale mit D2 bis D9 und die gemeinsame Masse mit GND.","file":"Bauteile/uno.svg"},"usb":{"key":"usb","title":"USB-Kabel","count":"1","group":"Steuerung","how":"Über das Kabel bekommt der Uno Strom und das Programm vom Rechner.","tip":"Nutze ein Datenkabel. Am Uno R3 passt der fast quadratische USB-B-Stecker.","file":"Bauteile/usb.svg"},"vrS":{"key":"vrS","title":"SG90","count":"8","group":"Positionsservo","how":"Der kleine Motor fährt einen bestimmten Winkel an. Jede Hüfte und jeder Fuß brauchen einen eigenen Servo.","tip":"Wähle die 5-V-Variante mit Positionsregelung. Ein 360°-Dauerläufer ist ungeeignet.","file":"Bauteile/vrS.webp","views":[54,26],"cam":[2,148,52,30]},"horn":{"key":"horn","title":"Hebelset","count":"8","group":"Befestigung","how":"Pro Servo brauchst du einen weißen Hebel, eine kurze Wellenschraube und zwei Gehäuseschrauben.","tip":"Zuerst den Servo zentrieren. Die kurze Schraube gehört in die Mitte des Hebels.","file":"Bauteile/horn.svg"},"strom":{"key":"strom","title":"5-V-Netzteil","count":"1","group":"Servostrom","how":"Diese abschaltbare, geregelte Quelle versorgt alle acht Servos. Der Uno bleibt am USB-Kabel.","tip":"Lass die Lehrkraft Stromstärke, Sicherung und Kabel prüfen. Die Pluspole bleiben getrennt.","file":"Bauteile/strom.svg"},"verteiler":{"key":"verteiler","title":"Verteiler","count":"1 Set","group":"Strom und Signale","how":"Verteile Plus und Minus getrennt auf acht Servos. Verbinde die Minusleitung zusätzlich mit GND am Uno.","tip":"Benutze belastbare, abgesicherte Verteiler. Acht einzelne Signalleitungen führen von den Servos zum Uno.","file":"Bauteile/verteiler.svg"},"werkzeug":{"key":"werkzeug","title":"Werkzeug","count":"1 Set","group":"Montage","how":"Kleiner Kreuzschlitzschraubendreher für die Schrauben und eine feine Feile für Druckreste.","tip":"Lege Klebeband und Stift für die Markierungen bereit. Ein Messschieber hilft bei der Passprobe.","file":"Bauteile/werkzeug.svg"},"sockel":{"key":"sockel","title":"Sockel","count":"1","group":"Teststand","how":"Ein stabiler, schmaler Klotz unter dem Rumpf lässt alle vier Beine frei schwingen.","tip":"Prüfe vor dem Einschalten, dass Otto sicher steht und kein Fuß den Tisch berührt.","file":"Bauteile/sockel.svg"},"augen":{"key":"augen","title":"HC-SR04","count":"1","group":"Optional · Abstand","how":"Die zwei runden Kapseln sind Ottos Augen. Eine sendet Ultraschall, die andere empfängt das Echo.","tip":"VCC an 5V des Uno, GND an GND, TRIG an D12, ECHO an D11. Mit m misst du einmal. Otto stoppt nicht automatisch.","file":"Bauteile/augen.webp","views":[28,18],"cam":[7,19,12,70]},"piezo":{"key":"piezo","title":"Summer","count":"1","group":"Optional · Ton","how":"Der passive Piezo-Summer spielt auf Befehl einen kurzen Ton.","tip":"Verbinde Plus über einen 330-Ω-Widerstand mit D13 und Minus mit GND. Teste mit p.","file":"Bauteile/piezo.svg"},"rumpf":{"key":"rumpf","title":"Rumpf","count":"1","group":"Druckteil · body","how":"In den vier seitlichen Taschen sitzen die Hüftservos. Der Pfeil am Boden zeigt nach vorn.","tip":"Lege die Öffnung nach oben. Zeigt der Pfeil von dir weg, ist Ottos rechte Seite auch deine rechte Seite.","file":"Bauteile/rumpf.webp","views":[36,38],"cam":[1,180,89.95,0]},"kopf":{"key":"kopf","title":"Kopf","count":"1","group":"Druckteil · head","how":"Die beiden Öffnungen liegen vorn über der Pfeilspitze. Der Sensor ist optional.","tip":"Drücke die seitlichen Nasen vorsichtig in die Fenster am Rumpf. Lass die Kabel frei.","file":"Bauteile/kopf.webp","views":[27,19],"cam":[7,28,21,68]},"vrP":{"key":"vrP","title":"Lagerstift","count":"8","group":"Druckteil · pins","how":"Der Stift stützt das Gelenk gegenüber der Servowelle. Jedes Bein braucht zwei Stifte.","tip":"Dünnes Ende in die feste Aufnahme, breiter Teil ins große Gabelloch. Vor dem Lauf auf festen Sitz prüfen.","file":"Bauteile/vrP.webp","views":[30,26],"cam":[4,-27,-37,55]},"vrH":{"key":"vrH","title":"Hüfte A","count":"2","group":"Druckteil · hips","how":"Die Hüfte verbindet den Rumpf mit dem Bein. Typ A sitzt vorne rechts und hinten links.","tip":"Lege das Teil flach wie beim Druck, offene Gabel zu dir. Der kleine Bügel liegt rechts.","file":"Bauteile/vrH.webp","views":[-11,34],"cam":[4,-35,22,44]},"vrB":{"key":"vrB","title":"Bein A","count":"2","group":"Druckteil · legs_flat","how":"Das Bein trägt Otto. Typ A sitzt vorne rechts und hinten links an einer Hüfte A.","tip":"Lege das Bein flach wie beim Druck, Fuß zu dir. Der Bügel liegt links.","file":"Bauteile/vrB.webp","views":[-21,23],"cam":[6,-28,17,29]},"hrH":{"key":"hrH","title":"Hüfte B","count":"2","group":"Druckteil · hips","how":"Die Hüfte verbindet den Rumpf mit dem Bein. Typ B sitzt hinten rechts und vorne links.","tip":"Lege das Teil flach wie beim Druck, offene Gabel zu dir. Der kleine Bügel liegt links.","file":"Bauteile/hrH.webp","views":[191,34],"cam":[4,-132,22,44]},"hrB":{"key":"hrB","title":"Bein B","count":"2","group":"Druckteil · legs_flat","how":"Das Bein trägt Otto. Typ B sitzt hinten rechts und vorne links an einer Hüfte B.","tip":"Lege das Bein flach wie beim Druck, Fuß zu dir. Der Bügel liegt rechts.","file":"Bauteile/hrB.webp","views":[206,21],"cam":[6,-146,17,29]}},by=id=>document.getElementById(id);
+ const parts={"uno":{"key":"uno","title":"Uno R3","count":"1","group":"Kit · ELEGOO","how":"Der Uno sagt jedem Servo, wie weit er sich drehen soll.","tip":"Lege ihn neben Otto. Verbinde die Signale mit D2 bis D9 und die gemeinsame Masse mit GND.","file":"Bauteile/uno.svg"},"usb":{"key":"usb","title":"USB-Kabel","count":"1","group":"Kit · USB-B","how":"Über das Kabel bekommt der Uno Strom und das Programm vom Rechner.","tip":"Nutze ein Datenkabel. Am Uno R3 passt der fast quadratische USB-B-Stecker.","file":"Bauteile/usb.svg"},"vrS":{"key":"vrS","title":"SG90","count":"8","group":"Vorrat · Positionsservo","how":"Der kleine Motor fährt einen bestimmten Winkel an. Jede Hüfte und jeder Fuß brauchen einen eigenen Servo.","tip":"Einen losen SG90 ohne Hebel einzeln zentrieren. Für acht Servos am Roboter braucht ihr eine eigene 5-V-Versorgung. Keine 360°-Dauerläufer verwenden.","file":"Bauteile/vrS.webp","views":[54,26],"cam":[2,148,52,30]},"horn":{"key":"horn","title":"Hebelset","count":"8","group":"Befestigung","how":"Pro Servo brauchst du einen weißen Hebel, eine kurze Wellenschraube und zwei Gehäuseschrauben.","tip":"Zuerst den Servo zentrieren. Die kurze Schraube gehört in die Mitte des Hebels.","file":"Bauteile/horn.svg"},"strom":{"key":"strom","title":"Stift–Stift","count":"1 Set","group":"Kit · Steckbrücken","how":"An beiden Enden siehst du einen Metallstift. Er passt in eine Buchse am Servo, am Uno oder auf dem Steckbrett.","tip":"3 Stück für den Einzeltest, 2 für den Summer. Für die spätere Signalzuordnung 8 Stück. Die Kabelfarben können abweichen.","file":"Bauteile/strom.svg"},"verteiler":{"key":"verteiler","title":"Steckbrett","count":"1","group":"Kit · 830 Kontakte","how":"Jede Nummer verbindet die fünf Löcher a bis e. Die fünf Löcher f bis j liegen auf der anderen Seite der Mittelrinne.","tip":"Für den Summer nutzt du 10, 16 und 18. Die langen roten und blauen Reihen bleiben frei.","file":"Bauteile/verteiler.svg"},"dupont":{"key":"dupont","title":"Buchse–Stift","count":"4","group":"Kit · Sensorkabel","how":"Die Buchse passt auf einen Stift des HC-SR04. Der Metallstift passt in den Uno.","tip":"Ordne jedes Kabel nach dem Aufdruck am Sensor zu. Die Farben können abweichen.","file":"Bauteile/dupont.svg"},"widerstand":{"key":"widerstand","title":"330 Ω","count":"1","group":"Kit · Widerstand","how":"Der Widerstand begrenzt den Strom am Ausgang D13. Suche nach 330 Ω oder 330R auf dem Streifen.","tip":"Stecke die Enden in c10 und c16. Die Richtung spielt keine Rolle. Bei fünf Ringen steht Orange, Orange, Schwarz, Schwarz, Braun für 330 Ω mit 1 % Toleranz.","file":"Bauteile/widerstand.svg"},"werkzeug":{"key":"werkzeug","title":"Werkzeug","count":"1 Set","group":"Montage","how":"Kleiner Kreuzschlitzschraubendreher für die Schrauben und eine feine Feile für Druckreste.","tip":"Lege Klebeband und Stift für die Markierungen bereit. Ein Messschieber hilft bei der Passprobe.","file":"Bauteile/werkzeug.svg"},"sockel":{"key":"sockel","title":"Sockel","count":"1","group":"Teststand","how":"Ein stabiler, schmaler Klotz unter dem Rumpf lässt alle vier Beine frei schwingen.","tip":"Prüfe vor dem Einschalten, dass Otto sicher steht und kein Fuß den Tisch berührt.","file":"Bauteile/sockel.svg"},"augen":{"key":"augen","title":"HC-SR04","count":"1","group":"Kit · Abstand","how":"Die zwei runden Kapseln sind Ottos Augen. Eine sendet Ultraschall, die andere empfängt das Echo.","tip":"VCC an 5V des Uno, GND an GND, TRIG an D12, ECHO an D11. Mit m misst du einmal. Otto stoppt nicht automatisch.","file":"Bauteile/augen.webp","views":[28,18],"cam":[7,19,12,70]},"piezo":{"key":"piezo","title":"Summer","count":"1","group":"Kit · Passiver Summer","how":"Wähle den passiven Zweipol-Summer. Der Uno erzeugt mit dem Befehl p einen kurzen Ton.","tip":"Plus in e16, Minus in e18. D13 führt über 330 Ω zum Pluspol. Der andere Anschluss kommt an GND.","file":"Bauteile/piezo.svg"},"rumpf":{"key":"rumpf","title":"Rumpf","count":"1","group":"Druckteil · body","how":"In den vier seitlichen Taschen sitzen die Hüftservos. Der Pfeil am Boden zeigt nach vorn.","tip":"Lege die Öffnung nach oben. Zeigt der Pfeil von dir weg, ist Ottos rechte Seite auch deine rechte Seite.","file":"Bauteile/rumpf.webp","views":[36,38],"cam":[1,180,89.95,0]},"kopf":{"key":"kopf","title":"Kopf","count":"1","group":"Druckteil · head","how":"Die beiden Öffnungen liegen vorn über der Pfeilspitze. Der Sensor ist optional.","tip":"Drücke die seitlichen Nasen vorsichtig in die Fenster am Rumpf. Lass die Kabel frei.","file":"Bauteile/kopf.webp","views":[27,19],"cam":[7,28,21,68]},"vrP":{"key":"vrP","title":"Lagerstift","count":"8","group":"Druckteil · pins","how":"Der Stift stützt das Gelenk gegenüber der Servowelle. Jedes Bein braucht zwei Stifte.","tip":"Dünnes Ende in die feste Aufnahme, breiter Teil ins große Gabelloch. Vor dem Lauf auf festen Sitz prüfen.","file":"Bauteile/vrP.webp","views":[30,26],"cam":[4,-27,-37,55]},"vrH":{"key":"vrH","title":"Hüfte A","count":"2","group":"Druckteil · hips","how":"Die Hüfte verbindet den Rumpf mit dem Bein. Typ A sitzt vorne rechts und hinten links.","tip":"Lege das Teil flach wie beim Druck, offene Gabel zu dir. Der kleine Bügel liegt rechts.","file":"Bauteile/vrH.webp","views":[-11,34],"cam":[4,-35,22,44]},"vrB":{"key":"vrB","title":"Bein A","count":"2","group":"Druckteil · legs_flat","how":"Das Bein trägt Otto. Typ A sitzt vorne rechts und hinten links an einer Hüfte A.","tip":"Lege das Bein flach wie beim Druck, Fuß zu dir. Der Bügel liegt links.","file":"Bauteile/vrB.webp","views":[-21,23],"cam":[6,-28,17,29]},"hrH":{"key":"hrH","title":"Hüfte B","count":"2","group":"Druckteil · hips","how":"Die Hüfte verbindet den Rumpf mit dem Bein. Typ B sitzt hinten rechts und vorne links.","tip":"Lege das Teil flach wie beim Druck, offene Gabel zu dir. Der kleine Bügel liegt links.","file":"Bauteile/hrH.webp","views":[191,34],"cam":[4,-132,22,44]},"hrB":{"key":"hrB","title":"Bein B","count":"2","group":"Druckteil · legs_flat","how":"Das Bein trägt Otto. Typ B sitzt hinten rechts und vorne links an einer Hüfte B.","tip":"Lege das Bein flach wie beim Druck, Fuß zu dir. Der Bügel liegt rechts.","file":"Bauteile/hrB.webp","views":[206,21],"cam":[6,-146,17,29]}},by=id=>document.getElementById(id);
  const dialog=by('detail'), img=by('abbildung'), locate=by('anOtto');
  let chosen=null,locating=false;
  document.querySelectorAll('.karte').forEach(button=>button.onclick=()=>{
   chosen=parts[button.dataset.id];locating=false;
   by('teilTitel').textContent=chosen.title;
   by('teilArt').textContent=chosen.group;
-  by('bedarf').textContent=chosen.count+(chosen.count.includes('Set')?'':'×')+' pro Otto';
+  by('bedarf').textContent=button.querySelector('.anz').textContent+' in diesem Schritt';
   by('funktion').textContent=chosen.how;by('tipp').textContent=chosen.tip;
   const is3d=Boolean(chosen.views && window.modellBereit && window.einzeln(by('lupe'),chosen.key,...chosen.views));
   img.hidden=is3d;locate.hidden=!is3d;
@@ -823,10 +765,10 @@ document.querySelectorAll('article input[type=checkbox]').forEach((el,i)=>{el.di
  const count=by('vorrat');
  function anzeigen(){
   const n=Number(count.value);
-  by('offen').textContent=n===8?'Alle 8 da.':n===7?'Noch 1 Servo nötig.':'Noch '+(8-n)+' Servos nötig.';
-  try{localStorage.setItem('ottoVorrat',count.value)}catch{}
+  by('offen').textContent=n===8?'8 von 8 vorhanden':n===7?'Noch 1 Servo nötig.':'Noch '+(8-n)+' Servos nötig.';
+  try{localStorage.setItem('ottoKitVorrat',count.value)}catch{}
  }
- try{const x=localStorage.getItem('ottoVorrat');if(x!==null && /^[0-8]$/.test(x))count.value=x}catch{}
+ try{const x=localStorage.getItem('ottoKitVorrat');if(x!==null && /^[0-8]$/.test(x))count.value=x}catch{}
  count.onchange=anzeigen;anzeigen();
 })();
 </script></body></html>

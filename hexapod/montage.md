@@ -22,9 +22,9 @@
 
 ## 3. Servos zentrieren
 
-- Lass die weißen Hebel ab. Folge der [Verdrahtung](https://marconicklas.github.io/robotik-basiskurs/hexapod/#strom). Uno über USB, Servos über eigene 5-V-Quelle. **GND verbinden, Plusleitungen getrennt halten.**
-- Lade den [Sketch](Otto_Quad/Otto_Quad.ino) hoch. Sende bei 115200 Baud `n` für die [Mittelstellung](https://marconicklas.github.io/robotik-basiskurs/hexapod/#nullstellung).
-- Warte auf Stillstand. Schalte die Servoversorgung aus, ziehe USB ab. Wellen nicht verdrehen.
+- [Einzeltest.ino](Einzeltest/Einzeltest.ino) ohne angeschlossenen Servo hochladen.
+- [Jeden geeigneten, losen SG90 ohne Hebel einzeln zentrieren](steuerung.md). Vor jedem Wechsel USB abziehen.
+- Welle mittig lassen. Nach dem Test den Stecker passend [beschriften](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kit-5#signale).
 
 ## 4. Hüftservos in den Rumpf einsetzen
 
@@ -46,6 +46,7 @@
 
 ## 7. Testen
 
+- Erst nach der [Freigabe für acht Servos](steuerung.md#3-strom-für-acht-servos) mit dem Otto-Programm testen.
 - Stelle den Rumpf auf einen Sockel. Alle Füße müssen frei hängen. Verbinde USB und schalte die Servoversorgung ein.
 - [Teste jedes Gelenk](https://marconicklas.github.io/robotik-basiskurs/hexapod/#justieren) einzeln mit Pinnummer und `t`.
 - Sende `h` für den Stand. Warte, dann starte mit `e` [einen Gangzyklus](https://marconicklas.github.io/robotik-basiskurs/hexapod/#laufen).

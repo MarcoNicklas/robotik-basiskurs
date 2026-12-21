@@ -1,36 +1,28 @@
-# Otto Quad mit dem Uno R3 in Betrieb nehmen
+# Uno R3 · Von einem Servo zu acht Gelenken
 
-**Schritte 1 bis 3 ohne Hebel und Beine durchführen.** Der Uno bleibt neben Otto.
+## 1. Einen SG90 ohne Hebel zentrieren
+
+**[3D-Einzeltest öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kit-5#strom)** · Nach dem Gesamtmodell „Zum Einzeltest“ wählen.
 
 > [!WARNING]
-> **Bei Blockade oder lautem Dauerbrummen sofort den Servostrom abschalten.** `s` hält nur die Position. Vor dem Umstecken oder Schrauben zuerst Servostrom aus, dann USB abziehen.
+> Nur für einen einzelnen losen Kit-SG90 ohne Last. Die Lehrkraft prüft vorab, ob Strombedarf und USB-Versorgung zusammenpassen. Bei unbekannten Werten den USB-Versuch auslassen. Bei Zittern, Brummen oder Neustart sofort USB ziehen.
 
-## 1. Stromversorgung vorbereiten
+1. Alle Bauteile vom Uno abstecken. Uno per USB verbinden.
+2. [Einzeltest.ino](Einzeltest/Einzeltest.ino) in der Arduino IDE öffnen. Uno und Port wählen. Hochladen. Bei Bedarf [Servo](https://github.com/arduino-libraries/Servo) installieren.
+3. **USB abziehen.** Drei Stift–Stift-Kabel vom Servostecker zum Uno stecken.
+4. Orange an **D9**, Rot an **5V**, Braun an **GND rechts neben 5V**. Farben am Servo prüfen.
+5. Welle frei halten. USB verbinden. Der Servo fährt zur Mitte, kurz in beide Richtungen und zurück.
+6. **LED L leuchtet dauerhaft** · Test beendet. USB abziehen, dann erst den Servo abstecken. Die Welle so lassen.
 
-- [Material prüfen](druck.md). Für acht SG90 ein eigenes, geregeltes **5-V-Netzteil** verwenden. Schalter erreichbar halten.
-- Lass die Lehrkraft Spannung, Stromstärke, Polung, Leitungen, Verteiler und Sicherung prüfen.
-- Kein Servostrom über Uno, Steckbrett oder dünne Steckleitung. 9-V-Block und Steckbrett-Netzteil sind ungeeignet.
+![Einzelversuch mit drei Steckbrücken und spätere Zuordnung der Signale](verdrahtung.svg)
 
-<details>
-<summary>Wie viel Strom muss das Netzteil liefern?</summary>
+## 2. Stecker beschriften
 
-Lies im Datenblatt den **Blockierstrom** eines feststeckenden Servos ab. Rechne mit Reserve. Bei 8 × 0,8 A = 6,4 A reichen zum Beispiel 5 V und 8 A. [Mehr dazu bei Arduino](https://docs.arduino.cc/learn/electronics/servo-motors/)
+[![Fuß hinten links an D7, Rot und Braun enden am Servostecker](verkabelung.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kit-5#signale)
 
-</details>
+**[Signale am offenen Otto verfolgen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kit-5#signale)** · Ohne Strom zuordnen. „Weg zeigen“ folgt dem Signal. „Uno“ zeigt die Buchse.
 
-## 2. Alle acht Servos anschließen
-
-[![Fuß hinten links an D7 und am separaten 5-V-Verteiler](verkabelung.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#strom)
-
-**[Interaktive Verkabelung öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#strom)**
-
-- Wähle eine Hüfte oder einen Fuß. „Weg zeigen“ verfolgt das Signal bis zum Uno.
-- Unter „Stecker“ siehst du die drei Adern. Nur die Signalader geht über einen passenden Stiftverbinder an den Digitalpin.
-- Unter „Uno“ siehst du die Buchse. USB zeigt nach links. D2 ist die dritte Buchse von rechts, D8 die erste rechts im linken Block.
-- Wähle „Masse“, um die Leitung vom Minusverteiler zum GND neben D13 zu sehen.
-- Die Kabelführung ist schematisch. Der Uno ist doppelt so groß dargestellt, damit die Kontakte erkennbar sind.
-
-**Netzteil aus, USB abziehen.** Otto blickt von dir weg. Beschrifte die Stecker nach der Tabelle.
+Otto schaut von dir weg. Die USB-Buchse zeigt nach links. Am Uno steht die Ziffer ohne das D.
 
 | Ecke | Hüfte innen | Fuß außen |
 | --- | --- | --- |
@@ -39,29 +31,23 @@ Lies im Datenblatt den **Blockierstrom** eines feststeckenden Servos ab. Rechne 
 | Hinten links (HL) | D6 | D7 |
 | Vorn links (VL) | D8 | D9 |
 
-![Acht Servoanschlüsse am Uno R3 mit eigener 5-V-Versorgung und gemeinsamer Masse](verdrahtung.svg)
+- D9 war beim Zentrieren der Testpin für jeden Servo. Am fertigen Otto gehört er zum Fuß vorne links.
+- Nur das Signal geht an den jeweiligen Digitalpin. Rot und Braun bleiben im Zuordnungsmodell frei.
+- Ohne Servoversorgung geht es mit [Montage](montage.md) und [Abstand und Ton](zusatz.md) weiter.
 
-Prüfe die üblichen Kabelfarben im Datenblatt.
+## 3. Strom für acht Servos
 
-- **Braun oder Schwarz** an den Minusverteiler. Verbinde ihn auch mit **GND am Uno**.
-- **Rot** an den externen +5-V-Verteiler. **Kein externes Plus an den Uno.**
-- **Orange, Gelb oder Weiß** einzeln an D2 bis D9 laut Tabelle. Halte alle Kabel von den Gelenken fern.
+**Zusatzaufbau unter Aufsicht.** Zuerst klären, was im Technikraum vorhanden ist.
 
-[Sensor und Summer in 3D anschließen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#augen) · Die beiden GND-Buchsen unten sind für die Zusatzmodule vorgesehen.
-
-## 3. Die Servos vor der Montage zentrieren
-
-1. Wellen frei, Servostrom aus. Verbinde USB.
-2. Öffne [Otto_Quad.ino](Otto_Quad/Otto_Quad.ino) in der Arduino IDE. Wähle **Arduino Uno**, USB-Port und **Hochladen**. Fehlt `Servo.h`, installiere [Servo](https://github.com/arduino-libraries/Servo).
-3. Seriellen Monitor mit **115200 Baud** öffnen. `?` senden. Erscheint die Hilfe, Servostrom einschalten.
-4. Sende `2`, dann `t`. Nur D2 darf kurz drehen. Warte auf `Mitte. Bereit.` und wiederhole das für D3 bis D9.
-5. Sende `n`. Warte auf die Mitte. Servostrom aus, USB abziehen.
-
-**Jetzt montieren.** Wellen mittig lassen, Hüften seitlich ausrichten, alle Sohlen flach auf gleiche Höhe bringen.
+- Die Lehrkraft prüft die Summe der Blockierströme aus den Servodatenblättern. Geregelte 5 V, Reserve, Schalter, Sicherung, Kabel und Kontakte darauf auslegen.
+- Das Kit-Strommodul liefert laut [ELEGOO](https://wiki.elegoo.com/en/oshw-getting-started-%26-kits/dc-motor-uno) höchstens 700 mA. Es reicht nicht für acht Servos. Kein Laufbetrieb über Uno, USB, Steckbrett oder dünne Steckbrücken. Niemals 9 V direkt an die Servos.
+- [Otto_Quad.ino](Otto_Quad/Otto_Quad.ino) ohne angeschlossene Servos hochladen. USB abziehen. Externe Versorgung aus.
+- **Orange** einzeln an D2 bis D9. **Rot** an externe 5 V. **Braun** an externes Minus. Dieses Minus zusätzlich an **GND neben D13**. Plus vom Uno getrennt halten.
+- Für den nächsten Schritt muss die Lehrkraft den Aufbau freigeben. Bei Blockade oder Dauerbrummen sofort den Servostrom abschalten.
 
 ## 4. Richtung und Mittelstellung kontrollieren
 
-Otto auf einen stabilen Sockel stellen. **Füße frei, Hände weg von den Gelenken.** USB verbinden, Monitor öffnen, Servostrom einschalten.
+Otto auf einen stabilen Sockel stellen. **Füße frei, Hände weg von den Gelenken.** USB verbinden, Monitor bei **115200 Baud** öffnen, `?` senden. Erst nach der Hilfe Servostrom einschalten.
 
 | Sende jeweils ein Zeichen | Beobachte oder korrigiere |
 | --- | --- |

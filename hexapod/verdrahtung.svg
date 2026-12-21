@@ -1,181 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1180" viewBox="0 0 1240 1180" role="img" aria-labelledby="title desc">
-<title id="title">Otto Quad mit acht Servos und Uno R3</title>
-<desc id="desc">Hüfte und Fuß vorn rechts D2 und D3, hinten rechts D4 und D5, hinten links D6 und D7, vorn links D8 und D9. Die Servos teilen sich die externe 5-Volt-Versorgung. Nur der Minuspol dieser Versorgung ist auch mit GND des USB-versorgten Uno verbunden.</desc>
-<rect width="1240" height="1180" fill="#ffffff"/>
-<g font-family="Arial, Helvetica, sans-serif">
-<text x="50" y="55" font-size="36" fill="#183346" font-weight="700" text-anchor="start">Otto Quad mit acht Servos und Uno R3</text>
-<text x="1190" y="54" font-size="23" fill="#16587a" font-weight="600" text-anchor="end">Blick in Laufrichtung</text>
-<rect x="50" y="99" width="380" height="836" rx="16" fill="#183346" stroke="none" stroke-width="0"/>
-<text x="80" y="185" font-size="31" fill="#ffffff" font-weight="700" text-anchor="start">Uno R3</text>
-<text x="80" y="224" font-size="21" fill="#d4ecf8" font-weight="400" text-anchor="start">USB zum Computer</text>
-<text x="80" y="330" font-size="21" fill="#ffffff" font-weight="400" text-anchor="start">Die Pins D2 bis D9</text>
-<text x="80" y="361" font-size="21" fill="#ffffff" font-weight="400" text-anchor="start">liefern das Signal für</text>
-<text x="80" y="392" font-size="21" fill="#ffffff" font-weight="400" text-anchor="start">je einen Servo.</text>
-<text x="80" y="515" font-size="21" fill="#d4ecf8" font-weight="400" text-anchor="start">Keine Servos an</text>
-<text x="80" y="546" font-size="21" fill="#d4ecf8" font-weight="400" text-anchor="start">5V oder VIN des Uno.</text>
-<text x="80" y="684" font-size="21" fill="#ffffff" font-weight="400" text-anchor="start">Vor dem Umstecken</text>
-<text x="80" y="715" font-size="21" fill="#ffffff" font-weight="400" text-anchor="start">Servonetzteil aus und</text>
-<text x="80" y="746" font-size="21" fill="#ffffff" font-weight="400" text-anchor="start">USB abziehen.</text>
-<rect x="50" y="965" width="380" height="135" rx="16" fill="#ebf3f5" stroke="#9eb9c4" stroke-width="2"/>
-<text x="76" y="1008" font-size="24" fill="#183346" font-weight="700" text-anchor="start">Servonetzteil</text>
-<text x="76" y="1044" font-size="21" fill="#183346" font-weight="400" text-anchor="start">5 V geregelt</text>
-<text x="76" y="1073" font-size="19" fill="#183346" font-weight="400" text-anchor="start">mit Strombegrenzung</text>
-<path d="M430 129 H550 V1064 H430" fill="none" stroke="#354450" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M430 1007 H668 V221" fill="none" stroke="#ffffff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M430 1007 H668 V221" fill="none" stroke="#b82f3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="408" y="136" font-size="22" fill="#ffffff" font-weight="700" text-anchor="end">GND</text>
-<circle cx="430" cy="129" r="8" fill="#354450" stroke="#ffffff" stroke-width="2"/>
-<text x="408" y="1014" font-size="22" fill="#b82f3b" font-weight="700" text-anchor="end">+5 V</text>
-<circle cx="430" cy="1007" r="8" fill="#b82f3b" stroke="#ffffff" stroke-width="2"/>
-<text x="408" y="1071" font-size="22" fill="#354450" font-weight="700" text-anchor="end">0 V</text>
-<circle cx="430" cy="1064" r="8" fill="#354450" stroke="#ffffff" stroke-width="2"/>
-<rect x="802" y="147" width="388" height="183" rx="16" fill="#f3f7f9" stroke="#b6cbd3" stroke-width="2"/>
-<path d="M817 238 H1175" fill="none" stroke="#c1d0d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="408" y="200" font-size="22" fill="#ffffff" font-weight="700" text-anchor="end">D2</text>
-<circle cx="430" cy="193" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<path d="M550 165 H802" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M550 165 H802" fill="none" stroke="#354450" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M456 193 H785" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M430 193 H802" fill="none" stroke="#b66300" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M668 221 H802" fill="none" stroke="#b82f3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="550" cy="165" r="8" fill="#354450" stroke="none" stroke-width="0"/>
-<circle cx="668" cy="221" r="8" fill="#b82f3b" stroke="none" stroke-width="0"/>
-<circle cx="802" cy="165" r="8" fill="#354450" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="171" font-size="18" fill="#354450" font-weight="700" text-anchor="start">GND</text>
-<circle cx="802" cy="193" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="199" font-size="18" fill="#b66300" font-weight="700" text-anchor="start">S</text>
-<circle cx="802" cy="221" r="8" fill="#b82f3b" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="227" font-size="18" fill="#b82f3b" font-weight="700" text-anchor="start">+5 V</text>
-<text x="902" y="188" font-size="24" fill="#183346" font-weight="700" text-anchor="start">Hüfte  ·  D2</text>
-<text x="902" y="217" font-size="20" fill="#183346" font-weight="400" text-anchor="start">Vorn rechts</text>
-<text x="408" y="290" font-size="22" fill="#ffffff" font-weight="700" text-anchor="end">D3</text>
-<circle cx="430" cy="283" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<path d="M550 255 H802" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M550 255 H802" fill="none" stroke="#354450" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M456 283 H785" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M430 283 H802" fill="none" stroke="#b66300" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M668 311 H802" fill="none" stroke="#b82f3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="550" cy="255" r="8" fill="#354450" stroke="none" stroke-width="0"/>
-<circle cx="668" cy="311" r="8" fill="#b82f3b" stroke="none" stroke-width="0"/>
-<circle cx="802" cy="255" r="8" fill="#354450" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="261" font-size="18" fill="#354450" font-weight="700" text-anchor="start">GND</text>
-<circle cx="802" cy="283" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="289" font-size="18" fill="#b66300" font-weight="700" text-anchor="start">S</text>
-<circle cx="802" cy="311" r="8" fill="#b82f3b" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="317" font-size="18" fill="#b82f3b" font-weight="700" text-anchor="start">+5 V</text>
-<text x="902" y="278" font-size="24" fill="#183346" font-weight="700" text-anchor="start">Fuß  ·  D3</text>
-<text x="902" y="307" font-size="20" fill="#183346" font-weight="400" text-anchor="start">Vorn rechts</text>
-<rect x="802" y="352" width="388" height="183" rx="16" fill="#eaf2f7" stroke="#b6cbd3" stroke-width="2"/>
-<path d="M817 443 H1175" fill="none" stroke="#c1d0d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="408" y="405" font-size="22" fill="#ffffff" font-weight="700" text-anchor="end">D4</text>
-<circle cx="430" cy="398" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<path d="M550 370 H802" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M550 370 H802" fill="none" stroke="#354450" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M456 398 H785" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M430 398 H802" fill="none" stroke="#b66300" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M668 426 H802" fill="none" stroke="#b82f3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="550" cy="370" r="8" fill="#354450" stroke="none" stroke-width="0"/>
-<circle cx="668" cy="426" r="8" fill="#b82f3b" stroke="none" stroke-width="0"/>
-<circle cx="802" cy="370" r="8" fill="#354450" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="376" font-size="18" fill="#354450" font-weight="700" text-anchor="start">GND</text>
-<circle cx="802" cy="398" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="404" font-size="18" fill="#b66300" font-weight="700" text-anchor="start">S</text>
-<circle cx="802" cy="426" r="8" fill="#b82f3b" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="432" font-size="18" fill="#b82f3b" font-weight="700" text-anchor="start">+5 V</text>
-<text x="902" y="393" font-size="24" fill="#183346" font-weight="700" text-anchor="start">Hüfte  ·  D4</text>
-<text x="902" y="422" font-size="20" fill="#183346" font-weight="400" text-anchor="start">Hinten rechts</text>
-<text x="408" y="495" font-size="22" fill="#ffffff" font-weight="700" text-anchor="end">D5</text>
-<circle cx="430" cy="488" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<path d="M550 460 H802" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M550 460 H802" fill="none" stroke="#354450" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M456 488 H785" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M430 488 H802" fill="none" stroke="#b66300" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M668 516 H802" fill="none" stroke="#b82f3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="550" cy="460" r="8" fill="#354450" stroke="none" stroke-width="0"/>
-<circle cx="668" cy="516" r="8" fill="#b82f3b" stroke="none" stroke-width="0"/>
-<circle cx="802" cy="460" r="8" fill="#354450" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="466" font-size="18" fill="#354450" font-weight="700" text-anchor="start">GND</text>
-<circle cx="802" cy="488" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="494" font-size="18" fill="#b66300" font-weight="700" text-anchor="start">S</text>
-<circle cx="802" cy="516" r="8" fill="#b82f3b" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="522" font-size="18" fill="#b82f3b" font-weight="700" text-anchor="start">+5 V</text>
-<text x="902" y="483" font-size="24" fill="#183346" font-weight="700" text-anchor="start">Fuß  ·  D5</text>
-<text x="902" y="512" font-size="20" fill="#183346" font-weight="400" text-anchor="start">Hinten rechts</text>
-<rect x="802" y="557" width="388" height="183" rx="16" fill="#f3f7f9" stroke="#b6cbd3" stroke-width="2"/>
-<path d="M817 648 H1175" fill="none" stroke="#c1d0d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="408" y="610" font-size="22" fill="#ffffff" font-weight="700" text-anchor="end">D6</text>
-<circle cx="430" cy="603" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<path d="M550 575 H802" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M550 575 H802" fill="none" stroke="#354450" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M456 603 H785" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M430 603 H802" fill="none" stroke="#b66300" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M668 631 H802" fill="none" stroke="#b82f3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="550" cy="575" r="8" fill="#354450" stroke="none" stroke-width="0"/>
-<circle cx="668" cy="631" r="8" fill="#b82f3b" stroke="none" stroke-width="0"/>
-<circle cx="802" cy="575" r="8" fill="#354450" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="581" font-size="18" fill="#354450" font-weight="700" text-anchor="start">GND</text>
-<circle cx="802" cy="603" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="609" font-size="18" fill="#b66300" font-weight="700" text-anchor="start">S</text>
-<circle cx="802" cy="631" r="8" fill="#b82f3b" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="637" font-size="18" fill="#b82f3b" font-weight="700" text-anchor="start">+5 V</text>
-<text x="902" y="598" font-size="24" fill="#183346" font-weight="700" text-anchor="start">Hüfte  ·  D6</text>
-<text x="902" y="627" font-size="20" fill="#183346" font-weight="400" text-anchor="start">Hinten links</text>
-<text x="408" y="700" font-size="22" fill="#ffffff" font-weight="700" text-anchor="end">D7</text>
-<circle cx="430" cy="693" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<path d="M550 665 H802" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M550 665 H802" fill="none" stroke="#354450" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M456 693 H785" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M430 693 H802" fill="none" stroke="#b66300" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M668 721 H802" fill="none" stroke="#b82f3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="550" cy="665" r="8" fill="#354450" stroke="none" stroke-width="0"/>
-<circle cx="668" cy="721" r="8" fill="#b82f3b" stroke="none" stroke-width="0"/>
-<circle cx="802" cy="665" r="8" fill="#354450" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="671" font-size="18" fill="#354450" font-weight="700" text-anchor="start">GND</text>
-<circle cx="802" cy="693" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="699" font-size="18" fill="#b66300" font-weight="700" text-anchor="start">S</text>
-<circle cx="802" cy="721" r="8" fill="#b82f3b" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="727" font-size="18" fill="#b82f3b" font-weight="700" text-anchor="start">+5 V</text>
-<text x="902" y="688" font-size="24" fill="#183346" font-weight="700" text-anchor="start">Fuß  ·  D7</text>
-<text x="902" y="717" font-size="20" fill="#183346" font-weight="400" text-anchor="start">Hinten links</text>
-<rect x="802" y="762" width="388" height="183" rx="16" fill="#eaf2f7" stroke="#b6cbd3" stroke-width="2"/>
-<path d="M817 853 H1175" fill="none" stroke="#c1d0d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="408" y="815" font-size="22" fill="#ffffff" font-weight="700" text-anchor="end">D8</text>
-<circle cx="430" cy="808" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<path d="M550 780 H802" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M550 780 H802" fill="none" stroke="#354450" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M456 808 H785" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M430 808 H802" fill="none" stroke="#b66300" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M668 836 H802" fill="none" stroke="#b82f3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="550" cy="780" r="8" fill="#354450" stroke="none" stroke-width="0"/>
-<circle cx="668" cy="836" r="8" fill="#b82f3b" stroke="none" stroke-width="0"/>
-<circle cx="802" cy="780" r="8" fill="#354450" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="786" font-size="18" fill="#354450" font-weight="700" text-anchor="start">GND</text>
-<circle cx="802" cy="808" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="814" font-size="18" fill="#b66300" font-weight="700" text-anchor="start">S</text>
-<circle cx="802" cy="836" r="8" fill="#b82f3b" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="842" font-size="18" fill="#b82f3b" font-weight="700" text-anchor="start">+5 V</text>
-<text x="902" y="803" font-size="24" fill="#183346" font-weight="700" text-anchor="start">Hüfte  ·  D8</text>
-<text x="902" y="832" font-size="20" fill="#183346" font-weight="400" text-anchor="start">Vorn links</text>
-<text x="408" y="905" font-size="22" fill="#ffffff" font-weight="700" text-anchor="end">D9</text>
-<circle cx="430" cy="898" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<path d="M550 870 H802" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M550 870 H802" fill="none" stroke="#354450" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M456 898 H785" fill="none" stroke="#ffffff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M430 898 H802" fill="none" stroke="#b66300" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M668 926 H802" fill="none" stroke="#b82f3b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="550" cy="870" r="8" fill="#354450" stroke="none" stroke-width="0"/>
-<circle cx="668" cy="926" r="8" fill="#b82f3b" stroke="none" stroke-width="0"/>
-<circle cx="802" cy="870" r="8" fill="#354450" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="876" font-size="18" fill="#354450" font-weight="700" text-anchor="start">GND</text>
-<circle cx="802" cy="898" r="8" fill="#b66300" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="904" font-size="18" fill="#b66300" font-weight="700" text-anchor="start">S</text>
-<circle cx="802" cy="926" r="8" fill="#b82f3b" stroke="#ffffff" stroke-width="2"/>
-<text x="820" y="932" font-size="18" fill="#b82f3b" font-weight="700" text-anchor="start">+5 V</text>
-<text x="902" y="893" font-size="24" fill="#183346" font-weight="700" text-anchor="start">Fuß  ·  D9</text>
-<text x="902" y="922" font-size="20" fill="#183346" font-weight="400" text-anchor="start">Vorn links</text>
-<text x="740" y="995" font-size="20" fill="#183346" font-weight="700" text-anchor="start">Punkte verbinden Leitungen.</text>
-<text x="740" y="1028" font-size="20" fill="#183346" font-weight="400" text-anchor="start">Kreuzungen mit Lücke bleiben getrennt.</text>
-<text x="740" y="1061" font-size="20" fill="#183346" font-weight="400" text-anchor="start">S steht für das Servosignal.</text>
-<text x="50" y="1143" font-size="21" fill="#16587a" font-weight="600" text-anchor="start">Das Schema zeigt die Anschlüsse nach Funktion. Prüfe die Reihenfolge der Kabel an deinem Servo.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="770" viewBox="0 0 1130 770" role="img" aria-labelledby="titel erklaerung"><title id="titel">Ein SG90 am ELEGOO Uno R3</title><desc id="erklaerung">Nur für den kurzen Einzeltest ohne Hebel, wenn die Stromaufnahme geprüft wurde. Die dreipolige Servobuchse über drei Stift-Stift-Kabel verbinden. Orange an D9, Rot an 5V, Braun an den ersten GND rechts von 5V. Vor jedem Umstecken USB trennen.</desc><rect width="1130" height="770" fill="#ffffff"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="44" font-size="34" fill="#183a46" font-weight="700" text-anchor="start">Einzeltest mit einem losen SG90</text>
+<rect x="32" y="64" width="1066" height="53" rx="10" fill="#e7f6f1" stroke="none" stroke-width="0"/>
+<text x="52" y="97" font-size="23" fill="#0f544b" font-weight="700" text-anchor="start">USB abziehen, alle anderen Bauteile trennen und den Servohebel abnehmen.</text>
+<rect x="53" y="159" width="462" height="299" rx="19" fill="#105f88" stroke="none" stroke-width="0"/>
+<rect x="70" y="181" width="429" height="39" rx="5" fill="#253647" stroke="none" stroke-width="0"/>
+<rect x="81" y="193" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="89" y="244" font-size="14.5" fill="#c0eff1" font-weight="600" text-anchor="middle">SCL</text>
+<rect x="124" y="193" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="132" y="244" font-size="14.5" fill="#c0eff1" font-weight="600" text-anchor="middle">SDA</text>
+<rect x="167" y="193" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="175" y="244" font-size="14.5" fill="#c0eff1" font-weight="600" text-anchor="middle">AREF</text>
+<rect x="210" y="193" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="218" y="244" font-size="14.5" fill="#c0eff1" font-weight="600" text-anchor="middle">GND</text>
+<rect x="253" y="193" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="261" y="244" font-size="14.5" fill="#c0eff1" font-weight="600" text-anchor="middle">D13</text>
+<rect x="296" y="193" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="304" y="244" font-size="14.5" fill="#c0eff1" font-weight="600" text-anchor="middle">D12</text>
+<rect x="339" y="193" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="347" y="244" font-size="14.5" fill="#c0eff1" font-weight="600" text-anchor="middle">D11</text>
+<rect x="382" y="193" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="390" y="244" font-size="14.5" fill="#c0eff1" font-weight="600" text-anchor="middle">D10</text>
+<rect x="425" y="193" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="433" y="244" font-size="18" fill="#ffffff" font-weight="600" text-anchor="middle">D9</text>
+<rect x="468" y="193" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="476" y="244" font-size="14.5" fill="#c0eff1" font-weight="600" text-anchor="middle">D8</text>
+<rect x="35" y="252" width="64" height="69" rx="5" fill="#c3d2dc" stroke="#617b8a" stroke-width="2"/>
+<rect x="35" y="256" width="8" height="61" rx="1" fill="#94a9b5" stroke="none" stroke-width="0"/>
+<text x="68" y="294" font-size="19" fill="#253647" font-weight="700" text-anchor="middle">USB</text>
+<rect x="43" y="350" width="46" height="34" rx="3" fill="#1c3446" stroke="none" stroke-width="0"/>
+<rect x="43" y="354" width="9" height="26" rx="0" fill="#49647b" stroke="none" stroke-width="0"/>
+<text x="133" y="306" font-size="31" fill="#ffffff" font-weight="700" text-anchor="start">Uno R3</text>
+<text x="133" y="335" font-size="19" fill="#c0eff1" font-weight="600" text-anchor="start">POWER unten</text>
+<rect x="70" y="409" width="429" height="39" rx="5" fill="#253647" stroke="none" stroke-width="0"/>
+<rect x="84" y="421" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="92" y="399" font-size="15" fill="#c0eff1" font-weight="600" text-anchor="middle">NC</text>
+<rect x="139" y="421" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="147" y="399" font-size="15" fill="#c0eff1" font-weight="600" text-anchor="middle">IOREF</text>
+<rect x="194" y="421" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="202" y="399" font-size="15" fill="#c0eff1" font-weight="600" text-anchor="middle">RESET</text>
+<rect x="249" y="421" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="257" y="399" font-size="15" fill="#c0eff1" font-weight="600" text-anchor="middle">3V3</text>
+<rect x="304" y="421" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="312" y="399" font-size="19" fill="#ffffff" font-weight="600" text-anchor="middle">5V</text>
+<rect x="359" y="421" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="367" y="399" font-size="19" fill="#ffffff" font-weight="600" text-anchor="middle">GND</text>
+<rect x="414" y="421" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="422" y="399" font-size="15" fill="#c0eff1" font-weight="600" text-anchor="middle">GND</text>
+<rect x="469" y="421" width="16" height="16" rx="2" fill="#071727" stroke="#597589" stroke-width="1.5"/>
+<text x="477" y="399" font-size="15" fill="#c0eff1" font-weight="600" text-anchor="middle">VIN</text>
+<text x="367" y="373" font-size="18" fill="#ffffff" font-weight="600" text-anchor="middle">1</text>
+<text x="422" y="373" font-size="18" fill="#c0eff1" font-weight="600" text-anchor="middle">2</text>
+<text x="940" y="162" font-size="22" fill="#183a46" font-weight="700" text-anchor="middle">SG90 ohne Hebel</text>
+<rect x="863" y="236" width="159" height="143" rx="7" fill="#10529c" stroke="none" stroke-width="0"/>
+<rect x="847" y="256" width="191" height="17" rx="3" fill="#297bcd" stroke="none" stroke-width="0"/>
+<circle cx="856" cy="264" r="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<circle cx="1029" cy="264" r="4" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="872" y="213" width="101" height="39" rx="7" fill="#1374ca" stroke="none" stroke-width="0"/>
+<rect x="881" y="195" width="40" height="22" rx="4" fill="#acbac9" stroke="none" stroke-width="0"/>
+<ellipse cx="901" cy="195" rx="20" ry="7" fill="#e4edf4"/>
+<ellipse cx="901" cy="195" rx="8" ry="3.8" fill="#253647"/>
+<rect x="863" y="239" width="159" height="16" rx="3" fill="#378cd6" stroke="none" stroke-width="0"/>
+<rect x="877" y="286" width="129" height="66" rx="5" fill="#253647" stroke="none" stroke-width="0"/>
+<text x="941" y="317" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">SG90</text>
+<text x="941" y="340" font-size="18" fill="#c0eff1" font-weight="600" text-anchor="middle">9 g</text>
+<path d="M727 201 C806 201 787 320 863 320" fill="none" stroke="#e47413" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M727 277 C806 277 787 334 863 334" fill="none" stroke="#dc3447" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M727 353 C806 353 787 348 863 348" fill="none" stroke="#854d32" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="681" y="167" width="61" height="221" rx="6" fill="#253647" stroke="none" stroke-width="0"/>
+<rect x="681" y="178" width="60" height="46" rx="2" fill="#3f5466" stroke="none" stroke-width="0"/>
+<rect x="682" y="189" width="31" height="24" rx="2" fill="#0e2032" stroke="none" stroke-width="0"/>
+<rect x="638" y="197" width="63" height="8" rx="2" fill="#d7b068" stroke="none" stroke-width="0"/>
+<rect x="620" y="189" width="38" height="24" rx="3" fill="#253647" stroke="none" stroke-width="0"/>
+<rect x="681" y="254" width="60" height="46" rx="2" fill="#3f5466" stroke="none" stroke-width="0"/>
+<rect x="682" y="265" width="31" height="24" rx="2" fill="#0e2032" stroke="none" stroke-width="0"/>
+<rect x="638" y="273" width="63" height="8" rx="2" fill="#d7b068" stroke="none" stroke-width="0"/>
+<rect x="620" y="265" width="38" height="24" rx="3" fill="#253647" stroke="none" stroke-width="0"/>
+<rect x="681" y="330" width="60" height="46" rx="2" fill="#3f5466" stroke="none" stroke-width="0"/>
+<rect x="682" y="341" width="31" height="24" rx="2" fill="#0e2032" stroke="none" stroke-width="0"/>
+<rect x="638" y="349" width="63" height="8" rx="2" fill="#d7b068" stroke="none" stroke-width="0"/>
+<rect x="620" y="341" width="38" height="24" rx="3" fill="#253647" stroke="none" stroke-width="0"/>
+<text x="610" y="180" font-size="17" fill="#e47413" font-weight="700" text-anchor="middle">D9 · Orange</text>
+<text x="610" y="256" font-size="17" fill="#dc3447" font-weight="700" text-anchor="middle">5V · Rot</text>
+<text x="610" y="332" font-size="17" fill="#854d32" font-weight="700" text-anchor="middle">GND 1 · Braun</text>
+<path d="M433 201V141H526V201H619" fill="none" stroke="#ffffff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M433 201V141H526V201H619" fill="none" stroke="#e47413" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="433" cy="201" r="10" fill="#e47413" stroke="#ffffff" stroke-width="3"/>
+<path d="M312 429V515H542V277H619" fill="none" stroke="#ffffff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M312 429V515H542V277H619" fill="none" stroke="#dc3447" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="312" cy="429" r="10" fill="#dc3447" stroke="#ffffff" stroke-width="3"/>
+<path d="M367 429V484H519V353H619" fill="none" stroke="#ffffff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M367 429V484H519V353H619" fill="none" stroke="#854d32" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="367" cy="429" r="10" fill="#854d32" stroke="#ffffff" stroke-width="3"/>
+<text x="712" y="417" font-size="19" fill="#183a46" font-weight="600" text-anchor="middle">Servobuchse</text>
+<text x="862" y="453" font-size="23" fill="#183a46" font-weight="700" text-anchor="middle">3 Stift–Stift-Kabel</text>
+<text x="862" y="482" font-size="18" fill="#53747e" font-weight="500" text-anchor="middle">Nur nach Prüfung der Stromaufnahme</text>
+<text x="862" y="505" font-size="18" fill="#53747e" font-weight="500" text-anchor="middle">kurz testen. Die Welle muss frei bleiben.</text>
+<rect x="32" y="545" width="1066" height="193" rx="14" fill="#f1f7f7" stroke="none" stroke-width="0"/>
+<text x="55" y="580" font-size="23" fill="#183a46" font-weight="700" text-anchor="start">Später am Roboter</text>
+<text x="342" y="581" font-size="20" fill="#183a46" font-weight="700" text-anchor="middle">Vorn rechts</text>
+<text x="342" y="620" font-size="21" fill="#008b85" font-weight="700" text-anchor="middle">D2</text>
+<text x="342" y="657" font-size="21" fill="#008b85" font-weight="700" text-anchor="middle">D3</text>
+<text x="543" y="581" font-size="20" fill="#183a46" font-weight="700" text-anchor="middle">Hinten rechts</text>
+<text x="543" y="620" font-size="21" fill="#008b85" font-weight="700" text-anchor="middle">D4</text>
+<text x="543" y="657" font-size="21" fill="#008b85" font-weight="700" text-anchor="middle">D5</text>
+<text x="744" y="581" font-size="20" fill="#183a46" font-weight="700" text-anchor="middle">Hinten links</text>
+<text x="744" y="620" font-size="21" fill="#008b85" font-weight="700" text-anchor="middle">D6</text>
+<text x="744" y="657" font-size="21" fill="#008b85" font-weight="700" text-anchor="middle">D7</text>
+<text x="945" y="581" font-size="20" fill="#183a46" font-weight="700" text-anchor="middle">Vorn links</text>
+<text x="945" y="620" font-size="21" fill="#008b85" font-weight="700" text-anchor="middle">D8</text>
+<text x="945" y="657" font-size="21" fill="#008b85" font-weight="700" text-anchor="middle">D9</text>
+<path d="M55 593H1073" fill="none" stroke="#c4d9d7" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="55" y="620" font-size="19" fill="#183a46" font-weight="600" text-anchor="start">Signal der Hüfte</text>
+<text x="55" y="657" font-size="19" fill="#183a46" font-weight="600" text-anchor="start">Signal des Fußes</text>
+<text x="55" y="695" font-size="18.5" fill="#183a46" font-weight="500" text-anchor="start">Für den Lauf brauchst du geregelte, abgesicherte 5 V mit geeignetem Verteiler und Masse an Uno-GND.</text>
+<text x="55" y="721" font-size="19" fill="#9b4126" font-weight="700" text-anchor="start">Acht Servos nie über Uno, 9 V oder Steckbrett versorgen. Servo-Plus bleibt vom Uno getrennt.</text>
 </g>
 </svg>

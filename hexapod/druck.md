@@ -1,19 +1,22 @@
 # Otto Quad · Material und Druck
 
-## Was auf den Tisch gehört
+## Aus dem ELEGOO UNO R3 Ultimate Starter Kit
 
-**Zählt zuerst die Servos.** Otto braucht acht. Mit einem SG90 könnt ihr ein Gelenk testen. Legt für den ganzen Roboter mehrere Kits zusammen.
-
-| Menge | Material |
+| Übung | Bereitlegen |
 | --- | --- |
-| 1 | Uno R3 mit USB-Datenkabel, neben dem Roboter |
-| 8 | SG90-Positionsservos für 5 V, keine 360°-Dauerläufer |
-| 8 Sätze | Einarmiges Servohorn, Wellenschraube und Befestigungsschrauben |
-| 1 | Abschaltbare, geregelte [5-V-Servoversorgung](steuerung.md#1-stromversorgung-vorbereiten) mit Sicherung und belastbaren Verteilern |
-| 1 Satz | Leitungen, Klebeband, Stift, Kreuzschlitzdreher, Messschieber, Feile und stabiler Sockel |
-| Optional | [HC-SR04, passiver Piezo-Summer und 330-Ω-Widerstand](zusatz.md) |
+| Immer | 1 Uno R3 und das USB-Datenkabel |
+| [Einzeltest](steuerung.md) | 1 loser SG90 ohne Hebel, 3 Stift–Stift-Kabel |
+| [Abstand](zusatz.md) | 1 HC-SR04 und 4 Buchse–Stift-Kabel |
+| [Ton](zusatz.md) | 1 passiver Summer, 1 Widerstand 330 Ω, 1 Steckbrett mit 830 Kontakten und 2 Stift–Stift-Kabel |
+| Zuordnung an Otto | 8 Stift–Stift-Kabel für die Signale |
 
-Nano, Shield, Bluetooth, Akku, Wandler und LED-Matrix könnt ihr weglassen.
+Die Steckbrücken lassen sich für die nächste Übung wiederverwenden. Vor dem Umstecken USB und Strom abziehen.
+
+## Aus dem Schulbestand
+
+- 8 passende 5-V-Positionsservos SG90 insgesamt, je ein Hebel, eine Wellenschraube und zwei Gehäuseschrauben. Keine Dauerläufer.
+- Druckmaterial, Klebeband, Stift, Kreuzschlitzdreher, Feile und ein stabiler Sockel.
+- **Nur zum Laufen** eine separat abgesicherte, abschaltbare [5-V-Servoversorgung](steuerung.md#3-strom-für-acht-servos) mit belastbaren Anschlüssen.
 
 ## Fünf Dateien, 18 Druckteile
 

@@ -1,38 +1,38 @@
 # Otto Quad · Robotik Basiskurs
 
-**[Bauanleitung mit 3D-Modell öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4)**
+**[Otto in 3D ansehen und den Gang starten](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kit-5)**
 
-[![Otto Quad · Bigger Design](otto.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4)
+[![Otto Quad · Bigger Design](otto.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kit-5)
 
-**[Kabel in 3D verfolgen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#strom)** · Servo antippen, „Weg zeigen“ wählen und mit „Uno“ die Buchse prüfen.
+## 1. Was steckt in der ELEGOO-Box?
 
-**[Ultraschall](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#augen) · [Summer](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#summer)** · Ader auswählen und die passende Buchse vergrößern. „Mit Otto“ zeigt den gesamten Aufbau.
+| Uno R3 | SG90 | Steckbrett | Stift–Stift | Buchse–Stift |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="Bauteile/uno.svg" width="100" alt="Uno R3"> | <img src="Bauteile/vrS.webp" width="100" alt="SG90"> | <img src="Bauteile/verteiler.svg" width="100" alt="830er Steckbrett"> | <img src="Bauteile/strom.svg" width="100" alt="Steckbrücken"> | <img src="Bauteile/dupont.svg" width="100" alt="Sensorkabel"> |
+| mit USB | einzeln testen | für den Summer | 3 für den Test | 4 für den Sensor |
 
-## Was brauchst du?
+- [Material ansehen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kit-5#material) · ELEGOO UNO R3 Ultimate · B01IHCCKKK
+- [18 Teile drucken](druck.md) · 1 Rumpf, 1 Kopf, 4 Hüften, 4 Beine, 8 Stifte
+- 8 vorhandene SG90 mit Hebeln und Schrauben bereitlegen.
 
-| Uno R3 | SG90 | Hebelsets | Servostrom |
-|:---:|:---:|:---:|:---:|
-| <img src="Bauteile/uno.svg" width="115" alt="Uno R3"> | <img src="Bauteile/vrS.webp" width="115" alt="Positionsservo"> | <img src="Bauteile/horn.svg" width="115" alt="Hebel und Schrauben"> | <img src="Bauteile/strom.svg" width="115" alt="Labornetzteil"> |
-| 1 × mit USB | 8 × | 8 × | 5 V extern |
+## 2. Was geht ohne weitere Elektronik?
 
-- [Bauteile ansehen und Servos zählen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#material)
-- [18 Druckteile vorbereiten](druck.md) · 1 Rumpf, 1 Kopf, 4 Hüften, 4 Beine, 8 Stifte
-- [Sensor und Summer](zusatz.md) sind optional.
+1. [Einen SG90 zentrieren](steuerung.md) · ohne Hebel, mit drei Steckbrücken und [Einzeltest.ino](Einzeltest/Einzeltest.ino).
+2. [Alle acht Kabel zuordnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kit-5#signale) · stromlos die Signale D2 bis D9 verfolgen.
+3. [Otto zusammenbauen](montage.md) · vorne rechts anfangen.
+4. [Sensor und Summer testen](zusatz.md) · Servos vorher abstecken.
 
-## So baust du Otto
-
-1. [Teile A und B sortieren](montage.md). Rumpfpfeil von dir weg richten.
-2. [Servos anschließen und zentrieren](steuerung.md). Hebel erst danach anbringen.
-3. [Gelenke montieren](montage.md#4-hüftservos-in-den-rumpf-einsetzen). Vorne rechts beginnen.
-4. [Auf dem Sockel testen](steuerung.md#4-richtung-und-mittelstellung-kontrollieren). Alle Füße müssen frei hängen.
+## 3. Was braucht Otto zum Laufen?
 
 > [!WARNING]
-> Uno über USB, Servos über ein eigenes geregeltes Netzteil. GND verbinden, Plusleitungen getrennt halten. Bei Blockade sofort Servostrom abschalten.
+> Nur mit eigener, abgesicherter 5-V-Servoversorgung und belastbarer Verkabelung für acht Servos. Die Lehrkraft prüft den Aufbau. USB, Uno, Steckbrett und Kit-Strommodul reichen dafür nicht. Niemals 9 V direkt an einen Servo.
+
+[Erst auf dem Sockel prüfen](steuerung.md#4-richtung-und-mittelstellung-kontrollieren) · Ohne passende Stromquelle „Gang zeigen“ im Modell verwenden.
 
 ## Dateien
 
-[Druckteile ZIP](https://marconicklas.github.io/robotik-basiskurs/hexapod/Druckteile.zip) · [3D-Modell GLB](https://marconicklas.github.io/robotik-basiskurs/hexapod/Otto_Quad.glb) · [3D-Modell mit Kabeln](https://marconicklas.github.io/robotik-basiskurs/hexapod/Otto_Quad_Kabel.glb) · [GitHub-Ansicht](Otto_Ansicht.stl) · [Schaltplan](verdrahtung.svg) · [Uno-Programm](Otto_Quad/Otto_Quad.ino)
+[Druckteile](Druckteile.zip) · [Otto in 3D](Otto_Quad.glb) · [Einzeltest in 3D](Einzeltest.glb) · [Otto mit Signalkabeln](Otto_Quad_Kabel.glb) · [GitHub-Ansicht](Otto_Ansicht.stl) · [Einzeltest](verdrahtung.svg) · [Sensor und Summer](zusatzplan.svg) · [Otto-Programm](Otto_Quad/Otto_Quad.ino)
 
-Druckdateien und Programm sind digital geprüft. Passung und Gang am Roboter testen.
+Druckdateien und Programme sind digital geprüft. Der Test am echten Roboter steht aus.
 
 Modell nach [Otto Robot](https://www.printables.com/model/167324-otto-diy-quadruped-robot) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) · [Quellen und Änderungen](QUELLEN.md)

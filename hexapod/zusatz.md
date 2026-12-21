@@ -1,43 +1,37 @@
-# Kopf und Ton optional anschließen
+# HC-SR04 und passiver Summer aus dem Kit
 
-[Ultraschallsensor in 3D](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#augen) · [Summer in 3D](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#summer) · [Kabelmodell herunterladen](https://marconicklas.github.io/robotik-basiskurs/hexapod/Otto_Quad_Kabel.glb?v=sensor-4)
-
-- **Weg zeigen** verfolgt die gewählte Ader bis zur Buchse am Uno.
-- **Bauteil** vergrößert die Anschlüsse am Modul. **Uno** zeigt die passende Buchse.
-- **Mit Otto** zeigt Sensor, Summer und acht Servos zusammen.
-
-## Augen und Summer testen
-
-Teste die [Gelenke](steuerung.md#4-richtung-und-mittelstellung-kontrollieren) zuerst. Für den Lauf brauchst du weder Sensor noch Summer.
+[Ultraschall](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kit-5#augen) · [Summer](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kit-5#summer) · Nach dem Gesamtmodell die gewünschte Ansicht wählen.
 
 > [!WARNING]
-> **Servostrom aus, USB abziehen, dann umstecken.** Die roten Servokabel bleiben am eigenen Netzteil. Nur der Sensor kommt an 5V des Uno R3. Beide Plusleitungen bleiben getrennt.
+> Vor dem Stecken USB abziehen und alle Servos abstecken. Für diese Übung versorgt USB nur den Uno, den Sensor und den Summer.
 
-Lies die Beschriftung am Modul. Die Reihenfolge der Pins kann abweichen.
+## Vier Kabel für die Augen
 
-| Bauteil | Anschluss am Uno R3 |
+**Buchsen** auf die Stifte des HC-SR04, **Stifte** in den Uno. Pin-Aufdruck am Modul prüfen.
+
+| Sensor | Uno R3 |
 | --- | --- |
-| HC-SR04 · VCC | 5V |
-| HC-SR04 · GND | POWER · GND direkt rechts neben 5V |
-| HC-SR04 · TRIG | D12 |
-| HC-SR04 · ECHO | D11 |
-| Passiver Piezo-Summer · + | Über 330 Ω an D13 |
-| Passiver Piezo-Summer · − | POWER · GND direkt links von VIN |
+| VCC | 5V |
+| TRIG | D12 |
+| ECHO | D11 |
+| GND | GND direkt rechts neben 5V |
 
-Die USB-Buchse zeigt nach links. Am oberen GND neben D13 bleibt der Minusverteiler der Servos angeschlossen. Die beiden unteren GND-Buchsen sind elektrisch verbunden.
+## Summer auf dem Steckbrett
 
-![Sechs Verbindungen am Uno mit 330-Ω-Widerstand in Reihe](zusatzplan.svg)
+„Steckbrett“ vergrößert den Ausschnitt. Spalte 1 liegt links, Reihe a unten. In jeder Spalte sind a bis e verbunden.
 
-1. Lass den Servostrom aus. Verbinde USB und öffne den seriellen Monitor mit **115200 Baud**.
-2. Halte ein Buch etwa 20 cm vor beide Sensoröffnungen. Sende `m`. Verschiebe das Buch und miss erneut. Fehlt das Echo, prüfe TRIG, ECHO, Strom und Ausrichtung.
-3. Sende `p`. Der Summer piept kurz.
-4. Zieh USB ab. Befestige den Sensor von innen im Kopf. Halte die Kabel von den Gelenken fern.
+- **Passiver Summer** · Plus in e16, Minus in e18.
+- **330 Ω** · c10 mit c16 verbinden.
+- **Stift–Stift** · D13 nach a10, GND direkt links von VIN nach a18.
+- Stromleisten frei lassen. Die zwei GND-Pins der POWER-Leiste sind intern verbunden.
 
-`m` und `p` funktionieren nur in Mitte oder Stand. **Otto stoppt vor Hindernissen nicht automatisch.**
+![HC-SR04 und passiver Summer mit 330 Ω und beschrifteten Steckplätzen](zusatzplan.svg)
 
-## Was aus dem Schaltbild entfällt
+## Test
 
-- Der Uno, USB und die separate Servoversorgung reichen aus.
-- Nano-Shield, Bluetooth, Akku, Wandler und Batterieüberwachung entfallen. Der Kopf hat keine Öffnung für die LED-Matrix.
+1. USB verbinden und [Otto_Quad.ino](Otto_Quad/Otto_Quad.ino) hochladen. Seriellen Monitor mit **115200 Baud** öffnen.
+2. Buch etwa 20 cm vor beide Sensoröffnungen halten. `m` senden, Buch verschieben und erneut messen.
+3. `p` senden. Der passive Summer piept kurz.
+4. USB abziehen. Sensor mit den Augen nach vorn in den Kopf einsetzen.
 
-[Datenblatt des HC-SR04](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf)
+`m` und `p` funktionieren nur in Mitte oder Stand. Otto stoppt vor Hindernissen nicht automatisch.

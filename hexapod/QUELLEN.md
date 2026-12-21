@@ -15,9 +15,15 @@ Die Druckdaten und die davon abgeleiteten 3D-Ansichten in diesem Ordner werden u
 - Die Unterrichtsanleitung verwendet einen externen Uno R3, eine eigene Servoversorgung und ein eigenes Testprogramm mit seriellen Befehlen. Die Originalausstattung mit Nano, I/O-Platine, Akku und optionaler Funksteuerung ist eine andere Ausbaustufe.
 
 - Im 3D-Modell sind die gespiegelten Fußachsen hinten rechts und vorne links an den Lagerbohrungen ausgerichtet. Die Druckteile bleiben unverändert.
-- `Otto_Quad_Kabel.glb` zeigt den offenen Rumpf, acht Servos und ihre Leitungen. Der Uno R3 ist in der Szene im Maßstab 2∶1 dargestellt. Die Ausgänge an den Servos, die Leitungslängen, die Verteiler und die Stecker dienen der Veranschaulichung. Die Quelle und die Verteiler stehen für eine geeignete, abgesicherte externe 5-V-Versorgung. Das Modell ist keine Druckvorlage und kein Nachweis der mechanischen Kabelfreiheit.
+- `Einzeltest.glb` zeigt einen einzelnen losen SG90 mit drei Steckbrücken am Uno. `Einzeltest.ino` bewegt ihn einmal und lässt ihn in der Mitte stehen.
+- `Otto_Quad_Kabel.glb` dient der stromlosen Signalzuordnung. Uno und Stecker sind vergrößert. Die Leitungen von acht Gelenken bis zu den Steckern sind schematisch gebündelt und überschneiden sich stellenweise. Rot und Braun enden am Stecker. Eine Stromversorgung zum Laufen gehört nicht zur dargestellten Kit-Schaltung.
+- Der HC-SR04 liegt zur besseren Ansicht neben dem Uno. Der passive Summer und der 330-Ω-Widerstand sitzen im Modell auf einem Steckbrett mit 830 Kontakten. Kabel, Bauteilgrößen und Farben sind vereinfacht.
 
-- Im Kabelmodell liegen HC-SR04 und passiver Piezo-Summer zur besseren Ansicht neben dem Uno. Die sechs separaten Leitungen und der 330-Ω-Widerstand sind ergänzt. Die untere Beschriftung der POWER-Leiste entspricht der Orientierung mit dem USB-Anschluss links. Die beiden GND-Buchsen an dieser Leiste sind elektrisch verbunden. Sensor und Summer stecken für den Kurs jeweils in einer eigenen Buchse.
+## Starter-Kit und Versuche
+
+- [Amazon-Artikel B01IHCCKKK](https://www.amazon.de/dp/B01IHCCKKK) · [Zuordnung zu GE-EL-KIT-001](https://dgxtech.com/de/sales/elegoo-uno-r3-ultimate-starter-kit-kompatibel-mit-arduino-ide-vollstaendigster-elektronik-projekt-baukasten-mit-deutschem-tutorial-uno-r3-mikrocontroller-board-und-zubehoer-mehr-als-200-teile).
+- [ELEGOO UNO R3 Most Complete Starter Kit](https://de.elegoo.com/products/elegoo-uno-most-complete-starter-kit) · [Anleitungen für die Kit-Versionen](https://www.elegoo.com/blogs/arduino-projects/elegoo-uno-r3-project-the-most-complete-starter-kit-tutorial) · [Lieferumfang, S. 6–7](https://manuals.plus/m/38eb17a8372081e4712bd8e386e3fb8814f9f32378c2f2388bfb85afc4f85ee4_optim.pdf#page=6). Revision, Widerstandswert und Stecker an der eigenen Box prüfen.
+- ELEGOO zu [einem SG90 am Uno](https://wiki.elegoo.com/en/oshw-getting-started-%26-kits/servo-uno), [passivem Summer](https://wiki.elegoo.com/en/oshw-getting-started-%26-kits/passivebuzzer-uno) und [Steckbrettmodul mit höchstens 700 mA](https://wiki.elegoo.com/en/oshw-getting-started-%26-kits/dc-motor-uno). Die Übungen wurden für den Basiskurs angepasst.
 
 ## Technische Quellen
 
