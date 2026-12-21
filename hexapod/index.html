@@ -6,7 +6,7 @@
 <meta name="description" content="Den Otto Quad aus 18 Druckteilen, acht Servos und einem Uno R3 bauen. Mit interaktivem 3D-Modell, Verdrahtung und Arduino-Programm.">
 <meta name="theme-color" content="#122e33">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="gestaltung.css?v=kabel-3">
+<link rel="stylesheet" href="gestaltung.css?v=sensor-4">
 </head>
 <body>
 <header><div class="wrap top">
@@ -17,15 +17,22 @@
  <div class="titel"><div><p class="eyebrow">Robotik Basiskurs &nbsp; / &nbsp; Bigger Design</p>
  <h1>Otto <em>Quad</em></h1>
  <p class="sub">Vier Beine · Acht Servos · Ein Uno R3</p></div>
- <div class="downloads"><a class="download" href="Druckteile.zip" download="Druckteile.zip">↓ &nbsp;Druckteile <small>ZIP</small></a><a class="download" href="Otto_Quad.glb?v=kabel-3" download="Otto_Quad.glb">↓ &nbsp;3D-Modell <small>GLB</small></a><a class="download" href="Otto_Quad/Otto_Quad.ino" download="Otto_Quad.ino">↓ &nbsp;Uno-Sketch <small>INO</small></a></div>
+ <div class="downloads"><a class="download" href="Druckteile.zip" download="Druckteile.zip">↓ &nbsp;Druckteile <small>ZIP</small></a><a class="download" href="Otto_Quad.glb?v=sensor-4" download="Otto_Quad.glb">↓ &nbsp;3D-Modell <small>GLB</small></a><a class="download" href="Otto_Quad/Otto_Quad.ino" download="Otto_Quad.ino">↓ &nbsp;Uno-Sketch <small>INO</small></a></div>
  </div>
  <div class="workspace">
   <section id="modell" aria-label="Interaktives Modell">
-   <div id="buehne">
+   <div id="s-menu" role="group" aria-label="Verkabelung auswählen">
+ <a href="#strom">Servos</a><a href="#augen">Ultraschall</a><a href="#summer">Summer</a>
+</div>
+<div id="buehne">
     <div id="schatten"></div>
     <canvas id="otto" tabindex="0" aria-label="Otto in 3D. Mit Ziehen oder Pfeiltasten drehen, mit Plus und Minus zoomen, mit Null zurücksetzen."></canvas>
-    <img id="ersatz" src="otto.png?v=kabel-3" hidden alt="Otto Quad mit grünem Kopf, Ultraschallsensor und vier beweglichen Beinen">
-    <div id="k-marken" aria-hidden="true">
+    <img id="ersatz" src="otto.png?v=sensor-4" hidden alt="Otto Quad mit grünem Kopf, Ultraschallsensor und vier beweglichen Beinen">
+    <div id="s-marks" aria-hidden="true">
+ <div id="s-from" class="s-tag"></div><div id="s-to" class="s-tag"></div><div id="s-ohm" class="s-tag">330 Ω</div>
+ <span id="s-dot" hidden></span>
+</div>
+<div id="k-marken" aria-hidden="true">
  <div id="k-motor" class="k-tag"></div><div id="k-hole" class="k-tag"></div>
  <div id="k-minus" class="k-tag">−</div><div id="k-plus" class="k-tag">+5 V</div>
  <span class="k-plabel" id="p-signal">Signal</span><span class="k-plabel" id="p-plus">+5 V</span><span class="k-plabel" id="p-minus">Masse</span>
@@ -38,7 +45,15 @@
     <div class="zooms"><button id="nah" aria-label="Vergrößern">+</button><button id="fern" aria-label="Verkleinern">−</button></div>
     <div class="camera"><button id="vorn">Vorne</button><button id="oben">Oben</button><button id="unten">Unten</button></div>
    </div>
-   <div id="kabelfeld" hidden>
+   <div id="s-panel">
+ <div class="s-tools"><button data-sview="main">Gesamt</button><button data-sview="part">Bauteil</button><button data-sview="socket">Uno</button><button data-sview="all">Mit Otto</button></div>
+ <div class="s-line"><strong id="s-route" role="status"></strong><button id="s-play">Weg zeigen</button></div>
+ <div class="s-tools" id="s-leads"></div>
+ <div class="s-line" id="s-uno"><span id="s-rowname"></span><button id="s-zoom">Buchse vergrößern ↗</button></div>
+ <div id="s-strip" aria-label="Buchsen am Uno R3"></div>
+ <div class="s-line"><button id="s-bundle" aria-pressed="true">Alle Adern</button><button id="s-next">Nächste Ader →</button></div>
+</div>
+<div id="kabelfeld" hidden>
  <div class="k-leiste">
   <button data-kview="full" aria-pressed="true">Gesamt</button><button data-kview="motor">Servo</button><button data-kview="plug">Stecker</button><button data-kview="board">Uno</button><button data-kview="power">Verteiler</button>
  </div>
@@ -367,9 +382,9 @@
 
 
 
-<details class="plan-only" id="plan"><summary>Schaltplan für alle acht Servos</summary><a class="schaltbild" href="verdrahtung.svg?v=kabel-3" target="_blank"><img src="verdrahtung.svg?v=kabel-3" alt="Schaltplan mit D2 bis D9, 5 V und gemeinsamer Masse">Schaltplan vergrößern ↗</a></details>
+<details class="plan-only" id="plan"><summary>Schaltplan für alle acht Servos</summary><a class="schaltbild" href="verdrahtung.svg?v=sensor-4" target="_blank"><img src="verdrahtung.svg?v=sensor-4" alt="Schaltplan mit D2 bis D9, 5 V und gemeinsamer Masse">Schaltplan vergrößern ↗</a></details>
 
-<p><a class="k-link" href="Otto_Quad_Kabel.glb" download="Otto_Quad_Kabel.glb">↓ Verkabeltes 3D-Modell · GLB</a></p>
+<p><a class="k-link" href="Otto_Quad_Kabel.glb?v=sensor-4" download="Otto_Quad_Kabel.glb">↓ Verkabeltes 3D-Modell · GLB</a></p>
 <div class="karten" style="--max:4"><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp" alt=""><span class="anz">8×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="strom" title="5-V-Netzteil ansehen"><img src="Bauteile/strom.svg" alt=""><span class="anz">1×</span><span class="bez">5-V-Netzteil</span></button><button class="karte" type="button" data-id="verteiler" title="Verteiler ansehen"><img src="Bauteile/verteiler.svg" alt=""><span class="anz">1 Set</span><span class="bez">Verteiler</span></button></div><details><summary>Pinbelegung und Kabelfarben</summary><p>Zieh das USB-Kabel ab und schalte das Servonetzteil aus. Schau von oben auf Otto. Richte sein Gesicht von dir weg. Rechts und links gelten <strong>aus Ottos Sicht in Laufrichtung</strong>. Die Hüfte ist das innere Gelenk am Körper, der Fuß das äußere Gelenk am Ende des Arms.</p>
 <div class="tabelle"><table>
 <thead>
@@ -539,21 +554,34 @@
 </tr>
 </tbody></table></div>
 </details></article>
-<article id="augen" data-name="Kopf und Sensor" data-view="0,14,8,17" hidden><h2>Setze den Kopf auf</h2><div class="karten" style="--max:3"><button class="karte" type="button" data-id="kopf" title="Kopf ansehen"><img src="Bauteile/kopf.webp" alt=""><span class="anz">1×</span><span class="bez">Kopf</span></button><button class="karte" type="button" data-id="augen" title="HC-SR04 ansehen"><img src="Bauteile/augen.webp" alt=""><span class="anz">1×</span><span class="bez">HC-SR04</span></button><button class="karte" type="button" data-id="piezo" title="Summer ansehen"><img src="Bauteile/piezo.svg" alt=""><span class="anz">1×</span><span class="bez">Summer</span></button></div>
+<article id="augen" data-name="Ultraschall und Summer" data-view="0,14,8,17" hidden><h2>Sensor und Summer anschließen</h2><blockquote>
+<p><strong>Servostrom aus, USB abziehen.</strong> Prüfe zuerst die Beschriftung der Pins. Der Sensor bekommt seine 5 V vom Uno. Die Servos bleiben am eigenen Netzteil.</p>
+</blockquote>
+<div class="s-controls">
+ <div class="s-table">
+  <h3>Ultraschallsensor · HC-SR04</h3>
+  <button data-conn="vcc"><i></i>VCC <span>→</span> <b>5V</b></button>
+  <button data-conn="trig"><i></i>TRIG <span>→</span> <b>D12</b></button>
+  <button data-conn="echo"><i></i>ECHO <span>→</span> <b>D11</b></button>
+  <button data-conn="sgnd"><i></i>GND <span>→</span> <b>GND</b></button>
+  <h3>Passiver Piezo-Summer · 2 Pins</h3>
+  <button data-conn="buzzp"><i></i>+ <span>→ 330 Ω →</span> <b>D13</b></button>
+  <button data-conn="buzzm"><i></i>− <span>→</span> <b>GND</b></button>
+ </div>
+ <div id="s-explain"></div>
+</div>
 
+<p><button id="s-return">Zurück zur Verkabelung ↗</button></p>
 <ul>
-<li>Servostrom ausschalten und USB abziehen.</li>
-<li>Sensor nach Wunsch von innen befestigen.</li>
-<li>Öffnungen nach vorne zum Bodenpfeil ausrichten.</li>
-<li>Seitliche Nasen einrasten. Keine Kabel einklemmen.</li>
-</ul>
-<h3>Optional testen</h3>
-<ul>
-<li><code>m</code> misst einmal den Abstand.</li>
-<li><code>p</code> lässt den Summer kurz piepen.</li>
+<li><strong>Sensor</strong> mit den beiden Kapseln nach vorne einsetzen. Kabel frei halten und Kopf aufstecken.</li>
+<li><strong>Summer</strong> mit zwei Anschlüssen verwenden. Den 330-Ω-Widerstand in die Plusleitung setzen.</li>
+<li><strong>Test</strong> nur mit USB und ausgeschalteten Servos. Im seriellen Monitor bei 115200 Baud <code>m</code> zum Messen oder <code>p</code> zum Piepen senden.</li>
 </ul>
 <p><button data-stufe="7" data-teil="augen" data-yaw="18" data-pitch="12" data-ex="70" data-mitte="0">Sensor im Kopf ↗</button></p>
-<details><summary>Sensor und Summer anschließen</summary><p>Der mitgelieferte Kopf hat zwei Öffnungen für den <strong>HC-SR04</strong>. Der Sensor und der passive Piezo-Summer sind für die Bewegungen optional. Probiere sie erst aus, wenn die Gelenke einzeln funktionieren.</p>
+<details class="plan-only" id="s-plan"><summary>Schaltplan für Sensor und Summer</summary><a class="schaltbild" href="zusatzplan.svg" target="_blank"><img src="zusatzplan.svg" alt="Schaltplan für HC-SR04 und passiven Summer am Uno">Schaltplan vergrößern ↗</a></details>
+
+<p><a class="k-link" href="Otto_Quad_Kabel.glb?v=sensor-4" download="Otto_Quad_Kabel.glb">↓ Verkabeltes 3D-Modell · GLB</a></p>
+<div class="karten" style="--max:3"><button class="karte" type="button" data-id="kopf" title="Kopf ansehen"><img src="Bauteile/kopf.webp" alt=""><span class="anz">1×</span><span class="bez">Kopf</span></button><button class="karte" type="button" data-id="augen" title="HC-SR04 ansehen"><img src="Bauteile/augen.webp" alt=""><span class="anz">1×</span><span class="bez">HC-SR04</span></button><button class="karte" type="button" data-id="piezo" title="Summer ansehen"><img src="Bauteile/piezo.svg" alt=""><span class="anz">1×</span><span class="bez">Summer</span></button></div><details><summary>Messung und Ton testen</summary><p>Der mitgelieferte Kopf hat zwei Öffnungen für den <strong>HC-SR04</strong>. Der Sensor und der passive Piezo-Summer sind für die Bewegungen optional. Probiere sie erst aus, wenn die Gelenke einzeln funktionieren.</p>
 <p><strong>Ziehe USB ab und schalte die Servoversorgung aus, bevor du etwas umsteckst.</strong> Die folgenden Anschlüsse gelten für den 5-V-Uno R3. Verwende die Beschriftung der Pins auf dem Modul, denn die Steckerreihenfolge kann je nach Bauart abweichen.</p>
 <div class="tabelle"><table>
 <thead>
@@ -727,7 +755,7 @@
   </div>
  </div>
  <div class="fuss"><p><b>Zum Nachbauen</b> &nbsp; Passung und Gang am echten Roboter prüfen.</p><button id="druck" onclick="window.print()">Anleitung drucken</button></div>
- <footer><p>Servos, Kabelwege und Sensor sind schematisch. Der Uno ist in Schritt 5 vergrößert. Modell nach <a href="https://www.printables.com/model/167324-otto-diy-quadruped-robot">Otto DIY Quadruped robot</a> von Otto Robot. Die Druckteile und die farbige Baugruppe mit ergänzten Servos und Sensor stehen unter <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/MarcoNicklas/robotik-basiskurs/blob/main/hexapod/QUELLEN.md">Quellen und Änderungen</a></p><a href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">Dateien auf GitHub ↗</a></footer>
+ <footer><p>Die Kabelwege sind schematisch. In Schritt 5 und 10 sind Uno und Anschlussdetails vergrößert. Modell nach <a href="https://www.printables.com/model/167324-otto-diy-quadruped-robot">Otto DIY Quadruped robot</a> von Otto Robot. Die Druckteile und die farbige Baugruppe mit ergänzten Servos und Sensor stehen unter <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/MarcoNicklas/robotik-basiskurs/blob/main/hexapod/QUELLEN.md">Quellen und Änderungen</a></p><a href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">Dateien auf GitHub ↗</a></footer>
 </main><dialog id="detail" aria-labelledby="teilTitel">
  <div class="kopfzeile"><div><div class="eyebrow" id="teilArt"></div><h2 id="teilTitel"></h2></div><button id="schliessen" aria-label="Schließen" autofocus>×</button></div>
  <div id="lupe"><img id="abbildung" alt=""></div>
@@ -736,20 +764,20 @@
  <div class="aktion"><button id="anOtto" class="primary">Am Roboter zeigen</button><button id="fertig">Zurück zum Schritt</button></div>
 </dialog>
 
-<script src="modell.js?v=kabel-3"></script>
+<script src="modell.js?v=sensor-4"></script>
 <script>
 const chapters=Array.from(document.querySelectorAll('article')),select=document.querySelector('#kapitel'),num=val=>String(val).padStart(2,'0');
 const prev=document.querySelector('#zurueck'),next=document.querySelector('#weiter'),bars=document.querySelector('#balken');
 const modellDownload=document.querySelectorAll('.download')[1],montageLink=modellDownload.href,kabelLink=document.querySelector('.k-link').href;
-let planVorDruck;
-window.addEventListener('beforeprint',()=>{let p=document.querySelector('#plan');planVorDruck=p.open;p.open=true});
-window.addEventListener('afterprint',()=>{document.querySelector('#plan').open=planVorDruck});
+let zusatzVorDruck,planVorDruck;
+window.addEventListener('beforeprint',()=>{let p=document.querySelector('#plan');planVorDruck=p.open;p.open=true;const addon=document.querySelector('#s-plan');zusatzVorDruck=addon.open;addon.open=true});
+window.addEventListener('afterprint',()=>{document.querySelector('#plan').open=planVorDruck;document.querySelector('#s-plan').open=zusatzVorDruck});
 let current=0;
 chapters.forEach((v,i)=>{select.add(new Option(num(i+1)+'   '+v.dataset.name,i));const b=document.createElement('a');b.href='#'+v.id;b.title=b.ariaLabel=v.dataset.name;bars.append(b)});
 function change(auto=false){
- current=chapters.findIndex(v=>'#'+v.id===location.hash);if(current<0)current=0;
+ current=chapters.findIndex(v=>'#'+v.id===(location.hash==='#summer'?'#augen':location.hash));if(current<0)current=0;
  let card=chapters[current];chapters.forEach((v,i)=>{v.hidden=i!==current;bars.children[i].classList.toggle('done',i<=current);bars.children[i].classList.toggle('here',i===current)});
- const istKabel=card.id==='strom';
+ const istKabel=card.id==='strom'||card.id==='augen';
  modellDownload.href=istKabel?kabelLink:montageLink;
  modellDownload.download=istKabel?'Otto_Quad_Kabel.glb':'Otto_Quad.glb';
  modellDownload.innerHTML=istKabel?'↓ &nbsp;3D mit Kabeln <small>GLB</small>':'↓ &nbsp;3D-Modell <small>GLB</small>';
@@ -757,14 +785,14 @@ function change(auto=false){
  prev.disabled=current===0;next.textContent=current===chapters.length-1?'Zum Anfang ↑':'Weiter →';
  if(window.ansicht)window.ansicht(...card.dataset.view.split(',').map(Number));
  if(['nullstellung','gelenk','beine','justieren'].includes(card.id) && window.ansicht)document.querySelector('#neutral').click();
- if(card.id==='strom'&&window.kabelAnsicht)window.kabelAnsicht(true);
- if(auto||card.id==='strom')requestAnimationFrame(()=>document.querySelector(window.innerWidth>900?'.workspace':card.id==='strom'&&window.kabelAnsicht?'#modell':'#kurs').scrollIntoView({block:'start'}));
+ if(istKabel&&window.kabelAnsicht)window.kabelAnsicht(card.id==='augen'?'modules':true);
+ if(auto||istKabel)requestAnimationFrame(()=>document.querySelector(window.innerWidth>900?'.workspace':istKabel&&window.kabelAnsicht?'#modell':'#kurs').scrollIntoView({block:'start'}));
 }
 function go(i){if(i>=0)location.hash=chapters[i%chapters.length].id}
 prev.onclick=()=>go(current-1);next.onclick=()=>go(current+1);select.onchange=()=>go(+select.value);
 window.addEventListener('hashchange',()=>change(true));change();
 document.querySelector('nav a[href="#strom"]').addEventListener('click',e=>{if(location.hash==='#strom'){e.preventDefault();change(true)}});
-window.addEventListener('load',()=>{if(location.hash==='#strom'&&window.kabelAnsicht)requestAnimationFrame(()=>document.querySelector(window.innerWidth>900?'.workspace':'#modell').scrollIntoView({block:'start'}))});
+window.addEventListener('load',()=>{if(['#strom','#augen','#summer'].includes(location.hash)&&window.kabelAnsicht)requestAnimationFrame(()=>document.querySelector(window.innerWidth>900?'.workspace':'#modell').scrollIntoView({block:'start'}))});
 document.querySelectorAll('article input[type=checkbox]').forEach((el,i)=>{el.disabled=false;el.setAttribute('aria-label',el.parentElement.textContent);try{el.checked=localStorage.getItem('ottoQuadBigger_'+i)==='1'}catch{}el.onchange=()=>{try{localStorage.setItem('ottoQuadBigger_'+i,el.checked?'1':'0')}catch{}}});
 </script>
 <script>(()=>{

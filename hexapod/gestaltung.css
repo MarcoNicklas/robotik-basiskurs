@@ -150,3 +150,71 @@ body.hat-kabel:not(:has(#modell.kabel)) #k-open{display:block;color:var(--teal);
 }
 
 #strom .k-help{font-size:.865rem;color:#355861;margin:0 0 7px;line-height:1.45}#k-open+.k-help{margin-top:10px}
+
+/* Die Auswahl bleibt bei allen drei Kabelansichten an derselben Stelle. */
+#s-menu,#s-marks,#s-panel,.s-controls,#modell.kabel.zusatz #k-marken,#modell.kabel.zusatz #kabelfeld:not([hidden]){display:none}
+body.hat-kabel .s-controls,#modell.kabel.zusatz #s-panel,#modell.kabel.zusatz #s-marks{display:block}
+#modell.kabel #s-menu{display:flex;align-items:center;padding:5px;gap:4px;background:#e8f0ef;border:1px solid #c9dada;border-radius:16px 16px 0 0}
+#modell.kabel #buehne{border-radius:0 0 0 0;border-top:none}
+#s-menu a{min-width:0;flex:1;text-align:center;padding:8px 0;color:#315759;border-radius:10px;font-size:.86rem;text-decoration:none;font-weight:650}
+#s-menu a[aria-current=page]{background:white;box-shadow:0 1px 5px #134f4b24;color:var(--teal)}
+#s-menu a:hover{background:#f9fbfb}
+#s-panel{padding:12px 15px 13px;background:#fff;border:1px solid #cad9db;border-top:0;border-radius:0 0 18px 18px}
+#s-panel button,.s-controls button{margin:0;font-size:.82rem;line-height:1.28;padding:8px 11px;color:#143942;min-width:0}
+#s-panel button[aria-pressed=true]:not(#s-bundle),.s-controls button[aria-pressed=true]{background:#007569;color:white;border-color:#007569}
+.s-tools,.s-line{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.s-line{margin:10px 0 8px;line-height:1.24;font-size:.9rem}.s-line:last-child{margin:11px 0 0}
+.s-tools button{flex:1}
+#s-panel #s-play,#s-panel #s-zoom{color:var(--teal);background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:4px 0;white-space:nowrap}
+#s-panel #s-uno{font:600 .72rem/1.26 var(--mono);letter-spacing:.018em;color:#4d666f}
+#s-zoom{font-family:system-ui;letter-spacing:normal}
+#s-strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr)) .48fr repeat(8,minmax(0,1fr));gap:2px}
+#s-strip[data-type=false]{grid-template-columns:repeat(8,minmax(0,1fr)) .48fr repeat(6,minmax(0,1fr))}
+#s-strip [data-contact]{font:600 .7rem var(--mono);padding:4px 0;min-width:0;text-align:center;background:#f0f3f5;border:1px solid transparent;border-radius:5px;color:#4c636c}
+#s-strip [data-contact]:before{display:block;content:'';margin:0 auto 5px;background:#0f1f2c;border:3px solid #536474;width:11px;height:11px;border-radius:2px}
+#s-strip button[data-contact]{color:#145550;background:#e4f2f1;border-color:#a9d0cc}
+#s-strip button[data-contact]:hover{border-color:var(--teal)}
+#s-strip button.picked{background:#ffe5b8;color:#782e00;border-color:#c45504}
+#s-strip .picked:before{border-color:#8e4203;background:#ffa52a}
+#s-leads button:before,.s-table i{content:'';display:inline-block;width:11px;height:11px;background:var(--swatch);border:1px solid #ffffffaa;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.s-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+.s-table h3{grid-column:1/-1;font-size:.94rem;margin:6px 0 0}
+.s-table button{display:flex;align-items:center;justify-content:space-between;white-space:nowrap;font-size:.88rem}
+.s-table button span{font-size:.77rem;flex:1}
+.s-table i{background:var(--color);flex-shrink:0}
+.s-table button[aria-pressed=true] b{color:#fff}
+#s-explain{margin:12px 0 16px;padding:10px 12px;color:#254c50;background:#eff6f5;border-left:3px solid var(--wire-color);font-size:.86rem;line-height:1.42;border-radius:0 8px 8px 0}
+#s-marks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.s-tag,#s-dot{position:absolute;left:0;top:0;z-index:1;--distance:18px;transform:translate(-50%,calc(-100% - var(--distance)));padding:4px 7px;border-radius:6px;color:#fff;background:var(--lead);font:650 .78rem/1.26 var(--mono);white-space:nowrap;box-shadow:0 1px 3px #0e2b3c18}
+.s-tag:before{content:'';position:absolute;left:calc(50% - 1px);top:100%;height:var(--distance);background:var(--lead);width:2px;box-shadow:0 0 0 1px #fff9}
+.s-tag:after{content:'';position:absolute;top:calc(100% + var(--distance));left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px var(--lead);background:var(--lead)}
+#s-from,#s-marks.power #s-to{transform:translate(-50%,var(--distance))}
+#s-from:before,#s-marks.power #s-to:before{top:auto;bottom:100%}
+#s-from:after,#s-marks.power #s-to:after{top:calc(-1 * var(--distance))}
+#s-ohm{--lead:#5b401a;--distance:15px}
+#s-dot{box-shadow:0 0 0 3px #0f4857,0 0 0 6px #ffffffbb;border-radius:50%;width:11px;height:11px;transform:translate(-50%,-50%);padding:0;z-index:2;background:#fff}
+#modell.kabel.zusatz #buehne{height:clamp(318px,min(43vh,32vw),494px)}
+#augen .k-link{margin:12px 0 16px}
+#s-return{display:none}
+body.hat-kabel:not(:has(#modell.zusatz)) #s-return{display:block}
+@media(min-width:901px) and (max-width:1160px){#s-panel button,.s-controls button{font-size:.74rem;padding:8px 5px}#s-strip [data-contact]{font-size:.6rem}}
+@media(max-width:600px){
+ #modell.kabel.zusatz #buehne{height:clamp(297px,79vw,414px)}
+ #s-menu a{font-size:.77rem}#s-panel{padding:10px 7px}
+ #s-panel button{font-size:clamp(.65rem,3vw,.77rem);padding:8px 4px;white-space:nowrap}#s-panel .s-line{font-size:.79rem}
+ #s-panel .s-line:last-child button{padding-inline:7px}
+ #s-panel #s-uno{font-size:.6rem}#s-leads button:before{width:8px;height:8px;margin-right:3px}
+ #s-strip{gap:1px}#s-strip [data-contact]{font-size:clamp(.47rem,2.25vw,.66rem);letter-spacing:-.07em;padding:5px 0}
+ #s-strip [data-contact]:before{width:6px;height:6px;border-width:2px}
+ #s-strip[data-type=false] [data-contact]{font-size:clamp(.43rem,2vw,.63rem)}
+ .s-table button{font-size:.76rem;padding:8px 6px}.s-table button span{font-size:.65rem}
+ .s-tag{--distance:12px;font-size:.65rem;padding:3px 4px}.s-tag:after{width:5px;height:5px}
+}
+@media print{body.hat-kabel .s-controls,#s-menu,#s-panel{display:none!important}#augen details.plan-only{display:block!important}#augen details.plan-only summary{display:none!important}}
+
+#s-marks.buzz #s-from{--distance:34px}
+@media(max-width:600px){#s-marks.buzz #s-from{--distance:22px}}
+#modell.kabel.zusatz .zooms{display:flex;bottom:7px;gap:4px;right:8px}
+#s-strip[data-type=false] [data-contact]{letter-spacing:-.06em}
+#modell.kabel.zusatz:has(#s-marks.buzz) .zooms{left:8px;right:auto}
+@media print{body.hat-kabel #s-menu,body.hat-kabel #s-panel,body.hat-kabel #s-return{display:none!important}}

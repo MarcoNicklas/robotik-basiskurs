@@ -20,9 +20,9 @@ Lies im Datenblatt den **Blockierstrom** eines feststeckenden Servos ab. Rechne 
 
 ## 2. Alle acht Servos anschließen
 
-[![Fuß hinten links an D7 und am separaten 5-V-Verteiler](verkabelung.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3#strom)
+[![Fuß hinten links an D7 und am separaten 5-V-Verteiler](verkabelung.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#strom)
 
-**[Interaktive Verkabelung öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3#strom)**
+**[Interaktive Verkabelung öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#strom)**
 
 - Wähle eine Hüfte oder einen Fuß. „Weg zeigen“ verfolgt das Signal bis zum Uno.
 - Unter „Stecker“ siehst du die drei Adern. Nur die Signalader geht über einen passenden Stiftverbinder an den Digitalpin.
@@ -46,6 +46,8 @@ Prüfe die üblichen Kabelfarben im Datenblatt.
 - **Braun oder Schwarz** an den Minusverteiler. Verbinde ihn auch mit **GND am Uno**.
 - **Rot** an den externen +5-V-Verteiler. **Kein externes Plus an den Uno.**
 - **Orange, Gelb oder Weiß** einzeln an D2 bis D9 laut Tabelle. Halte alle Kabel von den Gelenken fern.
+
+[Sensor und Summer in 3D anschließen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#augen) · Die beiden GND-Buchsen unten sind für die Zusatzmodule vorgesehen.
 
 ## 3. Die Servos vor der Montage zentrieren
 

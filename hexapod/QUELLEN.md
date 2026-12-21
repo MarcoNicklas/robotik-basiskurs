@@ -17,6 +17,8 @@ Die Druckdaten und die davon abgeleiteten 3D-Ansichten in diesem Ordner werden u
 - Im 3D-Modell sind die gespiegelten Fußachsen hinten rechts und vorne links an den Lagerbohrungen ausgerichtet. Die Druckteile bleiben unverändert.
 - `Otto_Quad_Kabel.glb` zeigt den offenen Rumpf, acht Servos und ihre Leitungen. Der Uno R3 ist in der Szene im Maßstab 2∶1 dargestellt. Die Ausgänge an den Servos, die Leitungslängen, die Verteiler und die Stecker dienen der Veranschaulichung. Die Quelle und die Verteiler stehen für eine geeignete, abgesicherte externe 5-V-Versorgung. Das Modell ist keine Druckvorlage und kein Nachweis der mechanischen Kabelfreiheit.
 
+- Im Kabelmodell liegen HC-SR04 und passiver Piezo-Summer zur besseren Ansicht neben dem Uno. Die sechs separaten Leitungen und der 330-Ω-Widerstand sind ergänzt. Die untere Beschriftung der POWER-Leiste entspricht der Orientierung mit dem USB-Anschluss links. Die beiden GND-Buchsen an dieser Leiste sind elektrisch verbunden. Sensor und Summer stecken für den Kurs jeweils in einer eigenen Buchse.
+
 ## Technische Quellen
 
 - [Arduino Uno R3 · Pinbelegung](https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf) und [Datenblatt](https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf) zur Orientierung der Anschlüsse.

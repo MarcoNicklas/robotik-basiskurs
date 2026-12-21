@@ -1,10 +1,12 @@
 # Otto Quad · Robotik Basiskurs
 
-**[Bauanleitung mit 3D-Modell öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3)**
+**[Bauanleitung mit 3D-Modell öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4)**
 
-[![Otto Quad · Bigger Design](otto.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3)
+[![Otto Quad · Bigger Design](otto.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4)
 
-**[Kabel in 3D verfolgen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3#strom)** · Servo antippen, „Weg zeigen“ wählen und mit „Uno“ die Buchse prüfen.
+**[Kabel in 3D verfolgen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#strom)** · Servo antippen, „Weg zeigen“ wählen und mit „Uno“ die Buchse prüfen.
+
+**[Ultraschall](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#augen) · [Summer](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#summer)** · Ader auswählen und die passende Buchse vergrößern. „Mit Otto“ zeigt den gesamten Aufbau.
 
 ## Was brauchst du?
 
@@ -13,7 +15,7 @@
 | <img src="Bauteile/uno.svg" width="115" alt="Uno R3"> | <img src="Bauteile/vrS.webp" width="115" alt="Positionsservo"> | <img src="Bauteile/horn.svg" width="115" alt="Hebel und Schrauben"> | <img src="Bauteile/strom.svg" width="115" alt="Labornetzteil"> |
 | 1 × mit USB | 8 × | 8 × | 5 V extern |
 
-- [Bauteile ansehen und Servos zählen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3#material)
+- [Bauteile ansehen und Servos zählen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=sensor-4#material)
 - [18 Druckteile vorbereiten](druck.md) · 1 Rumpf, 1 Kopf, 4 Hüften, 4 Beine, 8 Stifte
 - [Sensor und Summer](zusatz.md) sind optional.
 

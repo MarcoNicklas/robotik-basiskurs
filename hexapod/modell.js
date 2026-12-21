@@ -6,7 +6,7 @@ const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll
 const canvas=$('#otto'), holder=$('#buehne'), label=$('#ausgabe'), d=Math.PI/180;
 const stageNames=['Gesamtmodell','Rumpf','Hüftservos','Rumpfstifte','Hüften','Fußservos und Stifte','Beine','Kopf und Sensor'];
 let solo=null,memory=null,neutral=false;let yaw=32*d,pitch=20*d,zoom=1,ex=0,level=0,choose='',run=false,raf=0,frame=0,last=0;
-const fallback=()=>{window.kabelAnsicht=null;document.body.classList.remove('hat-kabel');$('#modell').classList.remove('kabel');$('#plan').open=true;window.ansicht=null;window.modellBereit=false;$$('[data-stufe]').forEach(x=>x.hidden=true);canvas.hidden=true;$('#ersatz').hidden=false;holder.classList.add('ersatz');$('#werkzeuge').hidden=true;label.textContent='Ansicht ohne WebGL · 3D-Datei über „Modell“ öffnen.';};
+const fallback=()=>{window.kabelAnsicht=null;document.body.classList.remove('hat-kabel');$('#modell').classList.remove('kabel');$('#plan').open=true;$('#s-plan').open=true;window.ansicht=null;window.modellBereit=false;$$('[data-stufe]').forEach(x=>x.hidden=true);canvas.hidden=true;$('#ersatz').hidden=false;holder.classList.add('ersatz');$('#werkzeuge').hidden=true;label.textContent='Ansicht ohne WebGL · 3D-Datei über „Modell“ öffnen.';};
 const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true});
 const layer=$('#teile'),expl=$('#gesprengt'),play=$('#gang'),select=$('#gruppe');
 const zoomBy=n=>{zoom=Math.min(3.1,Math.max(.55,zoom*n));redraw()};
@@ -21,7 +21,7 @@ function labels(){
 layer.oninput=()=>{stop();level=+layer.value;choose=select.value='';redraw()};
 expl.oninput=()=>{stop();ex=+expl.value;redraw()};
 select.onchange=()=>{stop();level=0;layer.value=7;choose=select.value;redraw()};
-$('#reset').onclick=()=>{if(solo)return view(solo.y,solo.p);if(kMode)return goWire('full');fresh();view(32,20)};
+$('#reset').onclick=()=>{if(solo)return view(solo.y,solo.p);if(kMode)return sOn?sGo('main'):goWire('full');fresh();view(32,20)};
 $('#neutral').onclick=()=>{const on=!neutral;stop();ex=expl.value=0;neutral=on;$('#neutral').setAttribute('aria-pressed',String(on));redraw()};
 $('#oben').onclick=()=>view(180,89.95);
 $('#vorn').onclick=()=>view(0,7);
@@ -49,7 +49,7 @@ canvas.onkeydown=e=>{
  else if(a==='Home'||a==='0')$('#reset').click();
  else {yaw+=(a==='ArrowLeft'?1:a==='ArrowRight'?-1:0)*.13;pitch=Math.max(-1.57,Math.min(1.57,pitch+(a==='ArrowDown'?-1:a==='ArrowUp'?1:0)*.13));redraw()}
 };
-$$('[data-stufe]').forEach(x=>x.onclick=()=>{fresh();level=layer.value=+x.dataset.stufe;ex=expl.value=Number(x.dataset.ex||0);if(x.dataset.teil)choose=select.value=x.dataset.teil;
+$$('[data-stufe]').forEach(x=>x.onclick=()=>{activateWires(false);fresh();level=layer.value=+x.dataset.stufe;ex=expl.value=Number(x.dataset.ex||0);if(x.dataset.teil)choose=select.value=x.dataset.teil;
  if(x.dataset.mitte==='1'){neutral=true;$('#neutral').setAttribute('aria-pressed','true');}
  view(+(x.dataset.yaw||36),+(x.dataset.pitch||30));$('#modell').scrollIntoView({block:'start'});});
 window.ansicht=(k,y,p,offset=0)=>{if(!gl)return;activateWires(false);fresh();level=k;layer.value=k||7;ex=expl.value=offset;view(y,p)};
@@ -118,7 +118,7 @@ window.einzeln=(mount,name,y,p)=>{
 };
 window.zusammen=()=>{
  if(!solo)return;
- solo=null;$('#modell').prepend(holder);({yaw,pitch,zoom}=memory);memory=null;last=0;
+ solo=null;$('#s-menu').after(holder);({yaw,pitch,zoom}=memory);memory=null;last=0;
  canvas.setAttribute('aria-label','Otto in 3D. Ziehen zum Drehen, Plus und Minus zum Zoomen.');redraw();
 };
 window.amRoboter=(key,step,y,p,x)=>{
@@ -136,6 +136,174 @@ const mot=['vrS','vrF','hrS','hrF','hlS','hlF','vlS','vlF'];
 const site=['vorne rechts','hinten rechts','hinten links','vorne links'];
 const portName=n=>(n%2?'Fuß ':'Hüfte ')+site[(n-2)>>1];
 const byWire=key=>lineMeshes.find(m=>m.id===key);
+// Sensor und Summer nutzen die POWER-Buchsen neben 5V. Die Servomasse bleibt bei D13.
+const conns={
+ vcc:['VCC','5V','#dc3447','Versorgung','POWER unten · direkt rechts von 3.3V. Nur der Sensor bekommt hier 5 V.'],
+ trig:['TRIG','D12','#008b85','Messung starten','DIGITAL oben · D12 liegt zwischen 13 und 11. Der Uno startet die Messung.'],
+ echo:['ECHO','D11','#2762d6','Echo empfangen','DIGITAL oben · D11 liegt zwischen 12 und 10. Das Signal kommt vom Sensor zurück.'],
+ sgnd:['GND','GND1','#253647','Masse des Sensors','POWER unten · erste GND-Buchse rechts neben 5V.'],
+ buzzp:['Plus','D13','#8651ce','Ton ausgeben','DIGITAL oben · D13 liegt zwischen GND und 12. Der 330-Ω-Widerstand sitzt in Reihe am Plusanschluss.'],
+ buzzm:['Minus','GND2','#253647','Masse des Summers','POWER unten · zweite GND-Buchse, unmittelbar links von VIN.']
+};
+const labelsOf=k=>conns[k][1].startsWith('GND')?'GND':conns[k][1];
+const isBuzz=k=>k.startsWith('buzz'), families=[['vcc','trig','echo','sgnd'],['buzzp','buzzm']];
+const family=k=>families[Number(isBuzz(k))],rowUpper=['SCL','SDA','AREF','GND','D13','D12','D11','D10','D9','D8','','D7','D6','D5','D4','D3','D2','D1','D0'];
+const rowLower=['NC','IOREF','RESET','3V3','5V','GND1','GND2','VIN','','A0','A1','A2','A3','A4','A5'];
+let sKey='trig',sOn=false,sMulti=true,sView='main',sMotion=null,sHits=[];
+const sPage=key=>isBuzz(key)?'#summer':'#augen';
+function syncNavigation(){
+ $$('#s-menu a').forEach(x=>{if(x.hash===(sOn?sPage(sKey):'#strom'))x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})
+}
+function refreshExtras(){
+ const [name,end,col,task,hint]=conns[sKey],buzz=isBuzz(sKey),all=sView==='all',digits=end.startsWith('D');
+ const pin=labelsOf(sKey);
+ const familyName=buzz?'Summer':'HC-SR04';
+ const direction=name+(sKey==='buzzp'?' → 330 Ω → ':' → ')+pin;
+ syncNavigation();
+ $('#s-route').textContent=direction;
+ $('#s-from').textContent=buzz?(sKey==='buzzp'?'+':'−'):name;
+ $('#s-to').textContent=pin;
+ $('#s-marks').classList.toggle('buzz',buzz);
+ $('#s-marks').classList.toggle('power',!digits);$('#s-marks').style.setProperty('--lead',col);
+ $('#s-explain').textContent=hint;
+ const box=$('#s-explain');
+ box.style.setProperty('--wire-color',col);
+ $('#s-next').textContent=buzz?'Andere Ader →':'Nächste Ader →';
+ $('#s-bundle').textContent=sMulti?'Nur '+name:(buzz?'Beide Adern':'Alle 4 Adern');
+ $('#s-bundle').setAttribute('aria-pressed',String(sMulti));
+ $('#s-zoom').textContent=sView==='socket'?'Gesamtansicht ↗':'Buchse vergrößern ↗';
+ $('#s-rowname').textContent=digits?'USB links · DIGITAL oben':'USB links · POWER unten';
+ $('#s-play').textContent=sMotion?'Stopp':'Weg zeigen';
+ $$('[data-sview]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.sview===sView)));
+ $$('[data-conn]').forEach(b=>{b.style.setProperty('--color',conns[b.dataset.conn][2]);b.setAttribute('aria-pressed',String(b.dataset.conn===sKey))});
+ let list=$('#s-leads');
+ if(list.dataset.type!==familyName){
+  list.replaceChildren();list.dataset.type=familyName;
+  for(const key of family(sKey)){
+   let b=document.createElement('button');b.dataset.sLine=key;
+   b.textContent=conns[key][0];b.onclick=()=>sChoose(key);b.style.setProperty('--swatch',conns[key][2]);list.append(b)
+  }
+ }
+ for(const b of list.children)b.setAttribute('aria-pressed',String(b.dataset.sLine===sKey));
+ const slotList=digits?rowUpper:rowLower,strip=$('#s-strip');
+ if(strip.dataset.type!==String(digits)){
+  strip.dataset.type=digits;strip.replaceChildren();
+  for(const slot of slotList){
+   if(!slot){strip.append(document.createElement('span'));continue}
+   const key=Object.keys(conns).find(k=>conns[k][1]===slot);
+   const item=document.createElement(key?'button':'span');item.dataset.contact=slot;
+   item.textContent=slot.startsWith('D')?slot.slice(1):slot.startsWith('GND')?'GND':slot==='AREF'?'REF':slot==='RESET'?'RST':slot==='3V3'?'3.3V':slot;
+   if(key){item.onclick=()=>sChoose(key,'socket');item.setAttribute('aria-label',(isBuzz(key)?'Summer ':'Sensor ')+conns[key][0]+' an '+labelsOf(key))}
+   strip.append(item);
+  }
+ }
+ for(const b of strip.children)b.classList.toggle('picked',b.dataset.contact===end);
+ canvas.setAttribute('aria-label','Verkabelung in 3D. '+familyName+', '+direction+'. '+hint);
+}
+function sGo(where){
+ sMotion=null;sHits=[];sView=where;
+ if(sView==='all')sMulti=true;
+ const angle={all:[0,67],main:[0,68],part:[0,73],socket:[0,conns[sKey][1].startsWith('D')?60:89.95]}[where];
+ view(...angle);refreshExtras()
+}
+function sChoose(key,where){
+ if(!conns[key])return;
+ const prev=isBuzz(sKey);
+ sKey=key;
+ if(location.hash!==sPage(key))history.replaceState(null,'',sPage(key));
+ if(!sOn||!kMode)activateWires('modules');
+ sMulti=false;
+ sGo(where||(prev===isBuzz(key)&&sView!=='all'?sView:'main'))
+}
+function prepExtras(){
+ $('#s-return').onclick=()=>{activateWires('modules');arm.scrollIntoView({block:'start'})};
+
+ $$('[data-conn]').forEach(x=>x.onclick=()=>{sChoose(x.dataset.conn,'main');if(innerWidth<=900)arm.scrollIntoView({block:'start'})});
+ $$('[data-sview]').forEach(x=>x.onclick=()=>sGo(x.dataset.sview));
+ $('#s-bundle').onclick=()=>{sMulti=!sMulti;sGo(sView==='all'?'main':sView)};
+ $('#s-zoom').onclick=()=>sGo(sView==='socket'?'main':'socket');
+ $('#s-next').onclick=()=>{const f=family(sKey);sChoose(f[(f.indexOf(sKey)+1)%f.length])};
+ $('#s-play').onclick=()=>{
+  if(sMotion){sMotion=null;refreshExtras();redraw();return}
+  if(!byWire(sKey))return;
+  sMulti=false;sGo('main');
+  const wire=byWire(sKey),pts=[...wire.route,wire.end],len=[0];
+  for(let i=1;i<pts.length;i++)len.push(len[i-1]+Math.hypot(...pts[i].map((x,j)=>x-pts[i-1][j])));
+  sMotion={pts,len,t0:performance.now()};refreshExtras();redraw()
+ };
+ $$('#s-menu a').forEach(a=>a.addEventListener('click',e=>{
+   if(location.hash===a.hash){e.preventDefault();activateWires(a.hash==='#strom'?true:'modules')}
+ }));
+}
+function extrasDraw(cam,w,h,time){
+ const buzz=isBuzz(sKey), pin=conns[sKey][1],digits=pin.startsWith('D');
+ const all=sView==='all', socket=sView==='socket', part=sView==='part', front=sView==='main';
+ if(!byWire(sKey)){label.textContent='Verkabelung wird geladen …';return}
+ const wire=byWire(sKey);
+ const target=[...wire.end];
+ label.textContent=all?'Otto · alle Anschlüsse':(buzz?'Piezo-Summer':'HC-SR04')+' · '+conns[sKey][0]+' → '+labelsOf(sKey);
+ const views={
+  all:[[183,5,45],655,370],
+  main:buzz?[[286,5,36],395,349]:[[304,24,20],382,257],
+  part:buzz?[[381,-57,13],149,127]:[[414,44,19],146,129],
+  socket:digits?[[229,58,18],111,75]:[[221.5,-31,17],78,52]
+ };
+ const [origin,dx,dy]=views[sView],scale=Math.min(w/dx,h/dy)*zoom;
+ const shift=origin.map((v,i)=>[0,1,49][i]-v);
+ function project(p){
+  const u=mul(cam,p.map((v,i)=>v-origin[i]));return [w*.5+scale*u[0],h*.5-scale*u[1]]
+ }
+ function tag(q,p,visible,margin=15){
+  const obj=$(q);
+  if(!visible){obj.hidden=true;return}
+  const [x,y]=project(p);
+  obj.hidden=x<margin||x>w-margin||y<margin||y>h-margin;
+  if(!obj.hidden){obj.style.left=x+'px';obj.style.top=y+'px'}
+ }
+ gl.uniformMatrix3fv(uniforms.cam,false,cam);
+ gl.uniform3f(uniforms.scale,2*scale/w,2*scale/h,-1/665);
+ const visible=all?Object.keys(conns):sMulti?family(sKey):[sKey];
+ for(const item of lineMeshes){
+  let strength=1;
+  if(item.addon){
+   if(item.kind==='lead'){
+    if(!visible.includes(item.id))continue;
+    if(item.id!==sKey)strength=all ? .78 : .86
+   }else if(item.id==='resistor'){
+    if(!visible.includes('buzzp'))continue;
+   }else if(!all&&item.id!==(buzz?'buzzer':'hc'))continue;
+  }else if(item.kind!=='uno'){
+   if(!all)continue;
+   strength=item.wire ? .64 : .68
+  }
+  paint(item,id,shift,strength,item.len)
+ }
+ sHits=[];
+ function hit(point,action,r){const [x,y]=project(point);sHits.push({x,y,action,r})}
+ for(const key of visible){
+  const item=byWire(key);
+  if(!socket)hit(item.anchor,()=>sChoose(key),Math.max(9,scale*4));
+  if(!part)hit(item.end,()=>sChoose(key,'socket'),Math.max(9,scale*2.35));
+  if(!socket&&!all)for(const p of item.route)hit(p,()=>sChoose(key),Math.max(6,scale*1.9));
+ }
+ if(!socket&&!part)hit([217,13,16],()=>sGo('socket'),Math.max(15,scale*54));
+ if(!socket)for(const [id,key] of [['hc','trig'],['buzzer','buzzp']]){
+  if(all||buzz===isBuzz(key))hit(byWire(id).center,()=>sChoose(key,'part'),Math.max(18,scale*21))
+ }
+ const anchor=wire.anchor;
+ tag('#s-from',anchor,!socket,18);
+ tag('#s-to',target,!part,16);
+ tag('#s-ohm',[356,-93,15],visible.includes('buzzp')&&!socket&&!all,25);
+ if(!sMotion){$('#s-dot').hidden=true;return}
+ const {pts,len,t0}=sMotion,dt=(time-t0)/3150;
+ let traveled=len[len.length-1]*Math.max(0,Math.min(dt,1));
+ let i=1;while(i<len.length-1&&len[i]<traveled)i++;
+ const f=(traveled-len[i-1])/(len[i]-len[i-1]||1);
+ tag('#s-dot',pts[i].map((v,j)=>v*f+pts[i-1][j]*(1-f)),true,2);
+ if(dt>=1.15){sMotion=null;refreshExtras()}redraw()
+}
+prepExtras();
+
 function labelsK(){
  const pin='D'+kPin,name=portName(kPin);
  label.textContent=kAll?'Alle acht Servos':name+' · '+pin;
@@ -217,19 +385,23 @@ function prepK(){
 }
 function activateWires(value){
  kMode=Boolean(value&&gl);
- arm.classList.toggle('kabel',kMode);
+ sOn=kMode&&value==='modules';sMotion=null;sHits=[];
+ arm.classList.toggle('kabel',kMode);arm.classList.toggle('zusatz',sOn);
+ syncNavigation();
  $('#kabelfeld').hidden=!kMode;
  kPath=null;kPicks=[];
  if(!kMode){
   canvas.setAttribute('aria-label','Otto in 3D. Ziehen zum Drehen, Plus und Minus zum Zoomen.');redraw();return
  }
- stop();kAll=false;kLead='three';goWire('full');
+ stop();kAll=false;kLead='three';
+ if(sOn){sKey=location.hash==='#summer'?'buzzp':'trig';sMulti=true;sGo('main')}
+ else goWire('full');
  if(!kLoading){
   kLoading=(async()=>{
    try{
     const embedded=$('#k-daten');
     const blob=embedded?Uint8Array.from(atob(embedded.textContent.trim()),c=>c.charCodeAt(0)).buffer:
-     await fetch('Otto_Quad_Kabel.glb').then(r=>{if(!r.ok)throw Error('Kabelmodell fehlt');return r.arrayBuffer()});
+     await fetch('Otto_Quad_Kabel.glb?v=sensor-4').then(r=>{if(!r.ok)throw Error('Kabelmodell fehlt');return r.arrayBuffer()});
     decode(blob,true);redraw();
    }catch(e){console.error(e);activateWires(false);document.body.classList.remove('hat-kabel');$('#plan').open=true}
   })();
@@ -239,6 +411,10 @@ window.kabelAnsicht=value=>{activateWires(value)};
 function wirePick(e){
  if(!kMode||solo||drag>6)return;
  const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+ if(sOn){
+   const h=sHits.map(p=>[Math.hypot(x-p.x,y-p.y),p]).filter(([dist,p])=>dist<=p.r).sort((a,b)=>a[0]-b[0])[0];
+   if(h)h[1].action();return
+ }
  const hits=kPicks.map(p=>[Math.hypot(x-p.x,y-p.y),p]).filter(([dist,p])=>dist<=p.radius).sort((a,b)=>a[0]-b[0]);
  if(!hits.length)return;const pick=hits[0][1];
  if(pick.pin)choosePin(pick.pin,pick.hole);
@@ -273,6 +449,7 @@ function drawWires(cam,w,h,time){
  gl.uniform3f(uniforms.scale,2*scale/w,2*scale/h,-1/520);
  const want=kLead==='three'?['signal','plus','minus']:[kLead];
  for(const part of lineMeshes){
+  if(part.addon)continue;
   let strength=1;
   if(!part.wire){
    if(kFocus==='board'||kFocus==='plug'||kFocus==='power')continue;
@@ -353,6 +530,7 @@ function draw(time){
  const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),s=Math.sin(pitch);
  const cam=[a,-b*s,b*c,b,a*s,-a*c,0,c,s],r=ex/100;
  if(solo){drawPiece(cam,w,h);return}
+ if(kMode&&sOn){extrasDraw(cam,w,h,time);return}
  if(kMode){drawWires(cam,w,h,time);return}
  const size=Math.min(w/(276+r*157),h/(211+Math.max(0,Math.abs(s)-.38)*(55+95*Math.abs(b))+r*(109+Math.abs(s)*91)))*zoom;
  gl.uniformMatrix3fv(uniforms.cam,false,cam);gl.uniform3f(uniforms.scale,2*size/w,2*size/h,-1/300);
