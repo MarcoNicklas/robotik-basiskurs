@@ -11,6 +11,7 @@ Die Druckdaten und die davon abgeleiteten 3D-Ansichten in diesem Ordner werden u
 - Die STL-Dateien für Rumpf, Kopf, Hüftpaar und acht Stifte stammen unverändert aus dem Satz „Bigger design“.
 - Aus dem Beinpaar wurden zwölf Dreiecke zweier winziger anhaftender Netzreste entfernt. Die Position der verbleibenden Punkte blieb bei der Reparatur erhalten. Für die Drucklage wurden die Teile gemeinsam um 0,501268° gedreht, zentriert und auf dem Druckbett abgesetzt. Dieser Satz heißt `ottoquadbigger_legs_flat.stl`.
 - Für die Baugruppenansicht wurden die Teile getrennt, ausgerichtet, vervielfältigt und eingefärbt. Servo- und Sensormodelle, Schrauben und die Animation sind didaktische Ergänzungen. Die Ansicht zeigt die angenommene Standstellung. Sie dient der Orientierung und eignet sich nicht als einteiliger Ausdruck.
+- Die drehbaren Einzelteile und ihre Vorschaubilder im Ordner `Bauteile` stammen aus der farbigen Baugruppe und stehen ebenfalls unter CC BY-SA 4.0. Die ergänzenden SVG-Zeichnungen zeigen Zubehör und Elektronik vereinfacht.
 - Die Unterrichtsanleitung verwendet einen externen Uno R3, eine eigene Servoversorgung und ein eigenes Testprogramm mit seriellen Befehlen. Die Originalausstattung mit Nano, I/O-Platine, Akku und optionaler Funksteuerung ist eine andere Ausbaustufe.
 
 ## Technische Quellen
