@@ -70,3 +70,83 @@ article button.karte{display:grid!important;break-inside:avoid}.karte:after{disp
 }
 @media(max-width:580px){nav a:first-child{display:inline}nav a.source{display:none}.brand{white-space:nowrap}nav{gap:10px}.top .brand{font-size:.82rem}}
 @media(max-width:355px){.brand svg{display:none}}
+
+/* Kapitel 5 · Servoleitungen */
+#k-marken,#kabelfeld,#k-schritt{display:none}
+#modell.kabel #k-marken,#modell.kabel #kabelfeld:not([hidden]),body.hat-kabel #k-schritt{display:block}
+#modell.kabel :is(#werkzeuge,.legende,.hint,#schatten,.compass,#ecken,.camera),#lupe #k-marken{display:none}
+#modell.kabel #buehne{height:clamp(298px,min(45vh,32vw),494px)}
+#modell.kabel .zooms{bottom:11px;right:11px;transform:none}
+#modell.kabel .modelltop{top:10px;left:9px;right:10px}
+#modell.kabel #ausgabe{padding:5px 8px;color:#0f524b;background:#ffffffec;box-shadow:0 1px 5px #204a4215}
+#k-marken{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.k-tag,#k-front,#k-punkt{position:absolute;top:0;left:0;z-index:1;transform:translate(-50%,calc(-100% - var(--dist,21px)));padding:4px 8px;border-radius:6px;background:#075952;color:#fff;white-space:nowrap;font:650 .78rem/1.26 var(--mono);box-shadow:0 1px 3px #0e2b3c18}
+.k-tag:before{content:'';position:absolute;left:calc(50% - 1px);top:100%;height:var(--dist,21px);background:var(--tag,#075952);width:2px;box-shadow:0 0 0 1px #ffffffbb}
+.k-tag:after{content:'';position:absolute;top:calc(100% + var(--dist,21px));left:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px var(--tag,#075952);background:var(--tag,#075952)}
+#k-motor{--tag:#14569c;background:var(--tag)}#k-hole{--tag:#a44400;background:var(--tag)}
+#k-front{background:none;color:#447470;font-size:.67rem;letter-spacing:.1em;box-shadow:none;transform:translate(-50%,-50%);padding:0}
+#k-plus,#k-minus{--dist:12px;padding:2px 6px;font-size:.7rem;--tag:#b8202f;background:var(--tag)}#k-minus{--tag:#263745}
+#k-punkt{box-shadow:0 0 0 3px #0f4857,0 0 0 6px #ffffffaa;border-radius:50%;width:11px;height:11px;transform:translate(-50%,-50%);padding:0;z-index:2;background:#fff}
+#kabelfeld{border:1px solid #cad9db;background:white;border-top:0;border-radius:0 0 18px 18px;padding:13px 15px 11px}
+.k-leiste,.k-chips,.k-note,.k-bottom,.k-pintitle,.k-ziel{display:flex;align-items:center;gap:6px}
+#kabelfeld button,#k-schritt button{font-size:.81rem;padding:7px 10px;line-height:1.28;white-space:nowrap;color:#193e42;margin:0}
+.k-leiste button,.k-chips button{flex:1}
+.k-leiste,.k-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.k-chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+#kabelfeld button[aria-pressed=true],#k-schritt button[aria-pressed=true]{background:#007569;color:white;border-color:#007569}
+.k-note,.k-pintitle{justify-content:space-between;font-size:.89rem;line-height:1.26;margin:11px 0 9px}
+#kabelfeld #k-board,#kabelfeld #k-trace{border:none;background:none;color:var(--teal);padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.k-chips i{display:inline-block;width:10px;height:10px;margin-right:6px;background:#ff9125;border-radius:50%;border:1px solid #ffffff99}
+[data-lead=plus] i{background:#e42630}[data-lead=minus] i{background:#664132}
+.k-pintitle{font:600 .71rem var(--mono);color:#4d666f;letter-spacing:.02em;margin-bottom:5px}
+#k-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr)) .48fr repeat(8,minmax(0,1fr));gap:2px}
+#k-row>*{min-width:0}
+#k-row .slot{font:600 .7rem var(--mono);color:#4d626b;text-align:center;padding:4px 0;background:#f0f3f5;border:1px solid transparent;border-radius:5px}
+#k-row .slot:before{content:'';width:11px;height:11px;border:3px solid #536474;display:block;margin:0 auto 5px;background:#0f1f2c;border-radius:2px}
+#k-row button.slot{background:#e4f2f1;color:#175451;border-color:#b6d6d3;font-weight:700}
+#k-row button.slot:hover{border-color:#19685c}
+#k-row .slot.ziel {background:#fff0d6;color:#7e3800;border-color:#df7713}
+#k-row .slot.ziel:before{border-color:#8e4203;background:#ffa52a}
+#k-row .slot.masse{background:#394756;color:white}
+#k-row .slot.masse:before{border-color:#cddbe2;background:#30231d}
+.k-bottom{margin-top:12px}#k-many{margin-right:auto}.k-grid{display:grid;align-items:center;gap:5px 7px;grid-template-columns:1.35fr 1fr 1fr;margin:12px 0 10px}
+.k-grid span{font-size:.79rem;font-weight:620;color:#536976;text-align:center}.k-grid span:first-child{text-align:left}
+.k-grid b{font-size:.88rem;font-weight:570}
+#k-schritt .k-grid button{font-family:var(--mono);min-height:34px}
+.k-grid button:hover{border-color:var(--teal)}
+.k-ziel{gap:12px;background:#ecf6f4;border-radius:9px;padding:10px 12px;color:#07534c;margin:0 0 16px}
+.k-ziel strong{font:700 1.17rem var(--mono);padding:5px 8px;border-radius:6px;background:#007569;color:white}
+.k-ziel span,.k-ziel b{display:block;font-size:.87rem;line-height:1.37}
+#k-open{display:none}#strom details .schaltbild{margin:0 0 12px}
+#strom .karten{margin-top:15px}
+#strom .k-link{display:block;font-size:.85rem;font-weight:600;margin:6px 0 13px}
+#modell.kabel #k-zustand{display:block}
+@media(min-width:901px) and (max-width:1160px){#kabelfeld{padding:10px 9px}#kabelfeld button{font-size:.75rem;padding-inline:4px}#k-row .slot{font-size:.64rem}}
+@media(max-width:900px){#modell.kabel #buehne{height:clamp(258px,61vw,424px)}#k-schritt #k-open{display:block;color:var(--teal);width:100%}}
+@media(max-width:600px){
+ #modell.kabel .zooms{right:7px;bottom:7px}.k-tag{font-size:.65rem;--dist:13px;padding:3px 4px}#k-front{font-size:.55rem}
+ #k-plus,#k-minus{font-size:.58rem;--dist:8px;padding:2px 3px}.k-tag:after{width:5px;height:5px}
+ #kabelfeld{padding:10px 7px}#kabelfeld button{font-size:clamp(.63rem,2.87vw,.77rem);padding:8px 1px;letter-spacing:-.02em}
+ #kabelfeld .k-bottom button{padding-inline:7px}.k-leiste,.k-chips{gap:3px}.k-note{font-size:.78rem}
+ .k-pintitle{font-size:.62rem}#k-row{gap:1px}#k-row .slot{font-size:clamp(.49rem,2.28vw,.66rem);letter-spacing:-.07em;padding:5px 0}
+ #k-row .slot:before{width:6px;height:6px;border-width:2px}.k-chips i{width:8px;height:8px;margin-right:3px}
+ .k-grid b{font-size:.8rem}#k-schritt .k-grid button{padding:7px 6px}.k-grid{gap:4px}
+}
+@media(max-width:380px){.k-pintitle{font-size:.54rem}#k-row .slot{font-size:7.5px}}
+@media print{#kabelfeld,#k-schritt,#k-marken{display:none!important}article#strom details.plan-only{display:block!important}#strom details.plan-only summary{display:none}.k-link{display:none!important}}
+#kabelfeld #k-many{margin-right:auto}
+#k-row button.masse{background:#374957}
+#k-row .slot.ziel {background:#ffe5b8;color:#782e00;border-color:#c45504}
+.k-plabel{position:absolute;background:#fff;color:#6b3104;box-shadow:0 1px 5px #0f39351c;padding:1px 5px;line-height:1.15;white-space:nowrap;transform:translate(-50%,-50%);border-radius:4px;font-size:clamp(.65rem,1.05vw,.82rem);font-weight:680;z-index:2}
+#p-plus{color:#ae1825}#p-minus{color:#412e22}
+#k-row button.slot:focus-visible{outline-offset:0}
+#k-marken #k-front{background:#f1faf9dd;padding:1px 3px}
+#k-schritt #k-open{cursor:pointer}
+body.hat-kabel:not(:has(#modell.kabel)) #k-open{display:block;color:var(--teal);width:100%}
+@media(max-width:600px){
+ #modell.kabel #buehne{height:clamp(280px,67vw,425px)}
+ #modell.kabel .zooms{display:flex;bottom:6px;right:7px;gap:4px}
+ .k-plabel{font-size:.63rem;line-height:1.08;padding:0 3px}
+}
+
+#strom .k-help{font-size:.865rem;color:#355861;margin:0 0 7px;line-height:1.45}#k-open+.k-help{margin-top:10px}

@@ -14,7 +14,12 @@ Die Druckdaten und die davon abgeleiteten 3D-Ansichten in diesem Ordner werden u
 - Die drehbaren Einzelteile und ihre Vorschaubilder im Ordner `Bauteile` stammen aus der farbigen Baugruppe und stehen ebenfalls unter CC BY-SA 4.0. Die ergänzenden SVG-Zeichnungen zeigen Zubehör und Elektronik vereinfacht.
 - Die Unterrichtsanleitung verwendet einen externen Uno R3, eine eigene Servoversorgung und ein eigenes Testprogramm mit seriellen Befehlen. Die Originalausstattung mit Nano, I/O-Platine, Akku und optionaler Funksteuerung ist eine andere Ausbaustufe.
 
+- Im 3D-Modell sind die gespiegelten Fußachsen hinten rechts und vorne links an den Lagerbohrungen ausgerichtet. Die Druckteile bleiben unverändert.
+- `Otto_Quad_Kabel.glb` zeigt den offenen Rumpf, acht Servos und ihre Leitungen. Der Uno R3 ist in der Szene im Maßstab 2∶1 dargestellt. Die Ausgänge an den Servos, die Leitungslängen, die Verteiler und die Stecker dienen der Veranschaulichung. Die Quelle und die Verteiler stehen für eine geeignete, abgesicherte externe 5-V-Versorgung. Das Modell ist keine Druckvorlage und kein Nachweis der mechanischen Kabelfreiheit.
+
 ## Technische Quellen
+
+- [Arduino Uno R3 · Pinbelegung](https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf) und [Datenblatt](https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf) zur Orientierung der Anschlüsse.
 
 - [Otto Quad von JARS](https://github.com/jarsoftelectrical/OTTOquad) mit [Montagebildern](https://github.com/jarsoftelectrical/OTTOquad/tree/master/Assembly) und [Servoanordnung der Firmware V9](https://github.com/jarsoftelectrical/OTTOquad/blob/2facba378ef6d9c3b466f41a227bd49b4e47c0c9/firmwareVER_9/OTTOKame.cpp#L22-L38). Die runden Lagerstifte dieser Druckversion unterscheiden sich von Teilen in älteren Abbildungen.
 - [Arduino zur Stromversorgung von Servos](https://docs.arduino.cc/learn/electronics/servo-motors/) und [Adafruit zur gemeinsamen Masse](https://learn.adafruit.com/using-servos-with-circuitpython/hardware).

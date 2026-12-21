@@ -1,8 +1,10 @@
 # Otto Quad · Robotik Basiskurs
 
-**[Bauanleitung mit 3D-Modell öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kurs-2)**
+**[Bauanleitung mit 3D-Modell öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3)**
 
-[![Otto Quad · Bigger Design](otto.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kurs-2)
+[![Otto Quad · Bigger Design](otto.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3)
+
+**[Kabel in 3D verfolgen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3#strom)** · Servo antippen, „Weg zeigen“ wählen und mit „Uno“ die Buchse prüfen.
 
 ## Was brauchst du?
 
@@ -11,7 +13,7 @@
 | <img src="Bauteile/uno.svg" width="115" alt="Uno R3"> | <img src="Bauteile/vrS.webp" width="115" alt="Positionsservo"> | <img src="Bauteile/horn.svg" width="115" alt="Hebel und Schrauben"> | <img src="Bauteile/strom.svg" width="115" alt="Labornetzteil"> |
 | 1 × mit USB | 8 × | 8 × | 5 V extern |
 
-- [Bauteile ansehen und Servos zählen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kurs-2#material)
+- [Bauteile ansehen und Servos zählen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3#material)
 - [18 Druckteile vorbereiten](druck.md) · 1 Rumpf, 1 Kopf, 4 Hüften, 4 Beine, 8 Stifte
 - [Sensor und Summer](zusatz.md) sind optional.
 
@@ -27,7 +29,7 @@
 
 ## Dateien
 
-[Druckteile ZIP](https://marconicklas.github.io/robotik-basiskurs/hexapod/Druckteile.zip) · [3D-Modell GLB](https://marconicklas.github.io/robotik-basiskurs/hexapod/Otto_Quad.glb) · [GitHub-Ansicht](Otto_Ansicht.stl) · [Schaltplan](verdrahtung.svg) · [Uno-Programm](Otto_Quad/Otto_Quad.ino)
+[Druckteile ZIP](https://marconicklas.github.io/robotik-basiskurs/hexapod/Druckteile.zip) · [3D-Modell GLB](https://marconicklas.github.io/robotik-basiskurs/hexapod/Otto_Quad.glb) · [3D-Modell mit Kabeln](https://marconicklas.github.io/robotik-basiskurs/hexapod/Otto_Quad_Kabel.glb) · [GitHub-Ansicht](Otto_Ansicht.stl) · [Schaltplan](verdrahtung.svg) · [Uno-Programm](Otto_Quad/Otto_Quad.ino)
 
 Druckdateien und Programm sind digital geprüft. Passung und Gang am Roboter testen.
 

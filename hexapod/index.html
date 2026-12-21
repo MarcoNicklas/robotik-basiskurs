@@ -6,32 +6,54 @@
 <meta name="description" content="Den Otto Quad aus 18 Druckteilen, acht Servos und einem Uno R3 bauen. Mit interaktivem 3D-Modell, Verdrahtung und Arduino-Programm.">
 <meta name="theme-color" content="#122e33">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="gestaltung.css?v=kurs-2">
+<link rel="stylesheet" href="gestaltung.css?v=kabel-3">
 </head>
 <body>
 <header><div class="wrap top">
  <a href="https://marconicklas.github.io/robotik-basiskurs/" class="brand"><svg viewBox="0 0 42 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 11 7 6 3 12m26-1 6-5 4 6M13 19 6 17 2 24m27-5 7-2 4 7m-27 2L8 29l-2 6m23-9 5 3 2 6M13 10l8-5 8 5v16l-8 5-8-5z"/><path d="M18 14h.1m5.9 0h.1M21 21v5"/></g></svg>Robotik <span>Basiskurs</span></a>
- <nav><a href="#material">Bauteile</a><a href="#strom">Schaltplan</a><a class="source" href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">GitHub ↗</a></nav>
+ <nav><a href="#material">Bauteile</a><a href="#strom">Verkabelung</a><a class="source" href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">GitHub ↗</a></nav>
 </div></header>
 <main class="wrap">
  <div class="titel"><div><p class="eyebrow">Robotik Basiskurs &nbsp; / &nbsp; Bigger Design</p>
  <h1>Otto <em>Quad</em></h1>
  <p class="sub">Vier Beine · Acht Servos · Ein Uno R3</p></div>
- <div class="downloads"><a class="download" href="Druckteile.zip" download="Druckteile.zip">↓ &nbsp;Druckteile <small>ZIP</small></a><a class="download" href="Otto_Quad.glb" download="Otto_Quad.glb">↓ &nbsp;3D-Modell <small>GLB</small></a><a class="download" href="Otto_Quad/Otto_Quad.ino" download="Otto_Quad.ino">↓ &nbsp;Uno-Sketch <small>INO</small></a></div>
+ <div class="downloads"><a class="download" href="Druckteile.zip" download="Druckteile.zip">↓ &nbsp;Druckteile <small>ZIP</small></a><a class="download" href="Otto_Quad.glb?v=kabel-3" download="Otto_Quad.glb">↓ &nbsp;3D-Modell <small>GLB</small></a><a class="download" href="Otto_Quad/Otto_Quad.ino" download="Otto_Quad.ino">↓ &nbsp;Uno-Sketch <small>INO</small></a></div>
  </div>
  <div class="workspace">
   <section id="modell" aria-label="Interaktives Modell">
    <div id="buehne">
     <div id="schatten"></div>
     <canvas id="otto" tabindex="0" aria-label="Otto in 3D. Mit Ziehen oder Pfeiltasten drehen, mit Plus und Minus zoomen, mit Null zurücksetzen."></canvas>
-    <img id="ersatz" src="otto.png" hidden alt="Otto Quad mit grünem Kopf, Ultraschallsensor und vier beweglichen Beinen">
-    <div class="modelltop"><span id="ausgabe">Otto Quad · Gesamtes Modell</span>
+    <img id="ersatz" src="otto.png?v=kabel-3" hidden alt="Otto Quad mit grünem Kopf, Ultraschallsensor und vier beweglichen Beinen">
+    <div id="k-marken" aria-hidden="true">
+ <div id="k-motor" class="k-tag"></div><div id="k-hole" class="k-tag"></div>
+ <div id="k-minus" class="k-tag">−</div><div id="k-plus" class="k-tag">+5 V</div>
+ <span class="k-plabel" id="p-signal">Signal</span><span class="k-plabel" id="p-plus">+5 V</span><span class="k-plabel" id="p-minus">Masse</span>
+ <span id="k-front">↑ VORN</span>
+ <div id="k-punkt" hidden></div>
+</div>
+<div class="modelltop"><span id="ausgabe">Otto Quad · Gesamtes Modell</span>
       <button title="Ausgangsansicht wiederherstellen" id="reset" aria-label="Ausgangsansicht wiederherstellen">↺</button></div>
     <div id="ecken" hidden><span>VL · D8/D9</span><span>VR · D2/D3</span><span>HL · D6/D7</span><span>HR · D4/D5</span></div><div class="compass"><svg width="35" height="35" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" stroke="#90adb3" fill="none"/><g id="nadel"><path d="M18 3 24 24 18 20 12 24Z" fill="#087d75"/><circle cx="18" cy="18" r="1.7" fill="#fff"/></g></svg>Vorn</div>
     <div class="zooms"><button id="nah" aria-label="Vergrößern">+</button><button id="fern" aria-label="Verkleinern">−</button></div>
     <div class="camera"><button id="vorn">Vorne</button><button id="oben">Oben</button><button id="unten">Unten</button></div>
    </div>
-   <div id="werkzeuge">
+   <div id="kabelfeld" hidden>
+ <div class="k-leiste">
+  <button data-kview="full" aria-pressed="true">Gesamt</button><button data-kview="motor">Servo</button><button data-kview="plug">Stecker</button><button data-kview="board">Uno</button><button data-kview="power">Verteiler</button>
+ </div>
+ <div class="k-note"><b id="k-route" role="status"></b><button id="k-trace">Weg zeigen</button></div>
+ <div class="k-chips">
+  <button data-lead="three">3 Adern</button>
+  <button data-lead="signal"><i></i>Signal</button>
+  <button data-lead="plus"><i></i>+5 V</button>
+  <button data-lead="minus"><i></i>Masse</button>
+ </div>
+ <div id="k-pins"><div class="k-pintitle"><span>USB links · DIGITAL oben</span><button id="k-board">Buchse vergrößern ↗</button></div>
+ <div id="k-row" aria-label="Digitale Buchsen, von links nach rechts"></div></div>
+ <div class="k-bottom"><button id="k-many" aria-pressed="false">Alle 8 Servos</button><button id="k-first">← Voriger</button><button id="k-next">Nächster →</button></div>
+</div>
+<div id="werkzeuge">
     <div class="bar"><button id="gang" class="primary" aria-pressed="false"><span id="lauftext">Gang zeigen</span></button><button id="neutral" aria-pressed="false">Neutralstellung</button><select id="gruppe" aria-label="Bauteil hervorheben"><option value="">Bauteil hervorheben</option></select></div>
     <div class="regler"><label for="teile">Aufbau<span id="stufe">Alle Baugruppen</span><input id="teile" type="range" min="1" max="7" step="1" value="7"></label>
     <label for="gesprengt">Explosionsansicht<span id="anteil">0 %</span><input id="gesprengt" type="range" min="0" max="100" value="0"></label></div>
@@ -319,19 +341,36 @@
 </tbody></table></div>
 <p>Probiere einen Servo in einer Rumpftasche und einen in einer Hüfte aus. Die Laschen sollen satt aufliegen, die beiden Schraubenlöcher müssen fluchten. Die gleichen Typenbezeichnungen garantieren bei Nachbauten keine identischen Gehäuse oder Servohörner. Bei einem zu breiten Hebel zuerst die anderen mitgelieferten Hebel vergleichen. Wenn ein Gehäuse nicht passt, vor dem Weiterbauen die Maße am Druck prüfen.</p>
 </details></article>
-<article id="strom" data-name="Strom und Schaltplan" data-view="0,155,56,52" hidden><h2>Schließe die Servos an</h2><div class="karten" style="--max:4"><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp" alt=""><span class="anz">8×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="strom" title="5-V-Netzteil ansehen"><img src="Bauteile/strom.svg" alt=""><span class="anz">1×</span><span class="bez">5-V-Netzteil</span></button><button class="karte" type="button" data-id="verteiler" title="Verteiler ansehen"><img src="Bauteile/verteiler.svg" alt=""><span class="anz">1 Set</span><span class="bez">Verteiler</span></button></div>
-
-<blockquote>
-<p><strong>Netzteil aus, USB abziehen.</strong> Lass die Lehrkraft Stromstärke, Sicherung und Polung prüfen. Kein Servostrom über Uno oder Steckbrett.</p>
+<article id="strom" data-name="Verkabelung in 3D" data-view="0,155,56,52" hidden><h2>Wohin kommt das Kabel?</h2><blockquote>
+<p><strong>Servostrom aus, USB abziehen.</strong> Stromstärke, Sicherung und Polung von der Lehrkraft prüfen lassen.</p>
 </blockquote>
+<div id="k-schritt">
+ <button id="k-open">3D-Verkabelung öffnen ↗</button>
+ <p class="k-help">Servo wählen · „Weg zeigen“ antippen · Mit „Uno“ die Buchse prüfen.</p>
+ <div class="k-grid">
+  <span>Servo wählen</span><span>Hüfte</span><span>Fuß</span>
+  <b>Vorne rechts</b><button data-pin="2">D2</button><button data-pin="3">D3</button>
+  <b>Hinten rechts</b><button data-pin="4">D4</button><button data-pin="5">D5</button>
+  <b>Hinten links</b><button data-pin="6">D6</button><button data-pin="7">D7</button>
+  <b>Vorne links</b><button data-pin="8">D8</button><button data-pin="9">D9</button>
+ </div>
+ <div class="k-ziel" aria-live="polite"><strong id="ziel-pin">D2</strong><div><b id="ziel-text">Hüfte vorne rechts</b><span id="ziel-hilfe">3. Buchse von rechts</span></div></div>
+</div>
+
+
 <ul>
-<li><strong>Signal</strong> an D2 bis D9 laut Plan.</li>
-<li><strong>Rot</strong> an externe +5 V. Plus vom Uno getrennt halten.</li>
-<li><strong>Braun oder Schwarz</strong> an Minus und Uno-GND.</li>
-<li>Kabelfarben am Datenblatt prüfen.</li>
+<li><strong>Orange</strong> über ein passendes Steckkabel zum Digitalpin. Jeden Kontakt einzeln verbinden.</li>
+<li><strong>Rot</strong> zum externen +5-V-Verteiler. Plus vom Uno getrennt halten.</li>
+<li><strong>Braun</strong> zum Minusverteiler. Diesen auch mit <strong>GND</strong> am Uno verbinden.</li>
 </ul>
-<p><a class="schaltbild" href="verdrahtung.svg?v=kurs-2" target="_blank"><img src="verdrahtung.svg?v=kurs-2" alt="Schaltplan mit D2 bis D9, 5 V und gemeinsamer Masse">Schaltplan vergrößern ↗</a></p>
-<details><summary>Pinbelegung und Kabelfarben</summary><p>Zieh das USB-Kabel ab und schalte das Servonetzteil aus. Schau von oben auf Otto. Richte sein Gesicht von dir weg. Rechts und links gelten <strong>aus Ottos Sicht in Laufrichtung</strong>. Die Hüfte ist das innere Gelenk am Körper, der Fuß das äußere Gelenk am Ende des Arms.</p>
+<div class="merke">Nur das Signal geht an D2 bis D9. Kabelfarben am Datenblatt prüfen. Servos über ein eigenes Netzteil versorgen.</div>
+
+
+
+<details class="plan-only" id="plan"><summary>Schaltplan für alle acht Servos</summary><a class="schaltbild" href="verdrahtung.svg?v=kabel-3" target="_blank"><img src="verdrahtung.svg?v=kabel-3" alt="Schaltplan mit D2 bis D9, 5 V und gemeinsamer Masse">Schaltplan vergrößern ↗</a></details>
+
+<p><a class="k-link" href="Otto_Quad_Kabel.glb" download="Otto_Quad_Kabel.glb">↓ Verkabeltes 3D-Modell · GLB</a></p>
+<div class="karten" style="--max:4"><button class="karte" type="button" data-id="uno" title="Uno R3 ansehen"><img src="Bauteile/uno.svg" alt=""><span class="anz">1×</span><span class="bez">Uno R3</span></button><button class="karte" type="button" data-id="vrS" title="SG90 ansehen"><img src="Bauteile/vrS.webp" alt=""><span class="anz">8×</span><span class="bez">SG90</span></button><button class="karte" type="button" data-id="strom" title="5-V-Netzteil ansehen"><img src="Bauteile/strom.svg" alt=""><span class="anz">1×</span><span class="bez">5-V-Netzteil</span></button><button class="karte" type="button" data-id="verteiler" title="Verteiler ansehen"><img src="Bauteile/verteiler.svg" alt=""><span class="anz">1 Set</span><span class="bez">Verteiler</span></button></div><details><summary>Pinbelegung und Kabelfarben</summary><p>Zieh das USB-Kabel ab und schalte das Servonetzteil aus. Schau von oben auf Otto. Richte sein Gesicht von dir weg. Rechts und links gelten <strong>aus Ottos Sicht in Laufrichtung</strong>. Die Hüfte ist das innere Gelenk am Körper, der Fuß das äußere Gelenk am Ende des Arms.</p>
 <div class="tabelle"><table>
 <thead>
 <tr>
@@ -688,7 +727,7 @@
   </div>
  </div>
  <div class="fuss"><p><b>Zum Nachbauen</b> &nbsp; Passung und Gang am echten Roboter prüfen.</p><button id="druck" onclick="window.print()">Anleitung drucken</button></div>
- <footer><p>Servos und Sensor sind vereinfacht. Der Uno bleibt neben Otto. Modell nach <a href="https://www.printables.com/model/167324-otto-diy-quadruped-robot">Otto DIY Quadruped robot</a> von Otto Robot. Die Druckteile und die farbige Baugruppe mit ergänzten Servos und Sensor stehen unter <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/MarcoNicklas/robotik-basiskurs/blob/main/hexapod/QUELLEN.md">Quellen und Änderungen</a></p><a href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">Dateien auf GitHub ↗</a></footer>
+ <footer><p>Servos, Kabelwege und Sensor sind schematisch. Der Uno ist in Schritt 5 vergrößert. Modell nach <a href="https://www.printables.com/model/167324-otto-diy-quadruped-robot">Otto DIY Quadruped robot</a> von Otto Robot. Die Druckteile und die farbige Baugruppe mit ergänzten Servos und Sensor stehen unter <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/MarcoNicklas/robotik-basiskurs/blob/main/hexapod/QUELLEN.md">Quellen und Änderungen</a></p><a href="https://github.com/MarcoNicklas/robotik-basiskurs/tree/main/hexapod">Dateien auf GitHub ↗</a></footer>
 </main><dialog id="detail" aria-labelledby="teilTitel">
  <div class="kopfzeile"><div><div class="eyebrow" id="teilArt"></div><h2 id="teilTitel"></h2></div><button id="schliessen" aria-label="Schließen" autofocus>×</button></div>
  <div id="lupe"><img id="abbildung" alt=""></div>
@@ -697,24 +736,35 @@
  <div class="aktion"><button id="anOtto" class="primary">Am Roboter zeigen</button><button id="fertig">Zurück zum Schritt</button></div>
 </dialog>
 
-<script src="modell.js?v=kurs-2"></script>
+<script src="modell.js?v=kabel-3"></script>
 <script>
 const chapters=Array.from(document.querySelectorAll('article')),select=document.querySelector('#kapitel'),num=val=>String(val).padStart(2,'0');
 const prev=document.querySelector('#zurueck'),next=document.querySelector('#weiter'),bars=document.querySelector('#balken');
+const modellDownload=document.querySelectorAll('.download')[1],montageLink=modellDownload.href,kabelLink=document.querySelector('.k-link').href;
+let planVorDruck;
+window.addEventListener('beforeprint',()=>{let p=document.querySelector('#plan');planVorDruck=p.open;p.open=true});
+window.addEventListener('afterprint',()=>{document.querySelector('#plan').open=planVorDruck});
 let current=0;
 chapters.forEach((v,i)=>{select.add(new Option(num(i+1)+'   '+v.dataset.name,i));const b=document.createElement('a');b.href='#'+v.id;b.title=b.ariaLabel=v.dataset.name;bars.append(b)});
 function change(auto=false){
  current=chapters.findIndex(v=>'#'+v.id===location.hash);if(current<0)current=0;
  let card=chapters[current];chapters.forEach((v,i)=>{v.hidden=i!==current;bars.children[i].classList.toggle('done',i<=current);bars.children[i].classList.toggle('here',i===current)});
+ const istKabel=card.id==='strom';
+ modellDownload.href=istKabel?kabelLink:montageLink;
+ modellDownload.download=istKabel?'Otto_Quad_Kabel.glb':'Otto_Quad.glb';
+ modellDownload.innerHTML=istKabel?'↓ &nbsp;3D mit Kabeln <small>GLB</small>':'↓ &nbsp;3D-Modell <small>GLB</small>';
  select.value=current;document.querySelector('#fortschritt').textContent=num(current+1)+' / '+num(chapters.length);
  prev.disabled=current===0;next.textContent=current===chapters.length-1?'Zum Anfang ↑':'Weiter →';
  if(window.ansicht)window.ansicht(...card.dataset.view.split(',').map(Number));
  if(['nullstellung','gelenk','beine','justieren'].includes(card.id) && window.ansicht)document.querySelector('#neutral').click();
- if(auto)document.querySelector(window.innerWidth<=900?'#kurs':'.workspace').scrollIntoView({block:'start'});
+ if(card.id==='strom'&&window.kabelAnsicht)window.kabelAnsicht(true);
+ if(auto||card.id==='strom')requestAnimationFrame(()=>document.querySelector(window.innerWidth>900?'.workspace':card.id==='strom'&&window.kabelAnsicht?'#modell':'#kurs').scrollIntoView({block:'start'}));
 }
 function go(i){if(i>=0)location.hash=chapters[i%chapters.length].id}
 prev.onclick=()=>go(current-1);next.onclick=()=>go(current+1);select.onchange=()=>go(+select.value);
 window.addEventListener('hashchange',()=>change(true));change();
+document.querySelector('nav a[href="#strom"]').addEventListener('click',e=>{if(location.hash==='#strom'){e.preventDefault();change(true)}});
+window.addEventListener('load',()=>{if(location.hash==='#strom'&&window.kabelAnsicht)requestAnimationFrame(()=>document.querySelector(window.innerWidth>900?'.workspace':'#modell').scrollIntoView({block:'start'}))});
 document.querySelectorAll('article input[type=checkbox]').forEach((el,i)=>{el.disabled=false;el.setAttribute('aria-label',el.parentElement.textContent);try{el.checked=localStorage.getItem('ottoQuadBigger_'+i)==='1'}catch{}el.onchange=()=>{try{localStorage.setItem('ottoQuadBigger_'+i,el.checked?'1':'0')}catch{}}});
 </script>
 <script>(()=>{

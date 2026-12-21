@@ -20,6 +20,16 @@ Lies im Datenblatt den **Blockierstrom** eines feststeckenden Servos ab. Rechne 
 
 ## 2. Alle acht Servos anschließen
 
+[![Fuß hinten links an D7 und am separaten 5-V-Verteiler](verkabelung.png)](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3#strom)
+
+**[Interaktive Verkabelung öffnen](https://marconicklas.github.io/robotik-basiskurs/hexapod/?v=kabel-3#strom)**
+
+- Wähle eine Hüfte oder einen Fuß. „Weg zeigen“ verfolgt das Signal bis zum Uno.
+- Unter „Stecker“ siehst du die drei Adern. Nur die Signalader geht über einen passenden Stiftverbinder an den Digitalpin.
+- Unter „Uno“ siehst du die Buchse. USB zeigt nach links. D2 ist die dritte Buchse von rechts, D8 die erste rechts im linken Block.
+- Wähle „Masse“, um die Leitung vom Minusverteiler zum GND neben D13 zu sehen.
+- Die Kabelführung ist schematisch. Der Uno ist doppelt so groß dargestellt, damit die Kontakte erkennbar sind.
+
 **Netzteil aus, USB abziehen.** Otto blickt von dir weg. Beschrifte die Stecker nach der Tabelle.
 
 | Ecke | Hüfte innen | Fuß außen |

@@ -6,7 +6,7 @@ const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll
 const canvas=$('#otto'), holder=$('#buehne'), label=$('#ausgabe'), d=Math.PI/180;
 const stageNames=['Gesamtmodell','Rumpf','Hüftservos','Rumpfstifte','Hüften','Fußservos und Stifte','Beine','Kopf und Sensor'];
 let solo=null,memory=null,neutral=false;let yaw=32*d,pitch=20*d,zoom=1,ex=0,level=0,choose='',run=false,raf=0,frame=0,last=0;
-const fallback=()=>{window.ansicht=null;window.modellBereit=false;$$('[data-stufe]').forEach(x=>x.hidden=true);canvas.hidden=true;$('#ersatz').hidden=false;holder.classList.add('ersatz');$('#werkzeuge').hidden=true;label.textContent='Ansicht ohne WebGL · 3D-Datei über „Modell“ öffnen.';};
+const fallback=()=>{window.kabelAnsicht=null;document.body.classList.remove('hat-kabel');$('#modell').classList.remove('kabel');$('#plan').open=true;window.ansicht=null;window.modellBereit=false;$$('[data-stufe]').forEach(x=>x.hidden=true);canvas.hidden=true;$('#ersatz').hidden=false;holder.classList.add('ersatz');$('#werkzeuge').hidden=true;label.textContent='Ansicht ohne WebGL · 3D-Datei über „Modell“ öffnen.';};
 const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true});
 const layer=$('#teile'),expl=$('#gesprengt'),play=$('#gang'),select=$('#gruppe');
 const zoomBy=n=>{zoom=Math.min(3.1,Math.max(.55,zoom*n));redraw()};
@@ -21,7 +21,7 @@ function labels(){
 layer.oninput=()=>{stop();level=+layer.value;choose=select.value='';redraw()};
 expl.oninput=()=>{stop();ex=+expl.value;redraw()};
 select.onchange=()=>{stop();level=0;layer.value=7;choose=select.value;redraw()};
-$('#reset').onclick=()=>{if(solo)return view(solo.y,solo.p);fresh();view(32,20)};
+$('#reset').onclick=()=>{if(solo)return view(solo.y,solo.p);if(kMode)return goWire('full');fresh();view(32,20)};
 $('#neutral').onclick=()=>{const on=!neutral;stop();ex=expl.value=0;neutral=on;$('#neutral').setAttribute('aria-pressed',String(on));redraw()};
 $('#oben').onclick=()=>view(180,89.95);
 $('#vorn').onclick=()=>view(0,7);
@@ -41,7 +41,7 @@ canvas.onpointermove=e=>{const p=points.get(e.pointerId);if(!p)return;
  if(points.size===2){let z=distance();if(pinch>1)zoomBy(z/pinch);pinch=z;drag=100}
  else if(points.size===1){yaw-=dx*.009;pitch=Math.max(-1.57,Math.min(1.57,pitch+dy*.009));redraw()}
 };
-canvas.onpointerup=canvas.onpointercancel=e=>{points.delete(e.pointerId)};
+canvas.onpointerup=e=>{points.delete(e.pointerId);wirePick(e)};canvas.onpointercancel=e=>{points.delete(e.pointerId)};
 canvas.onwheel=e=>{if(!e.ctrlKey && document.activeElement!==canvas)return;e.preventDefault();zoomBy(Math.exp(-e.deltaY*.0018))};
 canvas.onkeydown=e=>{
  let a=e.key;if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','+','-','Home','0'].includes(a))return;
@@ -52,8 +52,9 @@ canvas.onkeydown=e=>{
 $$('[data-stufe]').forEach(x=>x.onclick=()=>{fresh();level=layer.value=+x.dataset.stufe;ex=expl.value=Number(x.dataset.ex||0);if(x.dataset.teil)choose=select.value=x.dataset.teil;
  if(x.dataset.mitte==='1'){neutral=true;$('#neutral').setAttribute('aria-pressed','true');}
  view(+(x.dataset.yaw||36),+(x.dataset.pitch||30));$('#modell').scrollIntoView({block:'start'});});
-window.ansicht=(k,y,p,offset=0)=>{if(!gl)return;fresh();level=k;layer.value=k||7;ex=expl.value=offset;view(y,p)};
+window.ansicht=(k,y,p,offset=0)=>{if(!gl)return;activateWires(false);fresh();level=k;layer.value=k||7;ex=expl.value=offset;view(y,p)};
 if(!gl){fallback();return}
+document.body.classList.add('hat-kabel');
 let meshes=[],program,uniforms={};
 function programStart(){
  const vs='attribute vec3 p,n,col; uniform mat3 cam,rot; uniform vec3 shift,scale;uniform float focus; varying vec3 c; void main(){vec3 v=rot*p+shift; vec3 no=rot*n;vec3 cn=cam*no; gl_Position=vec4((cam*(v-vec3(0.,1.,49.)))*scale,1.);float key=max(dot(no,normalize(vec3(-.44,-.58,.81))),0.); float rim=max(dot(no,normalize(vec3(.71,.46,.54))),0.);float light=.59+.17*no.z+.29*key+.18*rim+.16*max(cn.z,0.);float spec=pow(max(0.,dot(cn,normalize(vec3(-.45,.53,.76)))),28.);c=mix(vec3(.75,.80,.83)*(.75+.25*light),col*light+.21*spec+.045*pow(max(0.,1.-abs(cn.z)),4.),focus);}';
@@ -64,7 +65,7 @@ function programStart(){
  gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
  for(const key of ['cam','rot','shift','scale','focus'])uniforms[key]=gl.getUniformLocation(program,key);
 }
-function decode(b){
+function decode(b,isK=false){
  const v=new DataView(b);const jlen=v.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,jlen))),start=jlen+28;
  function read(a){let acc=j.accessors[a],blk=j.bufferViews[acc.bufferView],typ=acc.componentType===5126?Float32Array:Uint16Array;
  return new typ(b,start+(blk.byteOffset||0),blk.byteLength/typ.BYTES_PER_ELEMENT)}
@@ -86,7 +87,9 @@ function decode(b){
    }
   }
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(list),gl.STATIC_DRAW);
-  let e=node.extras;meshes.push({...e,buf,coords,rawLength,len:list.length/9});select.add(new Option(e.label,e.id));
+  let e=node.extras;
+  if(isK){lineMeshes.push({...e,buf,len:list.length/9});continue}
+  meshes.push({...e,buf,coords,rawLength,len:list.length/9});select.add(new Option(e.label,e.id));
  }
 }
 const mul=(m,p)=>[0,1,2].map(i=>m[i]*p[0]+m[i+3]*p[1]+m[i+6]*p[2]);
@@ -126,6 +129,198 @@ window.amRoboter=(key,step,y,p,x)=>{
  }
  redraw();$('#modell').scrollIntoView({block:'start'});
 };
+// Zweite Szene mit offenen Gelenken. Das Arduino-Layout ist in der GLB hinterlegt.
+const lineMeshes=[],arm=$('#modell'),krow=$('#k-row');
+let kMode=false,kPin=2,kLead='three',kFocus='full',kAll=false,kPath=null,kLoading=null,kPicks=[];
+const mot=['vrS','vrF','hrS','hrF','hlS','hlF','vlS','vlF'];
+const site=['vorne rechts','hinten rechts','hinten links','vorne links'];
+const portName=n=>(n%2?'Fuß ':'Hüfte ')+site[(n-2)>>1];
+const byWire=key=>lineMeshes.find(m=>m.id===key);
+function labelsK(){
+ const pin='D'+kPin,name=portName(kPin);
+ label.textContent=kAll?'Alle acht Servos':name+' · '+pin;
+ $('#ziel-pin').textContent=pin;
+ $('#ziel-text').textContent=name;
+ $('#ziel-hilfe').textContent=kPin<8?(kPin+1)+'. Buchse von rechts · rechter Block':(kPin-7)+'. Buchse von rechts · linker Block';
+ $('#k-route').textContent=kAll?({three:'Alle 24 Adern und die Massebrücke',signal:'8 Signale → D2 bis D9',plus:'8 rote Adern → +5 V extern',minus:'8 Masseadern → Minus → Uno GND'})[kLead]:
+  ({three:name+' → '+pin,signal:'Orange → Uno '+pin,plus:'Rot → +5 V extern',minus:'Braun → Minus → Uno GND'})[kLead];
+ $('#k-trace').textContent=kPath?'Stopp':'Weg zeigen';
+ $('#k-trace').hidden=kAll;
+ $('#k-many').setAttribute('aria-pressed',String(kAll));
+ $('#k-many').textContent=kAll?'Ein Servo':'Alle 8 Servos';
+ $$('[data-pin]').forEach(x=>x.setAttribute('aria-pressed',String(!kAll&&+x.dataset.pin===kPin)));
+ $$('[data-lead]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lead===kLead)));
+ $$('[data-kview]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.kview===kFocus)));
+ $$('#k-row .slot').forEach(x=>{
+  x.classList.toggle('ziel',!!x.dataset.num && (kAll||+x.dataset.num===kPin)&&!['minus','plus'].includes(kLead));
+  x.classList.toggle('masse',!!x.dataset.ground && ['minus','three'].includes(kLead));
+ });
+ $('.k-pintitle span').textContent=kLead==='plus'?'Rot bleibt vom Uno getrennt':'USB links · DIGITAL oben';
+ $('#k-board').textContent=kLead==='plus'?'Zum Verteiler ↗':kFocus==='board'?'Gesamtansicht ↗':'Buchse vergrößern ↗';
+ $('#k-motor').textContent=pin;
+ $('#k-hole').textContent=kLead==='minus'?'GND':pin;
+ $('#k-hole').style.setProperty('--tag',kLead==='minus'?'#243847':'#ab4600');
+ canvas.setAttribute('aria-label','3D-Verkabelung · '+(kAll?'alle Servos':name+', Signalkabel an '+pin)+'. Ziehen zum Drehen, Plus und Minus zum Zoomen.');
+}
+function goWire(where){
+ kFocus=where;kPath=null;kPicks=[];
+ const angles={full:[0,65],plug:[0,68],motor:[0,66],board:[0,60],power:[0,64]}[where];
+ view(...angles);labelsK()
+}
+function choosePin(n,force=false){
+ kPin=n;kAll=false;
+ if(force||kLead==='minus'||kLead==='plus')kLead='three';
+ if(!kMode){activateWires(true);return}
+ goWire(force?'board':(kFocus==='power'?'full':kFocus))
+}
+function prepK(){
+ const names=['SCL','SDA','REF','GND',13,12,11,10,9,8,'',7,6,5,4,3,2,1,0];
+ for(const p of names){
+  if(p===''){krow.appendChild(document.createElement('span'));continue}
+  const link=typeof p==='number'&&p>=2&&p<=9,ground=p==='GND';
+  let x=document.createElement(link||ground?'button':'span');x.className='slot';
+  x.textContent=String(p);x.title=link?'D'+p+' · '+portName(p):ground?'Gemeinsame Masse':p==='REF'?'AREF':String(p);
+  if(link){x.dataset.num=p;x.onclick=()=>choosePin(p,true);x.setAttribute('aria-label',x.title)}
+  if(ground){x.dataset.ground=1;x.onclick=()=>{kLead='minus';goWire('board')}}
+  krow.appendChild(x);
+ }
+ $$('[data-pin]').forEach(x=>{x.setAttribute('aria-label',portName(+x.dataset.pin)+' · D'+x.dataset.pin);
+  x.onclick=()=>{choosePin(+x.dataset.pin);if(innerWidth<=900)arm.scrollIntoView({block:'start'})}});
+ $$('[data-kview]').forEach(x=>x.onclick=()=>{
+  const dest=x.dataset.kview;
+  if(['plug','motor'].includes(dest))kAll=false;
+  if(dest==='board'&&kLead==='plus')kLead='signal';
+  if(dest==='power'&&kLead==='signal')kLead='three';
+  goWire(dest)
+ });
+ $$('[data-lead]').forEach(x=>x.onclick=()=>{
+  kLead=x.dataset.lead;
+  const swap=(kFocus==='board'&&kLead==='plus')||(kFocus==='power'&&kLead==='signal');
+  if(swap||kFocus==='full')goWire('full');
+  else{kPath=null;labelsK();redraw()}
+ });
+ $('#k-board').onclick=()=>{if(kLead==='plus')return goWire('power');goWire(kFocus==='board'?'full':'board')};
+ $('#k-many').onclick=()=>{kAll=!kAll;if(kAll&&kLead==='three')kLead='signal';goWire('full')};
+ $('#k-first').onclick=()=>choosePin(kPin===2?9:kPin-1);
+ $('#k-next').onclick=()=>choosePin(kPin===9?2:kPin+1);
+ $('#k-open').onclick=()=>{activateWires(true);arm.scrollIntoView({block:'start'})};
+ $('#k-trace').onclick=()=>{
+  if(kPath){kPath=null;labelsK();redraw();return}
+  if(!lineMeshes.length)return;
+  goWire('full');
+  const role=kLead==='three'?'signal':kLead;
+  const str=byWire(role+kPin),pts=[...str.route,str.end];
+  if(role==='minus'){const ext=byWire('common');pts.push(...ext.route,ext.end)}
+  let lengths=[0];for(let i=1;i<pts.length;i++)lengths.push(lengths[i-1]+Math.hypot(...pts[i].map((v,j)=>v-pts[i-1][j])));
+  kPath={pts,lengths,t0:performance.now()};labelsK();redraw();
+ };
+}
+function activateWires(value){
+ kMode=Boolean(value&&gl);
+ arm.classList.toggle('kabel',kMode);
+ $('#kabelfeld').hidden=!kMode;
+ kPath=null;kPicks=[];
+ if(!kMode){
+  canvas.setAttribute('aria-label','Otto in 3D. Ziehen zum Drehen, Plus und Minus zum Zoomen.');redraw();return
+ }
+ stop();kAll=false;kLead='three';goWire('full');
+ if(!kLoading){
+  kLoading=(async()=>{
+   try{
+    const embedded=$('#k-daten');
+    const blob=embedded?Uint8Array.from(atob(embedded.textContent.trim()),c=>c.charCodeAt(0)).buffer:
+     await fetch('Otto_Quad_Kabel.glb').then(r=>{if(!r.ok)throw Error('Kabelmodell fehlt');return r.arrayBuffer()});
+    decode(blob,true);redraw();
+   }catch(e){console.error(e);activateWires(false);document.body.classList.remove('hat-kabel');$('#plan').open=true}
+  })();
+ }
+}
+window.kabelAnsicht=value=>{activateWires(value)};
+function wirePick(e){
+ if(!kMode||solo||drag>6)return;
+ const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+ const hits=kPicks.map(p=>[Math.hypot(x-p.x,y-p.y),p]).filter(([dist,p])=>dist<=p.radius).sort((a,b)=>a[0]-b[0]);
+ if(!hits.length)return;const pick=hits[0][1];
+ if(pick.pin)choosePin(pick.pin,pick.hole);
+ else if(pick.dest)goWire(pick.dest);
+}
+function drawWires(cam,w,h,time){
+ label.textContent=kAll?'Alle acht Servos':portName(kPin)+' · D'+kPin;
+ if(!lineMeshes.length){label.textContent='Verkabelung wird geladen …';return}
+ const selected=byWire('signal'+kPin),sockets=byWire('board').sockets;
+ const q=selected.anchor,pin='D'+kPin;
+ const config={
+  full:[[97,4,45],442,320],
+  motor:[[q[0],q[1],q[2]+6],122,103],
+  plug:[[113,54-11.4*(kPin-2),62-2.7*(kPin-2)],63,41],
+  board:[[230.7,59,19],111,74],
+  power:[[214,-73,15],205,104]
+ };
+ const [origin,dx,dy]=config[kFocus];
+ const scale=Math.min(w/dx,h/dy)*zoom;
+ const shift=origin.map((v,i)=>[0,1,49][i]-v);
+ function project(p){
+  const u=mul(cam,p.map((v,i)=>v-origin[i]));return [w*.5+scale*u[0],h*.5-scale*u[1]]
+ }
+ function tag(q,p,show=true,margin=10){
+  const obj=$(q);
+  if(!show){obj.hidden=true;return}
+  const [x,y]=project(p);
+  obj.hidden=x<margin||x>w-margin||y<margin||y>h-margin;
+  if(!obj.hidden){obj.style.left=x+'px';obj.style.top=y+'px'}
+ }
+ gl.uniformMatrix3fv(uniforms.cam,false,cam);
+ gl.uniform3f(uniforms.scale,2*scale/w,2*scale/h,-1/520);
+ const want=kLead==='three'?['signal','plus','minus']:[kLead];
+ for(const part of lineMeshes){
+  let strength=1;
+  if(!part.wire){
+   if(kFocus==='board'||kFocus==='plug'||kFocus==='power')continue;
+   if(!kAll&&part.id!==mot[kPin-2])strength=(part.id.endsWith('S')||part.id.endsWith('F')) ? .49 : .29;
+  }else if(part.pin){
+   if(!kAll&&part.pin!==kPin)continue;
+   if(part.kind!=='plug'&&!want.includes(part.kind))continue;
+  }else if(part.kind==='gnd'&&!want.includes('minus'))continue;
+  else if(['rail','power'].includes(part.kind)&&kLead==='signal')strength=.32;
+  if(kFocus==='plug'&&part.kind!=='plug'&&!part.pin)continue;
+  paint(part,id,shift,strength,part.len)
+ }
+ kPicks=[];
+ const pick=(xyz,r,fields)=>{const [x,y]=project(xyz);kPicks.push({x,y,radius:r,...fields})};
+ const full=kFocus==='full',top=pitch>.7&&Math.cos(yaw)>.86;
+ if(full||kFocus==='motor'){
+  for(let n=2;n<=9;n++){
+   const point=byWire('signal'+n).anchor;
+   pick(point,Math.max(14,scale*12),{pin:n});
+   const dir=n===2||n===3||n===8||n===9?1:-1;
+   pick(n%2?[point[0],point[1]-dir*11,point[2]-3]:[point[0]*.876,point[1]+dir*6,point[2]+14],Math.max(12,scale*10),{pin:n})
+  }
+ }
+ if(full){pick([217,13,11],Math.max(25,scale*57),{dest:'board'});pick([195,-78,9],Math.max(22,scale*43),{dest:'power'})}
+ if(kFocus==='board'){
+  for(let n=2;n<=9;n++)pick(sockets['D'+n],Math.max(9,scale*2.7),{pin:n,hole:true})
+ }
+ tag('#k-motor',q,!kAll&&(full||kFocus==='motor'),16);
+ tag('#k-hole',kLead==='minus'?sockets.GND:selected.end,(full||kFocus==='board')&&(!kAll||kLead==='minus')&&kLead!=='plus',16);
+ tag('#k-front',[0,83,56],full&&top,16);
+ for(const [i,role] of ['signal','plus','minus'].entries()){
+  const pos=[96,54-11.4*(kPin-2)+(1-i)*2.65,62-2.7*(kPin-2)+.55];
+  tag('#p-'+role,pos,kFocus==='plug'&&top&&want.includes(role)&&zoom>.88,20)
+ }
+ const supply=full && w>480;
+ tag('#k-plus',[235,-65,13],supply&&want.includes('plus'),15);
+ tag('#k-minus',[235,-90,13],supply&&want.includes('minus'),15);
+ if(kPath){
+  const {pts,lengths,t0}=kPath,dt=(time-t0)/3500;
+  let d=lengths[lengths.length-1]*Math.max(0,Math.min(dt,1));
+  let i=1;while(i<lengths.length-1&&lengths[i]<d)i++;
+  const f=(d-lengths[i-1])/(lengths[i]-lengths[i-1]||1);
+  tag('#k-punkt',pts[i].map((v,j)=>v*f+pts[i-1][j]*(1-f)),true,2);
+  if(dt>=1.15){kPath=null;labelsK()}redraw();
+ }else $('#k-punkt').hidden=true
+}
+prepK();
+
 function drawPiece(cam,w,h){
  const part=solo.part;
  const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
@@ -158,6 +353,7 @@ function draw(time){
  const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),s=Math.sin(pitch);
  const cam=[a,-b*s,b*c,b,a*s,-a*c,0,c,s],r=ex/100;
  if(solo){drawPiece(cam,w,h);return}
+ if(kMode){drawWires(cam,w,h,time);return}
  const size=Math.min(w/(276+r*157),h/(211+Math.max(0,Math.abs(s)-.38)*(55+95*Math.abs(b))+r*(109+Math.abs(s)*91)))*zoom;
  gl.uniformMatrix3fv(uniforms.cam,false,cam);gl.uniform3f(uniforms.scale,2*size/w,2*size/h,-1/300);
  for(const part of meshes){if(level && part.level>level)continue;
@@ -184,7 +380,7 @@ function draw(time){
 async function init(){
  try{
   programStart();const inline=$('#offline-daten');
-  const bytes=inline?Uint8Array.from(atob(inline.textContent.trim()),c=>c.charCodeAt(0)).buffer:await fetch('Otto_Quad.glb').then(r=>r.arrayBuffer());
+  const bytes=inline?Uint8Array.from(atob(inline.textContent.trim()),c=>c.charCodeAt(0)).buffer:await fetch('Otto_Quad.glb?v=kabel-3').then(r=>r.arrayBuffer());
   decode(bytes);window.modellBereit=true;new ResizeObserver(redraw).observe(canvas);redraw();
  }catch(e){console.error(e);fallback()}
 }
